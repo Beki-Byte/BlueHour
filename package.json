@@ -1,0 +1,11 @@
+{
+  "name": "bluehour-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "logos": "node brand/tools/build-logos.mjs"
+  },
+  "devDependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}

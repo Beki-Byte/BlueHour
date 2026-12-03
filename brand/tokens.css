@@ -1,0 +1,133 @@
+/* ==========================================================================
+   BLUE HOUR – Design Tokens
+   Eine Datei für Farben, Schrift, Abstände. Wird von der Website und
+   später von allen Kunden-Websites (mit eigenen Werten) genutzt.
+   Schriften liegen lokal in brand/fonts – kein Google-Fonts-Abruf.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fonts/bricolage-grotesque-latin-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fonts/bricolage-grotesque-latin-ext-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-latin-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-latin-ext-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* ---------- Farben: Rohwerte ---------- */
+  --night-950: #0A0F1F;
+  --night-900: #0F1830;   /* Hauptfarbe: die blaue Stunde */
+  --night-700: #1D2B4F;
+  --dusk-500:  #3A5488;   /* Abendblau – Linien, Flächen, Text auf Hell */
+  --dusk-300:  #93A9D6;   /* helles Abendblau – Akzenttext auf Dunkel */
+  --mist-100:  #DCE3F0;   /* Fließtext auf Dunkel */
+  --cream-50:  #F7F2EA;   /* warmes Weiß – Hauptfläche hell */
+  --cream-100: #EEE5D6;   /* Karten, Abschnitte auf Hell */
+  --amber-400: #E9B26A;   /* Fensterlicht – nur Akzente */
+  --amber-700: #8A5716;   /* Fensterlicht als Text auf Hell */
+  --anthracite:#1E2026;
+  --graphite:  #5C6272;   /* Zweittext auf Hell */
+
+  /* ---------- Farben: Rollen (hell) ----------
+     Geprüfte Kontraste (WCAG):
+     night-900 / cream-50   15,8 : 1
+     graphite  / cream-50    5,5 : 1   (AA)
+     graphite  / cream-100   4,9 : 1   (AA)
+     amber-700 / cream-50    5,5 : 1   (AA)
+     dusk-500  / cream-50    6,7 : 1   (AA)  */
+  --bg: var(--cream-50);
+  --bg-raised: var(--cream-100);
+  --text: var(--night-900);
+  --text-muted: var(--graphite);
+  --accent: var(--amber-400);
+  --accent-text: var(--amber-700);
+  --line: color-mix(in srgb, var(--night-900) 14%, transparent);
+  --link: var(--dusk-500);
+
+  /* ---------- Schrift ---------- */
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-accent: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+
+  --step--1: 0.875rem;                                   /* Kleingedrucktes */
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);     /* Fließtext */
+  --step-1:  clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);     /* Lead */
+  --step-2:  clamp(1.45rem, 1.25rem + 1vw, 2rem);        /* H3 */
+  --step-3:  clamp(2rem, 1.5rem + 2.4vw, 3.5rem);        /* H2 */
+  --step-4:  clamp(2.6rem, 1.6rem + 5vw, 6rem);          /* Display / Hero */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-label: 0.14em;
+
+  /* ---------- Abstände (8er-Raster) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: clamp(5rem, 3rem + 8vw, 10rem);  /* Abstand zwischen Abschnitten */
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --max-width: 76rem;
+  --measure: 62ch;
+
+  /* ---------- Formen ---------- */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px var(--radius-s) var(--radius-s); /* Rundbogen – Bildrahmen, Akzentflächen */
+
+  /* ---------- Bewegung ---------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 220ms;
+}
+
+/* Dunkle Abschnitte: Klasse .is-night an ein Element setzen */
+.is-night {
+  --bg: var(--night-900);
+  --bg-raised: var(--night-700);
+  --text: var(--cream-50);
+  --text-muted: var(--mist-100);   /* 13,6 : 1 */
+  --accent: var(--amber-400);
+  --accent-text: var(--amber-400); /*  9,3 : 1 */
+  --line: color-mix(in srgb, var(--cream-50) 16%, transparent);
+  --link: var(--dusk-300);         /*  7,5 : 1 */
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}
