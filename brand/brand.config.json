@@ -1,24 +1,19 @@
 {
-  "_hinweis": "Zentrale Markendatei. Name ändern → `npm run logos` ausführen → alle Logo-SVGs werden neu erzeugt.",
+  "_hinweis": "Zentrale Markendatei. Name ändern → `npm run logos` → alle Logo-SVGs werden neu erzeugt. Farben hier und in brand/tokens.css gleich halten.",
   "name": "Blue Hour",
-  "wordmark": {
-    "sans": "Blue",
-    "serif": "Hour"
-  },
-  "monogram": "bh",
+  "wordmark": "Blue Hour",
   "slogan": "Make Your Business Shine.",
   "colors": {
-    "night950": "#0A0F1F",
-    "night900": "#0F1830",
-    "night700": "#1D2B4F",
-    "dusk500": "#3A5488",
-    "dusk300": "#93A9D6",
-    "mist100": "#DCE3F0",
-    "cream50": "#F7F2EA",
-    "cream100": "#EEE5D6",
-    "amber400": "#E9B26A",
-    "amber700": "#8A5716",
-    "anthracite": "#1E2026",
-    "graphite": "#5C6272"
+    "midnight": "#050B1F",
+    "card": "#0A1430",
+    "indigo": "#37447C",
+    "dusk": "#243155",
+    "lavender": "#8383B0",
+    "lavenderLight": "#BFC1E3",
+    "haze": "#9491B1",
+    "cream": "#F3E1D3",
+    "peach": "#E9D0BD",
+    "gold": "#E2AF7D",
+    "ivory": "#F7EFE8"
   }
 }

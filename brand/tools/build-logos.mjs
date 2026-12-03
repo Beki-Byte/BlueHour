@@ -1,6 +1,6 @@
-// Erzeugt alle Logo-SVGs aus brand/brand.config.json.
+// Erzeugt alle Logo-SVGs aus brand/brand.config.json – Logo exakt nach Moodboard:
+// Stern mit vier Spitzen + feinen Diagonalstrahlen, auslaufender Bogen, Wortmarke in Playfair Display.
 // Aufruf: npm run logos
-// Schrift wird in Vektorpfade umgewandelt → die SVGs funktionieren überall ohne installierte Schrift.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,133 +11,105 @@ const brandDir = path.resolve(here, '..');
 const outDir = path.join(brandDir, 'logo');
 const cfg = JSON.parse(fs.readFileSync(path.join(brandDir, 'brand.config.json'), 'utf8'));
 const C = cfg.colors;
-
-const sans = opentype.loadSync(path.join(here, 'source-fonts/bricolage-grotesque-latin-600-normal.woff'));
-const serif = opentype.loadSync(path.join(here, 'source-fonts/instrument-serif-latin-400-italic.woff'));
-
+const serif = opentype.loadSync(path.join(here, 'source-fonts/playfair-display-latin-400-normal.woff'));
 const r = (n) => Math.round(n * 100) / 100;
 
-// ---------- Farbvarianten ----------
-// positiv = dunkel auf hell, negativ = hell auf dunkel, mono = einfarbig (Stempel, Gravur, Fax, Rechnung s/w)
+// ---------- Geometrie (Mittelpunkt des Sterns = 0,0) ----------
+// Hauptstern: oben 155, unten 150, links 110, rechts 80 – leicht asymmetrisch wie im Moodboard
+function spike(top, right, bottom, left, k) {
+  // schlanke, nach innen geschwungene Spitzen (kubische Kurven nahe der Achsen)
+  const a = k * 0.35, b = k * 3.2;
+  return `M0 ${-top}C${a} ${-b} ${b} ${-a} ${right} 0C${b} ${a} ${a} ${b} 0 ${bottom}C${-a} ${b} ${-b} ${a} ${-left} 0C${-b} ${-a} ${-a} ${-b} 0 ${-top}Z`;
+}
+const STAR = spike(155, 80, 150, 110, 6);
+// feine Diagonalstrahlen (um 45° gedreht)
+const RAYS = `<g transform="rotate(45)">${'<path d="' + spike(92, 40, 52, 46, 1) + '"/>'}</g>`;
+// Bogen: dünne Sichel, in der Mitte am kräftigsten, zu den Enden auslaufend
+const ARC = 'M-285 135Q10 -144 285 125Q10 -128 -285 135Z';
+// Schweif (Header-Logo): nur der linke Teil des Bogens, von links unten zum Stern
+const TAIL = 'M-250 128Q-150 10 0 -3Q-146 24 -250 128Z';
+
 const variants = {
-  positiv: { ink: C.night900, light: C.amber400, bg: null },
-  negativ: { ink: C.cream50, light: C.amber400, bg: null },
-  'mono-schwarz': { ink: '#000000', light: null, bg: null },
-  'mono-weiss': { ink: '#FFFFFF', light: null, bg: null },
+  negativ: { text: C.ivory, starA: "#A9A7D6", starB: C.cream, arc: C.lavenderLight, rays: C.lavenderLight, fade: true },
+  positiv: { text: C.midnight, starA: C.midnight, starB: C.midnight, arc: C.indigo, rays: C.indigo, fade: true },
+  'mono-schwarz': { text: '#000000', starA: '#000000', starB: '#000000', arc: '#000000', rays: '#000000', fade: false },
+  'mono-weiss': { text: '#FFFFFF', starA: '#FFFFFF', starB: '#FFFFFF', arc: '#FFFFFF', rays: '#FFFFFF', fade: false },
 };
 
-// ---------- Wortmarke ----------
-function wordmark(size = 100) {
-  const sansPath = sans.getPath(cfg.wordmark.sans, 0, 0, size);
-  const sb = sansPath.getBoundingBox();
-  const gap = size * 0.2;
-  const serifSize = size * 1.16; // optischer Ausgleich: Instrument Serif hat kleinere x-Höhe
-  const serifPath = serif.getPath(cfg.wordmark.serif, sb.x2 + gap, 0, serifSize);
-  const eb = serifPath.getBoundingBox();
-  const x1 = Math.min(sb.x1, eb.x1), x2 = Math.max(sb.x2, eb.x2);
-  const y1 = Math.min(sb.y1, eb.y1), y2 = Math.max(sb.y2, eb.y2);
-  return {
-    d: [sansPath.toPathData(2), serifPath.toPathData(2)],
-    box: { x: x1, y: y1, w: x2 - x1, h: y2 - y1 },
-  };
+function defs(v, id) {
+  const arcStops = v.fade
+    ? `<stop offset="0" stop-color="${v.arc}" stop-opacity=".1"/><stop offset=".12" stop-color="${v.arc}" stop-opacity=".55"/><stop offset=".42" stop-color="${v.arc}"/><stop offset=".58" stop-color="${v.starB}"/><stop offset=".85" stop-color="${v.arc}" stop-opacity=".75"/><stop offset="1" stop-color="${v.arc}" stop-opacity=".3"/>`
+    : `<stop offset="0" stop-color="${v.arc}"/><stop offset="1" stop-color="${v.arc}"/>`;
+  return `<defs><linearGradient id="${id}s" x1="-110" y1="0" x2="80" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${v.starA}"/><stop offset=".38" stop-color="${v.starA}"/><stop offset=".58" stop-color="${v.starB}"/><stop offset="1" stop-color="${v.starB}"/></linearGradient><linearGradient id="${id}a" x1="-285" y1="0" x2="285" y2="0" gradientUnits="userSpaceOnUse">${arcStops}</linearGradient></defs>`;
+}
+const starGroup = (v, id) =>
+  `<g fill="${v.rays}" opacity="${v.fade ? 0.75 : 1}">${RAYS}</g><path d="${STAR}" fill="url(#${id}s)"/>`;
+
+function textPath(size, x, baseline, align = 'left') {
+  const w = serif.getAdvanceWidth(cfg.wordmark, size);
+  const p = serif.getPath(cfg.wordmark, align === 'center' ? x - w / 2 : x, baseline, size);
+  return { d: p.toPathData(2), box: p.getBoundingBox() };
 }
 
-// ---------- Monogramm „bh“ ----------
-// Raster 100 × 100, Strichstärke 12. b und h teilen sich den mittleren Stamm.
-// Der Bogen des h ist ein erleuchtetes Tor: die Innenfläche leuchtet in Bernstein.
-const MONO = {
-  ink: [
-    'M0 0H12V100H0Z', // Stamm b
-    'M28 44A28 28 0 1 1 28 100A28 28 0 1 1 28 44ZM28 56A16 16 0 1 0 28 88A16 16 0 1 0 28 56Z', // Bauch b
-    'M44 0H56V100H44Z', // gemeinsamer Stamm
-    'M44 72A28 28 0 0 1 100 72V100H88V72A16 16 0 0 0 56 72Z', // Bogen h
-  ],
-  light: 'M56 100V72A16 16 0 0 1 88 72V100Z', // erleuchtetes Tor
-  box: { x: 0, y: 0, w: 100, h: 100 },
-};
-
-// ---------- Symbol „Schaufenster“ ----------
-// Rundbogenfenster mit Rahmen: oben der Abendhimmel (offen), unten das warme Licht.
-// Raster 56 × 100, Rahmenstärke 8. Das Licht füllt nur das untere Drittel – wie ein Fenster, hinter dem noch jemand arbeitet.
-const WINDOW = {
-  frame: 'M0 28A28 28 0 0 1 56 28V100H0ZM8 28A20 20 0 0 1 48 28V92H8Z',
-  light: 'M8 66H48V92H8Z',
-  box: { x: 0, y: 0, w: 56, h: 100 },
-};
-
-// ---------- SVG-Helfer ----------
-function svg({ w, h, body, title, bg }) {
-  const bgRect = bg ? `<rect width="${r(w)}" height="${r(h)}" fill="${bg}"/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r(w)} ${r(h)}" width="${r(w)}" height="${r(h)}" role="img" aria-label="${title}"><title>${title}</title>${bgRect}${body}</svg>\n`;
-}
-const g = (tx, ty, s, inner) => `<g transform="translate(${r(tx)} ${r(ty)}) scale(${r(s)})">${inner}</g>`;
-const p = (d, fill) => `<path d="${d}" fill="${fill}"/>`;
-
-function monogramBody(v) {
-  const inner = MONO.ink.map((d) => p(d, v.ink)).join('') + (v.light ? p(MONO.light, v.light) : '');
-  return inner;
-}
-function windowBody(v) {
-  return `<path d="${WINDOW.frame}" fill="${v.ink}" fill-rule="evenodd"/>` + p(WINDOW.light, v.light || v.ink);
-}
-function wordBody(wm, v) {
-  return wm.d.map((d) => p(d, v.ink)).join('');
+function svg(box, body, title, bg) {
+  const { x, y, w, h } = box;
+  const bgRect = bg ? `<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" fill="${bg}"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(x)} ${r(y)} ${r(w)} ${r(h)}" width="${r(w)}" height="${r(h)}" role="img" aria-label="${title}"><title>${title}</title>${body.replace('<!--BG-->', bgRect)}</svg>\n`;
 }
 
 const files = {};
-const pad = 0; // Schutzraum wird im Styleguide definiert, nicht in die Datei gebacken
-const wm = wordmark(100);
 const name = cfg.name;
+// Playfair: Versalhöhe ≈ 0,708 em
+const CAP = 0.708;
 
 for (const [vn, v] of Object.entries(variants)) {
-  // 1 Wortmarke
-  files[`wortmarke-${vn}.svg`] = svg({
-    w: wm.box.w + pad * 2, h: wm.box.h + pad * 2, title: name,
-    body: g(pad - wm.box.x, pad - wm.box.y, 1, wordBody(wm, v)),
-  });
+  const id = 'bh' + vn.replace(/[^a-z]/g, '');
 
-  // 2 Monogramm
-  files[`monogramm-${vn}.svg`] = svg({ w: 100, h: 100, title: name, body: monogramBody(v) });
-
-  // 3 Symbol Schaufenster
-  files[`symbol-${vn}.svg`] = svg({ w: 56, h: 100, title: name, body: windowBody(v) });
-
-  // Lockup: Monogramm + Wortmarke (horizontal)
+  // 1) Hauptlogo (gestapelt): Stern auf dem Bogen, darunter die Wortmarke
   {
-    const mh = wm.box.h * 1.05; // Monogramm etwas höher als die Wortmarke
-    const s = mh / 100;
-    const gap = mh * 0.42;
-    const w = mh + gap + wm.box.w, h = Math.max(mh, wm.box.h);
-    const body = g(0, (h - mh) / 2, s, monogramBody(v)) +
-      g(mh + gap - wm.box.x, (h - wm.box.h) / 2 - wm.box.y, 1, wordBody(wm, v));
-    files[`lockup-monogramm-${vn}.svg`] = svg({ w, h, title: name, body });
+    const size = 155 / CAP;
+    const t = textPath(size, 5, 150 + 155, 'center');
+    const x1 = Math.min(t.box.x1, -285), x2 = Math.max(t.box.x2, 285);
+    const pad = 4;
+    const box = { x: x1 - pad, y: -155 - pad, w: x2 - x1 + pad * 2, h: t.box.y2 + 155 + pad * 2 };
+    const body = defs(v, id) + `<path d="${ARC}" fill="url(#${id}a)"/>` + starGroup(v, id) + `<path d="${t.d}" fill="${v.text}"/>`;
+    files[`logo-${vn}.svg`] = svg(box, body, name);
   }
-  // Lockup: Symbol + Wortmarke
+
+  // 2) Header-Logo (horizontal): Stern mit Schweif links, Wortmarke rechts
   {
-    const sh = wm.box.h * 1.25;
-    const s = sh / 100, sw = 56 * s;
-    const gap = sh * 0.32;
-    const w = sw + gap + wm.box.w, h = Math.max(sh, wm.box.h);
-    const body = g(0, (h - sh) / 2, s, windowBody(v)) +
-      g(sw + gap - wm.box.x, (h - wm.box.h) / 2 - wm.box.y, 1, wordBody(wm, v));
-    files[`lockup-symbol-${vn}.svg`] = svg({ w, h, title: name, body });
+    const size = 98 / CAP;
+    const t = textPath(size, 172, 89);
+    const pad = 4;
+    const box = { x: -250 - pad, y: -155 - pad, w: t.box.x2 + 250 + pad * 2, h: 305 + pad * 2 };
+    const body = defs(v, id).replace(`x1="-285" y1="0" x2="285"`, `x1="-250" y1="0" x2="20"`) +
+      `<path d="${TAIL}" fill="url(#${id}a)"/>` + starGroup(v, id) + `<path d="${t.d}" fill="${v.text}"/>`;
+    files[`logo-horizontal-${vn}.svg`] = svg(box, body, name);
+  }
+
+  // 3) Stern allein (wie Kachel im Moodboard)
+  {
+    const box = { x: -115, y: -160, w: 230, h: 315 };
+    files[`stern-${vn}.svg`] = svg(box, defs(v, id) + starGroup(v, id), name);
+  }
+
+  // 4) Wortmarke allein
+  {
+    const t = textPath(100, 0, 0);
+    const pad = 2;
+    const box = { x: t.box.x1 - pad, y: t.box.y1 - pad, w: t.box.x2 - t.box.x1 + pad * 2, h: t.box.y2 - t.box.y1 + pad * 2 };
+    files[`wortmarke-${vn}.svg`] = svg(box, `<path d="${t.d}" fill="${v.text}"/>`, name);
   }
 }
 
-// App-Icon / Social-Profilbild (quadratisch, mit Fläche)
-files['icon-monogramm-app.svg'] = svg({
-  w: 512, h: 512, title: name, bg: C.night900,
-  body: g(136, 136, 2.4, monogramBody(variants.negativ)),
-});
-files['icon-symbol-app.svg'] = svg({
-  w: 512, h: 512, title: name, bg: C.night900,
-  body: g(256 - 28 * 3, 256 - 50 * 3, 3, windowBody(variants.negativ)),
-});
-// Favicon: Symbol funktioniert auch bei 16 px
-files['favicon.svg'] = svg({
-  w: 32, h: 32, title: name, bg: C.night900,
-  body: g(16 - 28 * 0.26, 16 - 50 * 0.26, 0.26, windowBody(variants.negativ)),
-});
+// App-Icon / Profilbild und Favicon: Stern auf Mitternachtsblau
+{
+  const v = variants.negativ, id = 'bhicon';
+  const body = '<!--BG-->' + defs(v, id) + `<g transform="translate(0 -2) scale(1.18)">${starGroup(v, id)}</g>`;
+  files['icon-app.svg'] = svg({ x: -256, y: -256, w: 512, h: 512 }, body, name, C.midnight);
+  const fav = '<!--BG-->' + defs(v, 'bhfav') + `<g transform="scale(1.32)"><path d="${STAR}" fill="url(#bhfavs)"/></g>`;
+  files['favicon.svg'] = svg({ x: -256, y: -256, w: 512, h: 512 }, fav, name, C.midnight);
+}
 
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.svg')) fs.unlinkSync(path.join(outDir, f));

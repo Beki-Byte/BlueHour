@@ -7,366 +7,278 @@
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <style>
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:var(--step-0);line-height:var(--leading-body);font-optical-sizing:auto}
-  img{display:block;max-width:100%}
-  .wrap{max-width:var(--max-width);margin-inline:auto;padding-inline:var(--gutter)}
-  section{padding-block:var(--space-9)}
-  .label{font-size:var(--step--1);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:600;color:var(--text-muted);margin:0 0 var(--space-4)}
-  .label .n{color:var(--accent-text);margin-right:.6em}
-  h1,h2,h3{font-weight:620;letter-spacing:var(--tracking-display);margin:0}
-  h1{font-size:var(--step-4);line-height:var(--leading-tight)}
-  h2{font-size:var(--step-3);line-height:1.05;margin-bottom:var(--space-5)}
-  h3{font-size:var(--step-2);line-height:var(--leading-snug);letter-spacing:-0.02em}
-  em.a{font-family:var(--font-accent);font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-0.01em}
-  p{margin:0 0 var(--space-4);max-width:var(--measure)}
-  .muted{color:var(--text-muted)}
-  .grid{display:grid;gap:var(--space-5)}
-  @media(min-width:760px){.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
-  .card{background:var(--bg-raised);border-radius:var(--radius-m);padding:var(--space-6)}
-  .is-night .card{background:var(--night-700)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--backdrop);color:var(--text);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--leading-body);min-height:100vh}
+img{display:block;max-width:100%}
+.wrap{max-width:84rem;margin-inline:auto;padding:var(--gutter)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;line-height:var(--leading-display)}
+h2{font-size:var(--step-3)}
+h3{font-size:var(--step-2)}
+.it{font-style:italic;background:var(--accent-text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+p{margin:0 0 var(--space-4);max-width:var(--measure)}
+.muted{color:var(--text-muted)}
+.label{font-size:var(--step--1);letter-spacing:.12em;color:var(--label);margin:0 0 var(--space-4)}
+.caps{font-size:var(--step--1);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--label)}
 
-  /* Kopf */
-  .top{display:flex;justify-content:space-between;align-items:center;padding-block:var(--space-5)}
-  .top img{height:30px;width:auto}
-  .hero{padding-block:var(--space-9) var(--space-10);position:relative;overflow:hidden}
-  .hero p{font-size:var(--step-1);color:var(--text-muted);max-width:40ch;margin-top:var(--space-5)}
-  .horizon{position:absolute;left:-10%;right:-10%;bottom:-62vw;height:70vw;border-radius:50%;border-top:1px solid color-mix(in srgb,var(--amber-400) 55%,transparent);pointer-events:none}
+/* Bento-Raster wie im Moodboard */
+.bento{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.bento{grid-template-columns:repeat(12,1fr)}}
+.tile{background:var(--card);border-radius:var(--radius-tile);padding:var(--space-6);box-shadow:var(--shadow-tile);overflow:hidden;position:relative}
+.tile.img{padding:0;min-height:240px}
+.tile.img img{width:100%;height:100%;object-fit:cover}
+.tile.cream{background:var(--cream);color:var(--midnight)}
+.tile .cap{position:absolute;left:var(--space-5);bottom:var(--space-4);font-size:.75rem;color:var(--text-muted);background:rgba(5,11,31,.55);padding:.25em .7em;border-radius:var(--radius-pill)}
+@media(min-width:900px){
+ .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+ .r2{grid-row:span 2}
+}
+section{margin-top:var(--space-9)}
+.sec-head{margin-bottom:var(--space-6)}
 
-  /* Logo-Richtungen */
-  .dir{display:flex;flex-direction:column;border-radius:var(--radius-m);overflow:hidden;background:var(--bg-raised)}
-  .dir .stage{display:grid;grid-template-columns:1fr 1fr}
-  .dir .stage>div{display:grid;place-items:center;aspect-ratio:1/1;padding:var(--space-6)}
-  .dir .stage .lt{background:var(--cream-50)} .dir .stage .dk{background:var(--night-900)}
-  .dir .stage img{max-height:96px;width:auto}
-  .dir .stage img.wide{max-height:none;width:100%}
-  .dir .txt{padding:var(--space-6)}
-  .dir .txt p{font-size:.95rem}
-  .tag{display:inline-block;font-size:.75rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;padding:.35em .8em;border-radius:var(--radius-pill);background:var(--amber-400);color:var(--night-900);margin-bottom:var(--space-4)}
-  .tag.outline{background:transparent;border:1px solid var(--line);color:var(--text-muted)}
-  .sizes{display:flex;align-items:flex-end;gap:var(--space-6);flex-wrap:wrap;padding:var(--space-6);background:var(--cream-50);border-radius:var(--radius-m);margin-top:var(--space-5)}
-  .sizes figure{margin:0;text-align:center;font-size:.8rem;color:var(--graphite)}
-  .sizes img{margin:0 auto var(--space-2)}
+/* Hero-Kachel */
+.hero{min-height:560px;padding:0;display:grid}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,31,.96) 0%,rgba(5,11,31,.82) 38%,rgba(5,11,31,.05) 75%);z-index:1}
+.hero .in{position:relative;z-index:2;padding:var(--space-6) var(--space-7);display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;gap:var(--space-6)}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:var(--space-5);list-style:none;margin:0 0 0 auto;padding:0;font-size:.85rem}
+.hero h1{font-size:clamp(2.6rem,1.6rem + 3.4vw,4.6rem);margin-top:auto;padding-top:var(--space-8)}
+.hero .sub{color:var(--text-muted);font-size:var(--step-1);margin-top:var(--space-5);max-width:30ch}
+.scroll{display:flex;align-items:center;gap:var(--space-3);font-size:.75rem;color:var(--text-muted);margin-top:var(--space-7)}
+.mouse{width:18px;height:28px;border:1.5px solid var(--text-muted);border-radius:10px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:var(--text-muted);border-radius:2px}
+@media(max-width:899px){.nav ul{display:none}.hero .in{padding:var(--space-5)}.hero::before{background:linear-gradient(180deg,rgba(5,11,31,.55) 0%,rgba(5,11,31,.95) 60%)}}
 
-  /* Anwendungen */
-  .mock-web{border-radius:var(--radius-m);overflow:hidden;border:1px solid var(--line)}
-  .mock-web .bar{display:flex;align-items:center;gap:var(--space-5);padding:var(--space-4) var(--space-5);background:var(--night-900)}
-  .mock-web .bar img{height:24px;width:auto}
-  .mock-web nav{display:flex;gap:var(--space-5);margin-left:auto;font-size:.9rem;color:var(--mist-100)}
-  .mock-web .h{background:var(--night-900);color:var(--cream-50);padding:var(--space-8) var(--space-6) var(--space-7)}
-  .mock-web .h h3{font-size:clamp(1.8rem,1rem + 3vw,3rem);letter-spacing:var(--tracking-display);line-height:1.02}
-  @media(max-width:620px){.mock-web nav{display:none}}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.55em;font:inherit;font-weight:500;font-size:.95rem;padding:.85em 1.5em;border-radius:var(--radius-pill);border:1px solid transparent;text-decoration:none;cursor:pointer;min-height:48px;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.btn-primary{background:var(--cream);color:var(--midnight)}
+.btn-primary:hover{background:var(--ivory);transform:translateY(-1px)}
+.btn-ghost{color:var(--ivory);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ivory)}
+.btn-dark{background:var(--midnight);color:var(--ivory)}
+.btn:focus-visible{outline:2px solid var(--lavender-light);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
 
-  .invoice{background:#fff;color:var(--anthracite);border-radius:var(--radius-s);padding:var(--space-6);box-shadow:0 1px 0 var(--line);font-size:.8rem}
-  .invoice .ih{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #ddd;padding-bottom:var(--space-4);margin-bottom:var(--space-5)}
-  .invoice .ih img{height:22px;width:auto}
-  .invoice .ln{height:8px;background:#eee;border-radius:2px;margin:10px 0}
-  .invoice .ln.s{width:60%}
+/* Keyword-Pillen */
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:.45em 1.1em;font-size:.85rem}
 
-  .bc{aspect-ratio:85/55;border-radius:var(--radius-s);display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-5)}
-  .bc.front{background:var(--night-900);align-items:flex-start}
-  .bc.front img{height:56px;width:auto}
-  .bc.front small{color:var(--mist-100);font-size:.7rem;letter-spacing:var(--tracking-label);text-transform:uppercase}
-  .bc.back{align-items:flex-start;background:var(--cream-50);color:var(--night-900);border:1px solid var(--line);font-size:.78rem;line-height:1.5}
-  .bc.back img{height:18px;width:auto}
+/* Logo-Kacheln */
+.logo-stage{display:grid;place-items:center;min-height:260px}
+.logo-stage img{max-height:200px;width:auto}
 
-  .social{display:flex;gap:var(--space-5);align-items:center;flex-wrap:wrap}
-  .social img{width:96px;height:96px;border-radius:50%}
-  .social .post{width:180px;aspect-ratio:4/5;border-radius:var(--radius-s);background:var(--night-900);color:var(--cream-50);padding:var(--space-4);display:flex;flex-direction:column;justify-content:space-between;font-size:1.3rem;line-height:1.05;letter-spacing:-0.02em;font-weight:600}
-  .social .post img{width:auto;height:22px;border-radius:0}
+/* Farben */
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{flex:1 1 120px}
+.sw .c{aspect-ratio:1/1;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.sw b{display:block;margin-top:var(--space-3);font-size:.9rem;font-weight:600}
+.sw span{font-size:.8rem;color:var(--text-muted)}
 
-  /* Farben */
-  .sw{border-radius:var(--radius-m);overflow:hidden;background:var(--cream-100)}
-  .sw .c{height:110px;display:flex;align-items:flex-end;padding:var(--space-3);font-size:.8rem;font-weight:600}
-  .sw .i{padding:var(--space-4);font-size:.85rem;line-height:1.45}
-  .sw .i b{display:block;font-size:1rem}
-  .ratio{display:grid;gap:var(--space-2);font-size:.85rem}
-  .ratio div{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-s)}
+/* Typo */
+.spec{display:grid;gap:var(--space-2);padding-block:var(--space-5);border-top:1px solid var(--line)}
+@media(min-width:760px){.spec{grid-template-columns:11rem 1fr;align-items:baseline}}
+.spec .meta{font-size:.78rem;color:var(--label)}
 
-  /* Typo */
-  .spec{border-top:1px solid var(--line);padding-block:var(--space-5);display:grid;gap:var(--space-3)}
-  @media(min-width:760px){.spec{grid-template-columns:12rem 1fr;align-items:baseline}}
-  .spec .meta{font-size:.8rem;color:var(--text-muted)}
+/* Paket */
+.pkg{border:1px solid var(--line);border-radius:var(--radius-tile);padding:var(--space-6);background:var(--card)}
+.pkg.pop{background:linear-gradient(180deg,#141E44 0%,var(--card) 100%);border-color:var(--line-strong)}
+.pkg .price{font-family:var(--font-display);font-size:3.2rem;line-height:1;margin:var(--space-4) 0 var(--space-2)}
+.pkg .price small{font-family:var(--font-body);font-size:.95rem;color:var(--text-muted)}
+.pkg ul{list-style:none;padding:0;margin:var(--space-5) 0;display:grid;gap:var(--space-2);font-size:.92rem}
+.pkg li{display:flex;gap:.6em}
+.pkg li svg{flex:none;margin-top:.35em}
+.badge{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.4em 1em;border-radius:var(--radius-pill);background:var(--cream);color:var(--midnight);font-weight:600}
+.badge.outline{background:transparent;color:var(--label);border:1px solid var(--line-strong)}
 
-  /* Komponenten */
-  .btn{display:inline-flex;align-items:center;gap:.6em;font:inherit;font-weight:600;font-size:1rem;padding:.95em 1.5em;border-radius:var(--radius-pill);border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease);min-height:48px}
-  .btn-primary{background:var(--night-900);color:var(--cream-50)}
-  .btn-primary:hover{background:var(--night-700)}
-  .is-night .btn-primary{background:var(--cream-50);color:var(--night-900)}
-  .is-night .btn-primary:hover{background:#fff}
-  .btn-secondary{background:transparent;color:var(--text);border-color:currentColor}
-  .btn-link{padding-inline:0;background:none;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.3em;text-decoration-thickness:2px}
-  .btn:focus-visible,input:focus-visible{outline:3px solid var(--amber-400);outline-offset:3px}
-  .btn .dot{width:.5em;height:.5em;border-radius:50%;background:var(--amber-400)}
-  .row{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
+/* Icons */
+.icons{display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center;color:var(--lavender-light)}
+.icons svg{width:38px;height:38px}
 
-  .pkg{border:1px solid var(--line);border-radius:var(--radius-l);padding:var(--space-6);background:var(--bg);position:relative}
-  .pkg.pop{background:var(--night-900);color:var(--cream-50);border-color:var(--night-900)}
-  .pkg .price{font-size:3rem;font-weight:620;letter-spacing:-0.04em;line-height:1;margin:var(--space-4) 0 var(--space-2)}
-  .pkg .price small{font-size:1rem;font-weight:500;letter-spacing:0}
-  .pkg ul{padding:0;margin:var(--space-5) 0;list-style:none;display:grid;gap:var(--space-2);font-size:.95rem}
-  .pkg li{padding-left:1.4em;position:relative}
-  .pkg li::before{content:"";position:absolute;left:0;top:.55em;width:.55em;height:.55em;border-radius:999px 999px 1px 1px;background:var(--amber-400)}
-  .pkg .sub{font-size:.9rem;opacity:.85}
+/* Vertikal-Kachel DREAM. */
+.vert{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:300px;padding:0}
+.vert img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vert .t{position:relative;z-index:1;display:grid;gap:14px}
+.vert .line{width:1px;height:70px;background:var(--lavender-light);margin:var(--space-4) auto 0;opacity:.7}
 
-  .arch{border-radius:var(--radius-arch);overflow:hidden;aspect-ratio:3/4;background:linear-gradient(180deg,var(--night-700) 0%,var(--dusk-500) 60%,var(--night-900) 100%);position:relative}
-  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:var(--night-900);border-top:2px solid var(--amber-400)}
-  .arch-cap{font-size:.8rem;color:var(--text-muted);margin-top:var(--space-2)}
-
-  .field{display:grid;gap:var(--space-2);max-width:28rem}
-  .field label{font-weight:600;font-size:.95rem}
-  .field input{font:inherit;padding:.85em 1em;border-radius:var(--radius-s);border:1px solid color-mix(in srgb,var(--night-900) 40%,transparent);background:#fff;color:var(--night-900);min-height:48px}
-  .field .hint{font-size:.85rem;color:var(--text-muted)}
-
-  .dont{display:grid;gap:var(--space-3);padding:0;list-style:none}
-  .dont li{padding:var(--space-4) var(--space-5);border-radius:var(--radius-s);background:var(--cream-100)}
-  .dont li b{color:var(--amber-700)}
-  footer{padding-block:var(--space-8);font-size:.85rem}
-  @media(max-width:600px){.top .label{display:none}}
+footer{margin-top:var(--space-9);padding-bottom:var(--space-7);display:flex;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap;align-items:center}
+footer img{height:34px;width:auto}
+.sec-head .caps,section>p.muted,footer .muted{color:var(--ivory)}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header class="is-night">
-  <div class="wrap top">
-    <img src="logo/lockup-monogramm-negativ.svg" alt="Blue Hour">
-    <span class="label" style="margin:0">Styleguide · Phase 2 · Entwurf</span>
-  </div>
-  <div class="wrap hero">
-    <p class="label"><span class="n">00</span>Markenidee</p>
-    <h1>Make Your Business <em class="a">Shine.</em></h1>
-    <p>Die blaue Stunde: Der Himmel wird tiefblau, und in den Schaufenstern geht das Licht an. Genau dieser Moment ist unsere Marke. Ruhiges Nachtblau als Fläche, warmes Fensterlicht als Akzent.</p>
-    <div class="horizon" aria-hidden="true"></div>
-  </div>
-</header>
+<!-- ÜBERSICHT – Moodboard-Komposition -->
+<div class="bento">
+  <div class="tile logo-stage c4"><img src="logo/logo-negativ.svg" alt="Blue Hour Logo"></div>
 
-<main>
+  <div class="tile hero c8 r2">
+    <img src="images/hero-gebaeude-mond.webp" alt="Gebäude mit erleuchteten Fenstern in der Dämmerung, Mondsichel">
+    <div class="in">
+      <div class="nav"><img src="logo/logo-horizontal-negativ.svg" alt="Blue Hour"><ul><li>Leistungen</li><li>Preise</li><li>Über uns</li><li>Kontakt</li></ul><a class="btn btn-primary" href="#" style="min-height:40px;padding:.6em 1.2em;font-size:.85rem">Erstberatung →</a></div>
+      <h1>Make Your Business<br><span class="it">Shine.</span></h1>
+      <p class="sub">Moderne Websites, starke Google-Profile und einfache Online-Terminbuchung für lokale Unternehmen in der Region Stuttgart.</p>
+      <div class="row"><a class="btn btn-primary" href="#">Kostenlose Erstberatung →</a><a class="btn btn-ghost" href="#">Leistungen ansehen</a></div>
+      <div class="scroll"><span class="mouse"></span>Nach unten scrollen</div>
+    </div>
+  </div>
+
+  <div class="tile c4" style="padding:var(--space-5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-5)">
+    <div class="swatches">
+      <div class="sw" style="flex-basis:50px"><div class="c" style="background:#050B1F"></div></div>
+      <div class="sw" style="flex-basis:50px"><div class="c" style="background:#37447C"></div></div>
+      <div class="sw" style="flex-basis:50px"><div class="c" style="background:#8383B0"></div></div>
+      <div class="sw" style="flex-basis:50px"><div class="c" style="background:#E9D0BD"></div></div>
+      <div class="sw" style="flex-basis:50px"><div class="c" style="background:linear-gradient(135deg,#E9BD8C,#D9A26F)"></div></div>
+    </div>
+    <div><p class="label" style="margin-bottom:var(--space-2)">Farbpalette</p><p class="muted" style="font-size:.88rem;margin:0">Midnight · Indigo · Lavender · Peach · Gold – direkt aus dem Moodboard übernommen.</p></div>
+  </div>
+
+  <div class="tile c4">
+    <p class="label">Typografie</p>
+    <div style="font-family:var(--font-display);font-size:2rem;line-height:1.1">Playfair Display</div>
+    <div class="muted" style="font-family:var(--font-display);font-size:1.3rem">Aa Bb Cc 123</div>
+    <div style="font-size:1.4rem;margin-top:var(--space-4);font-weight:500">Montserrat</div>
+    <div class="muted" style="font-size:1.1rem">Aa Bb Cc 123</div>
+  </div>
+  <div class="tile vert c4">
+    <img src="images/himmel-wolken.webp" alt="" aria-hidden="true">
+    <div class="t"><span class="caps">Sichtbar.</span><span class="caps">Gefunden.</span><span class="caps">Gebucht.</span><span class="line"></span></div>
+  </div>
+  <div class="tile cream logo-stage c4"><img src="logo/stern-positiv.svg" alt="" style="max-height:110px"><img src="logo/wortmarke-positiv.svg" alt="Blue Hour" style="max-height:44px;margin-top:var(--space-4)"></div>
+
+  <div class="tile img c4"><img src="images/laptop-abend.webp" alt="Laptop in der Abenddämmerung mit Blue-Hour-Stern"></div>
+  <div class="tile img c4"><img src="images/horizont-bogen.webp" alt="Leuchtender Horizontbogen"></div>
+  <div class="tile c4">
+    <p class="label">Stimmung &amp; Werte</p>
+    <div class="pills"><span class="pill">Eleganz</span><span class="pill">Vertrauen</span><span class="pill">Premium</span><span class="pill">Ruhe</span><span class="pill">Persönlich</span><span class="pill">Digital</span><span class="pill">Lokal</span><span class="pill">Minimalismus</span></div>
+  </div>
+  <div class="tile img c5"><img src="images/gebaeude-fenster.webp" alt="Gebäudeecke mit warm erleuchteten Fenstern"></div>
+  <div class="tile img c4"><img src="images/wellen-seide.webp" alt="Weiche Lavendel-Wellen"></div>
+  <div class="tile c3" style="display:flex;align-items:flex-end"><div style="border-left:1px solid var(--line-strong);padding-left:var(--space-4);line-height:1.8">Blue Hour<br>Region Stuttgart<br>Seit 2026</div></div>
+</div>
 
 <!-- 1 LOGO -->
 <section>
-  <div class="wrap">
-    <p class="label"><span class="n">01</span>Logo · drei Richtungen</p>
-    <h2>Ein Name, drei <em class="a">Zeichen.</em></h2>
-    <p class="muted">Alle Logos sind Vektor-Dateien (SVG) mit in Pfade umgewandelter Schrift. Sie werden aus <code>brand/brand.config.json</code> erzeugt – ändert sich der Name, genügt ein Befehl.</p>
-
-    <div class="grid g3" style="margin-top:var(--space-7)">
-      <article class="dir">
-        <div class="stage">
-          <div class="lt"><img class="wide" src="logo/wortmarke-positiv.svg" alt="Wortmarke Blue Hour, dunkel"></div>
-          <div class="dk"><img class="wide" src="logo/wortmarke-negativ.svg" alt="Wortmarke Blue Hour, hell"></div>
-        </div>
-        <div class="txt">
-          <span class="tag outline">Richtung A</span>
-          <h3>Wortmarke</h3>
-          <p><b>Blue</b> steht fest und klar in der Grotesk, <em class="a">Hour</em> schwingt in der Kursiven. Bodenständig trifft magisch – genau unsere zwei Seiten.</p>
-          <p class="muted">Stark auf Rechnung und Website-Kopf. Allein zu breit für Profilbilder.</p>
-        </div>
-      </article>
-
-      <article class="dir">
-        <div class="stage">
-          <div class="lt"><img src="logo/monogramm-positiv.svg" alt="Monogramm bh, dunkel"></div>
-          <div class="dk"><img src="logo/monogramm-negativ.svg" alt="Monogramm bh, hell"></div>
-        </div>
-        <div class="txt">
-          <span class="tag">Empfehlung · Richtung B</span>
-          <h3>Monogramm „bh“</h3>
-          <p>b und h teilen sich einen Stamm. Der Bogen des h wird zur Tür, hinter der Licht brennt – ein Geschäft, das geöffnet hat.</p>
-          <p class="muted">Funktioniert bis 16 px, einfarbig, als Stempel, Profilbild und App-Icon. Zusammen mit der Wortmarke das Hauptlogo.</p>
-        </div>
-      </article>
-
-      <article class="dir">
-        <div class="stage">
-          <div class="lt"><img src="logo/symbol-positiv.svg" alt="Symbol Schaufenster, dunkel"></div>
-          <div class="dk"><img src="logo/symbol-negativ.svg" alt="Symbol Schaufenster, hell"></div>
-        </div>
-        <div class="txt">
-          <span class="tag outline">Richtung C</span>
-          <h3>Symbol „Schaufenster“</h3>
-          <p>Ein Rundbogenfenster in der Dämmerung: oben offen wie der Abendhimmel, unten warmes Licht.</p>
-          <p class="muted">Ehrlich: Einfarbig und sehr klein kann es an eine Akku-Anzeige erinnern. Besser als Gestaltungselement (Bildrahmen) als als Logo.</p>
-        </div>
-      </article>
-    </div>
-
-    <h3 style="margin-top:var(--space-8)">Lockups</h3>
-    <div class="grid g2" style="margin-top:var(--space-4)">
-      <div class="card" style="background:var(--cream-100)"><img src="logo/lockup-monogramm-positiv.svg" alt="Monogramm und Wortmarke" style="height:52px;width:auto"></div>
-      <div class="card is-night"><img src="logo/lockup-monogramm-negativ.svg" alt="Monogramm und Wortmarke hell" style="height:52px;width:auto"></div>
-      <div class="card" style="background:#fff"><img src="logo/lockup-monogramm-mono-schwarz.svg" alt="Einfarbig schwarz" style="height:40px;width:auto"></div>
-      <div class="card" style="background:var(--cream-100)"><img src="logo/lockup-symbol-positiv.svg" alt="Symbol und Wortmarke" style="height:52px;width:auto"></div>
-    </div>
-
-    <div class="sizes" aria-label="Kleinste Größen">
-      <figure><img src="logo/monogramm-positiv.svg" alt="" style="height:16px">16 px</figure>
-      <figure><img src="logo/monogramm-positiv.svg" alt="" style="height:24px">24 px</figure>
-      <figure><img src="logo/monogramm-positiv.svg" alt="" style="height:48px">48 px</figure>
-      <figure><img src="logo/lockup-monogramm-positiv.svg" alt="" style="height:20px">Lockup 20 px</figure>
-      <figure><img src="logo/icon-monogramm-app.svg" alt="" style="height:48px;border-radius:12px">App-Icon</figure>
-    </div>
-    <p class="muted" style="margin-top:var(--space-4);font-size:.9rem">Schutzraum: rund um das Logo mindestens die Breite eines Stamms des Monogramms frei lassen. Mindestgröße Lockup: 20 px Höhe digital, 8 mm im Druck.</p>
-  </div>
-</section>
-
-<!-- 2 ANWENDUNGEN -->
-<section style="background:var(--cream-100)">
-  <div class="wrap">
-    <p class="label"><span class="n">02</span>Anwendungen</p>
-    <h2>Website, Rechnung, <em class="a">Visitenkarte.</em></h2>
-
-    <div class="grid g2" style="margin-top:var(--space-6);align-items:start">
-      <div class="mock-web">
-        <div class="bar"><img src="logo/lockup-monogramm-negativ.svg" alt="Blue Hour"><nav><span>Leistungen</span><span>Preise</span><span>Über uns</span><span>Kontakt</span></nav></div>
-        <div class="h"><h3>Your Business Deserves to <em class="a">Shine.</em></h3><p style="color:var(--mist-100);margin-top:var(--space-4)">Websites, Google-Profile und Online-Terminbuchung für lokale Unternehmen in der Region Stuttgart.</p><span class="btn btn-primary" style="background:var(--cream-50);color:var(--night-900)"><span class="dot"></span>Kostenlose Erstberatung</span></div>
+  <div class="sec-head"><p class="caps">01 · Logo</p><h2>Ein Stern über dem <span class="it">Horizont.</span></h2></div>
+  <div class="bento">
+    <div class="tile logo-stage c6"><img src="logo/logo-negativ.svg" alt="Hauptlogo hell auf dunkel"></div>
+    <div class="tile cream logo-stage c6"><img src="logo/logo-positiv.svg" alt="Hauptlogo dunkel auf hell"></div>
+    <div class="tile logo-stage c4" style="min-height:160px"><img src="logo/logo-horizontal-negativ.svg" alt="Header-Logo" style="max-height:64px"></div>
+    <div class="tile cream logo-stage c4" style="min-height:160px"><img src="logo/logo-horizontal-positiv.svg" alt="Header-Logo hell" style="max-height:64px"></div>
+    <div class="tile logo-stage c4" style="min-height:160px;background:#fff"><img src="logo/logo-horizontal-mono-schwarz.svg" alt="Einfarbig schwarz" style="max-height:56px"></div>
+    <div class="tile c12">
+      <div class="row" style="gap:var(--space-7)">
+        <img src="logo/icon-app.svg" alt="App-Icon" style="width:96px;border-radius:22px">
+        <img src="logo/icon-app.svg" alt="Profilbild" style="width:96px;border-radius:50%">
+        <img src="logo/favicon.svg" alt="Favicon 32px" style="width:32px;border-radius:6px">
+        <img src="logo/favicon.svg" alt="Favicon 16px" style="width:16px;border-radius:3px">
+        <p class="muted" style="margin:0;max-width:44ch;font-size:.9rem">Profilbild, App-Icon und Favicon zeigen den Stern allein. Alle Logos sind Vektordateien und werden aus <code>brand/brand.config.json</code> erzeugt.</p>
       </div>
-
-      <div class="invoice" aria-label="Rechnungskopf">
-        <div class="ih"><img src="logo/lockup-monogramm-mono-schwarz.svg" alt="Blue Hour"><div style="text-align:right;line-height:1.5">[NAME]<br>[ADRESSE]<br>[E-MAIL] · [TELEFON]</div></div>
-        <b style="font-size:1.1rem">Rechnung Nr. 2026-001</b>
-        <div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div>
-        <p style="margin-top:var(--space-5);font-size:.75rem;color:#666">Einfarbig schwarz – druckt sauber auf jedem Bürodrucker.</p>
-      </div>
-    </div>
-
-    <div class="grid g3" style="margin-top:var(--space-6);align-items:center">
-      <div class="bc front"><img src="logo/monogramm-negativ.svg" alt="Monogramm"><small>Make your business shine.</small></div>
-      <div class="bc back"><img src="logo/lockup-monogramm-positiv.svg" alt="Blue Hour"><div>[NAME]<br>Websites · Google-Profil · Online-Buchung<br>[TELEFON] · [E-MAIL]<br>Region Stuttgart</div></div>
-      <div class="social"><img src="logo/icon-monogramm-app.svg" alt="Profilbild"><div class="post"><img src="logo/wortmarke-negativ.svg" alt="">Neue Öffnungs&shy;zeiten? Erledigen wir in 3 Werk&shy;tagen.</div></div>
     </div>
   </div>
 </section>
 
-<!-- 3 FARBEN -->
+<!-- 2 FARBEN -->
 <section>
-  <div class="wrap">
-    <p class="label"><span class="n">03</span>Farben</p>
-    <h2>Blau als Raum, Licht als <em class="a">Akzent.</em></h2>
-    <p class="muted">Faustregel: 60 % warmes Weiß, 30 % Nachtblau, höchstens 10 % Fensterlicht. Bernstein nie als große Fläche und nie als Textfarbe auf Hell – dafür gibt es Amber 700.</p>
-
-    <div class="grid g4" style="margin-top:var(--space-6)">
-      <div class="sw"><div class="c" style="background:#0F1830;color:#F7F2EA">Night 900</div><div class="i"><b>#0F1830</b>Hauptfarbe, dunkle Abschnitte, Text auf Hell</div></div>
-      <div class="sw"><div class="c" style="background:#1D2B4F;color:#F7F2EA">Night 700</div><div class="i"><b>#1D2B4F</b>Karten auf Dunkel, Hover</div></div>
-      <div class="sw"><div class="c" style="background:#3A5488;color:#F7F2EA">Dusk 500</div><div class="i"><b>#3A5488</b>Links auf Hell, Linien, Illustration</div></div>
-      <div class="sw"><div class="c" style="background:#93A9D6;color:#0F1830">Dusk 300</div><div class="i"><b>#93A9D6</b>Links und Akzenttext auf Dunkel</div></div>
-      <div class="sw"><div class="c" style="background:#F7F2EA;color:#0F1830;box-shadow:inset 0 0 0 1px #0001">Cream 50</div><div class="i"><b>#F7F2EA</b>Hauptfläche hell</div></div>
-      <div class="sw"><div class="c" style="background:#EEE5D6;color:#0F1830">Cream 100</div><div class="i"><b>#EEE5D6</b>Abschnitte und Karten auf Hell</div></div>
-      <div class="sw"><div class="c" style="background:#E9B26A;color:#0F1830">Amber 400</div><div class="i"><b>#E9B26A</b>Fensterlicht: Punkte, Linien, Hervorhebung</div></div>
-      <div class="sw"><div class="c" style="background:#8A5716;color:#F7F2EA">Amber 700</div><div class="i"><b>#8A5716</b>Akzent als Text auf Hell</div></div>
+  <div class="sec-head"><p class="caps">02 · Farben</p><h2>Die Farben der <span class="it">blauen Stunde.</span></h2></div>
+  <div class="tile">
+    <div class="swatches">
+      <div class="sw"><div class="c" style="background:#050B1F"></div><b>Midnight</b><span>#050B1F · Grundfläche</span></div>
+      <div class="sw"><div class="c" style="background:#37447C"></div><b>Indigo</b><span>#37447C · Flächen, Links auf Hell</span></div>
+      <div class="sw"><div class="c" style="background:#8383B0"></div><b>Lavender</b><span>#8383B0 · Akzente auf Dunkel</span></div>
+      <div class="sw"><div class="c" style="background:#E9D0BD"></div><b>Peach</b><span>#E9D0BD · helle Flächen</span></div>
+      <div class="sw"><div class="c" style="background:#E2AF7D"></div><b>Gold</b><span>#E2AF7D · Fensterlicht</span></div>
     </div>
-
-    <h3 style="margin-top:var(--space-7);margin-bottom:var(--space-4)">Geprüfte Kontraste (WCAG 2.1)</h3>
-    <div class="ratio grid g2">
-      <div style="background:#F7F2EA;color:#0F1830;border:1px solid var(--line)">Night 900 auf Cream 50 <b>15,8 : 1 · AAA</b></div>
-      <div style="background:#0F1830;color:#DCE3F0">Mist 100 auf Night 900 <b>13,6 : 1 · AAA</b></div>
-      <div style="background:#F7F2EA;color:#5C6272;border:1px solid var(--line)">Graphite auf Cream 50 <b>5,5 : 1 · AA</b></div>
-      <div style="background:#0F1830;color:#E9B26A">Amber 400 auf Night 900 <b>9,3 : 1 · AAA</b></div>
-      <div style="background:#F7F2EA;color:#8A5716;border:1px solid var(--line)">Amber 700 auf Cream 50 <b>5,5 : 1 · AA</b></div>
-      <div style="background:#0F1830;color:#93A9D6">Dusk 300 auf Night 900 <b>7,5 : 1 · AAA</b></div>
+    <div class="swatches" style="margin-top:var(--space-6)">
+      <div class="sw"><div class="c" style="background:#0A1430;aspect-ratio:3/1"></div><b>Card</b><span>#0A1430</span></div>
+      <div class="sw"><div class="c" style="background:#BFC1E3;aspect-ratio:3/1"></div><b>Lavender Light</b><span>#BFC1E3 · Labels</span></div>
+      <div class="sw"><div class="c" style="background:#F3E1D3;aspect-ratio:3/1"></div><b>Cream</b><span>#F3E1D3 · Buttons</span></div>
+      <div class="sw"><div class="c" style="background:#F7EFE8;aspect-ratio:3/1"></div><b>Ivory</b><span>#F7EFE8 · Text</span></div>
+      <div class="sw"><div class="c" style="background:var(--backdrop);aspect-ratio:3/1"></div><b>Dämmerung</b><span>Hintergrund-Verlauf</span></div>
     </div>
+    <p class="muted" style="margin-top:var(--space-6);font-size:.9rem">Geprüft nach WCAG 2.1: Ivory auf Midnight 17,2 : 1 · Lavender Light auf Midnight 11,1 : 1 · Midnight auf Cream 15,4 : 1 · Gold auf Midnight 9,9 : 1. Lavender (#8383B0) wird nie als Text auf hellem Grund verwendet.</p>
   </div>
 </section>
 
-<!-- 4 TYPO -->
-<section class="is-night">
-  <div class="wrap">
-    <p class="label"><span class="n">04</span>Typografie</p>
-    <h2>Grotesk für die Klarheit, Kursive für den <em class="a">Zauber.</em></h2>
-    <p class="muted">Bricolage Grotesque (Atelier Triay) und Instrument Serif Italic (Instrument) – beide unter freier Lizenz (SIL OFL 1.1), lokal eingebunden, kein Abruf bei Google.</p>
-
-    <div style="margin-top:var(--space-6)">
-      <div class="spec"><div class="meta">Display · Hero<br>Bricolage 620 · −3,5 %</div><div style="font-size:var(--step-4);font-weight:620;letter-spacing:var(--tracking-display);line-height:1.02">Sichtbar <em class="a">werden.</em></div></div>
-      <div class="spec"><div class="meta">H2 · Abschnitt</div><div style="font-size:var(--step-3);font-weight:620;letter-spacing:var(--tracking-display);line-height:1.05">Ihr Google-Profil, <em class="a">gepflegt.</em></div></div>
-      <div class="spec"><div class="meta">H3 · Karte</div><div style="font-size:var(--step-2);font-weight:620;letter-spacing:-0.02em">Online-Terminbuchung</div></div>
-      <div class="spec"><div class="meta">Lead</div><div style="font-size:var(--step-1);color:var(--mist-100);max-width:48ch">Moderne Websites, starke Google-Profile und einfache Online-Terminbuchung für lokale Unternehmen in der Region Stuttgart.</div></div>
-      <div class="spec"><div class="meta">Fließtext · 16–18 px · 1,6</div><div style="max-width:62ch;color:var(--mist-100)">Ihre Kundinnen und Kunden suchen zuerst bei Google. Wir sorgen dafür, dass sie dort Ihre richtigen Öffnungszeiten, schöne Fotos und einen Termin-Button finden – auf Deutsch und in einer zweiten Sprache Ihrer Wahl. Ç Ğ İ Ş Ö Ü ß € – alle Sonderzeichen sind dabei.</div></div>
-      <div class="spec"><div class="meta">Label</div><div class="label" style="margin:0;color:var(--dusk-300)">Service 02 · Google-Profil</div></div>
-    </div>
-    <p class="muted" style="margin-top:var(--space-5);font-size:.9rem">Regel: Pro Überschrift höchstens ein Wort in der Kursiven – meist das letzte. Fließtext nie kursiv.</p>
-  </div>
-</section>
-
-<!-- 5 KOMPONENTEN -->
+<!-- 3 TYPO -->
 <section>
-  <div class="wrap">
-    <p class="label"><span class="n">05</span>Designsystem · Bausteine</p>
-    <h2>Bausteine für die <em class="a">Website.</em></h2>
+  <div class="sec-head"><p class="caps">03 · Typografie</p><h2>Playfair für Gefühl, Montserrat für <span class="it">Klarheit.</span></h2></div>
+  <div class="tile">
+    <div class="spec"><div class="meta">Display · Playfair Display 400</div><div style="font-family:var(--font-display);font-size:var(--step-4);line-height:1.02">Sichtbar <span class="it">werden.</span></div></div>
+    <div class="spec"><div class="meta">H2 · Playfair Display</div><div style="font-family:var(--font-display);font-size:var(--step-3)">Ihr Google-Profil, <span class="it">gepflegt.</span></div></div>
+    <div class="spec"><div class="meta">H3 · Playfair Display</div><div style="font-family:var(--font-display);font-size:var(--step-2)">Online-Terminbuchung</div></div>
+    <div class="spec"><div class="meta">Lead · Montserrat 400</div><div style="font-size:var(--step-1);color:var(--text-muted);max-width:46ch">Moderne Websites, starke Google-Profile und einfache Online-Terminbuchung für lokale Unternehmen.</div></div>
+    <div class="spec"><div class="meta">Fließtext · Montserrat 400</div><div class="muted" style="max-width:62ch">Ihre Kundinnen und Kunden suchen zuerst bei Google. Wir sorgen dafür, dass sie dort Ihre richtigen Öffnungszeiten, schöne Fotos und einen Termin-Button finden – auf Deutsch und in einer zweiten Sprache Ihrer Wahl. Ç Ğ İ Ş Ö Ü ß €</div></div>
+    <div class="spec"><div class="meta">Label · Montserrat, gesperrt</div><div class="caps">Sichtbar. Gefunden. Gebucht.</div></div>
+    <p class="muted" style="margin-top:var(--space-5);font-size:.9rem">Beide Schriften unter freier Lizenz (SIL OFL 1.1), lokal eingebunden – kein Abruf bei Google.</p>
+  </div>
+</section>
 
-    <h3 style="margin:var(--space-6) 0 var(--space-4)">Buttons</h3>
-    <div class="row">
-      <a class="btn btn-primary" href="#"><span class="dot"></span>Kostenlose Erstberatung</a>
-      <a class="btn btn-secondary" href="#">Leistungen ansehen</a>
-      <a class="btn btn-link" href="#">Mehr zum Ablauf</a>
-    </div>
-    <div class="row is-night" style="padding:var(--space-5);border-radius:var(--radius-m);margin-top:var(--space-4)">
-      <a class="btn btn-primary" href="#"><span class="dot"></span>Kostenlose Erstberatung</a>
-      <a class="btn btn-secondary" href="#">Leistungen ansehen</a>
-    </div>
-    <p class="muted" style="font-size:.9rem;margin-top:var(--space-3)">Der Lichtpunkt im Haupt-Button ist das Wiedererkennungszeichen – nur beim wichtigsten Button einer Seite. Mindesthöhe 48 px (Daumen-tauglich).</p>
+<!-- 4 BILDWELT -->
+<section>
+  <div class="sec-head"><p class="caps">04 · Bildwelt</p><h2>Architektur in der <span class="it">Dämmerung.</span></h2></div>
+  <div class="bento">
+    <div class="tile img c4 r2"><img src="images/hero-gebaeude-mond.webp" alt=""></div>
+    <div class="tile img c8"><img src="images/himmel-wolken.webp" alt=""></div>
+    <div class="tile img c4"><img src="images/himmel-sterne.webp" alt=""></div>
+    <div class="tile img c4"><img src="images/berg-daemmerung.webp" alt=""></div>
+  </div>
+  <p class="muted" style="margin-top:var(--space-4);font-size:.9rem">Alle Bilder stammen aus dem Moodboard (<code>brand/images/</code>). Hinweis: Sie sind Ausschnitte einer Collage und auf großen Bildschirmen leicht weich.</p>
+</section>
 
-    <div class="grid g3" style="margin-top:var(--space-7);align-items:start">
-      <div class="pkg">
-        <p class="label" style="margin:0">Start</p>
-        <div class="price">39 € <small>/ Monat</small></div>
-        <div class="sub">+ 390 € einmalige Einrichtung</div>
-        <ul><li>One-Pager · Deutsch + 1 Sprache</li><li>EU-Hosting, Impressum, Datenschutz</li><li>Google-Profil einrichten</li></ul>
-      </div>
-      <div class="pkg pop">
-        <span class="tag">Beliebt</span>
-        <p class="label" style="margin:0;color:var(--mist-100)">Standard</p>
-        <div class="price">59 € <small>/ Monat</small></div>
-        <div class="sub">+ 590 € einmalige Einrichtung</div>
-        <ul><li>Website bis 5 Seiten</li><li>Online-Terminbuchung</li><li>Google-Profil-Pflege</li></ul>
-        <a class="btn btn-primary" href="#" style="background:var(--cream-50);color:var(--night-900)"><span class="dot"></span>Paket anfragen</a>
-      </div>
-      <div>
-        <div class="arch"></div>
-        <p class="arch-cap">Rundbogen-Rahmen für Projektbilder – das Schaufenster-Motiv aus Richtung C als Gestaltungselement.</p>
-        <span class="tag outline" style="margin-top:var(--space-3)">Konzeptarbeit</span>
-        <p class="arch-cap">Pflicht-Kennzeichnung für alle Demo-Projekte.</p>
-      </div>
+<!-- 5 BAUSTEINE -->
+<section>
+  <div class="sec-head"><p class="caps">05 · Bausteine</p><h2>Bausteine für die <span class="it">Website.</span></h2></div>
+  <div class="bento">
+    <div class="tile c6">
+      <p class="label">Buttons</p>
+      <div class="row"><a class="btn btn-primary" href="#">Kostenlose Erstberatung →</a><a class="btn btn-ghost" href="#">Leistungen ansehen</a></div>
+      <div class="row" style="margin-top:var(--space-5);background:var(--cream);padding:var(--space-4);border-radius:var(--radius-card)"><a class="btn btn-dark" href="#">Paket anfragen →</a></div>
     </div>
-
-    <h3 style="margin:var(--space-7) 0 var(--space-4)">Formularfeld</h3>
-    <div class="field">
-      <label for="f1">Ihr Unternehmen</label>
-      <input id="f1" placeholder="z. B. Friseursalon in Kornwestheim">
-      <span class="hint">Damit wir uns vorab ein Bild machen können.</span>
+    <div class="tile c6">
+      <p class="label">Icons</p>
+      <div class="icons">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="currentColor" stroke="none"/></svg>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7" y="9" width="26" height="17" rx="2"/><path d="M3 30h34"/></svg>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4 33 9v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="m14 20 4 4 8-8"/></svg>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 34V24M16 34V18M24 34V12M32 34V6"/></svg>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="8" width="28" height="26" rx="2"/><path d="M6 15h28M13 4v7M27 4v7"/></svg>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 36s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19Z"/><circle cx="20" cy="17" r="4"/></svg>
+      </div>
+      <p class="muted" style="margin-top:var(--space-4);font-size:.85rem">Feine Linien-Icons (1,4 px) wie im Moodboard: Website, Datenschutz, Sichtbarkeit, Buchung, Standort.</p>
+    </div>
+    <div class="pkg c4">
+      <p class="caps" style="margin:0">Start</p>
+      <div class="price">39 € <small>/ Monat</small></div>
+      <p class="muted" style="font-size:.88rem;margin:0">+ 390 € einmalige Einrichtung</p>
+      <ul><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#BFC1E3"/></svg>One-Pager · Deutsch + 1 Sprache</li><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#BFC1E3"/></svg>EU-Hosting, Impressum, Datenschutz</li><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#BFC1E3"/></svg>Google-Profil einrichten</li></ul>
+      <a class="btn btn-ghost" href="#">Paket anfragen</a>
+    </div>
+    <div class="pkg pop c4">
+      <span class="badge">Beliebt</span>
+      <p class="caps" style="margin:var(--space-4) 0 0">Standard</p>
+      <div class="price">59 € <small>/ Monat</small></div>
+      <p class="muted" style="font-size:.88rem;margin:0">+ 590 € einmalige Einrichtung</p>
+      <ul><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#F3E1D3"/></svg>Website bis 5 Seiten</li><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#F3E1D3"/></svg>Online-Terminbuchung</li><li><svg width="12" height="12" viewBox="0 0 40 40"><path d="M20 3C21 15 25 19 37 20 25 21 21 25 20 37 19 25 15 21 3 20 15 19 19 15 20 3Z" fill="#F3E1D3"/></svg>Google-Profil-Pflege</li></ul>
+      <a class="btn btn-primary" href="#">Paket anfragen →</a>
+    </div>
+    <div class="tile c4">
+      <p class="label">Kennzeichnungen</p>
+      <div class="row"><span class="badge">Beliebt</span><span class="badge outline">Konzeptarbeit</span></div>
+      <p class="muted" style="margin-top:var(--space-4);font-size:.88rem">„Konzeptarbeit“ ist Pflicht bei allen Demo-Projekten – keine erfundenen Kunden.</p>
+      <p class="label" style="margin-top:var(--space-6)">Formularfeld</p>
+      <label for="f" style="display:block;font-size:.9rem;margin-bottom:var(--space-2)">Ihr Unternehmen</label>
+      <input id="f" placeholder="z. B. Friseursalon in Kornwestheim" style="width:100%;font:inherit;padding:.85em 1em;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--ivory);min-height:48px">
     </div>
   </div>
 </section>
 
-<!-- 6 BILDSPRACHE + NO-GOS -->
-<section style="background:var(--cream-100)">
-  <div class="wrap grid g2">
-    <div>
-      <p class="label"><span class="n">06</span>Bildsprache</p>
-      <h2>Echte Läden, echtes <em class="a">Licht.</em></h2>
-      <p>Schaufenster und Eingänge in der Dämmerung, Hände bei der Arbeit, Details wie Schere, Tasse, Kamm. Natürliches Licht, ruhige Bildausschnitte, keine gestellten Lächel-Fotos.</p>
-      <p class="muted">Später gern: eigene Fotos aus Stuttgart, Ludwigsburg und Kornwestheim – das schafft mehr Vertrauen als jedes Stockfoto.</p>
-    </div>
-    <div>
-      <p class="label">Nicht verwenden</p>
-      <ul class="dont">
-        <li><b>Kein vierzackiger Stern ✦</b> – wirkt wie ein KI-Produkt.</li>
-        <li><b>Kein Mond, keine Sterne, kein Lila</b> – Dämmerung, nicht Fantasy.</li>
-        <li><b>Keine Verläufe im Logo</b>, keine Schatten, keine 3D-Effekte.</li>
-        <li><b>Bernstein nie als große Fläche</b> – Licht ist ein Akzent.</li>
-        <li><b>Keine Tech-Sprache</b> („innovative Lösungen“) – wir reden wie mit einem Ladeninhaber.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="is-night">
-  <div class="wrap row" style="justify-content:space-between">
-    <img src="logo/lockup-monogramm-negativ.svg" alt="Blue Hour" style="height:26px;width:auto">
-    <span class="muted">Entwurf Phase 2 – Name vorbehaltlich Markenprüfung</span>
-  </div>
+<footer>
+  <img src="logo/logo-horizontal-negativ.svg" alt="Blue Hour">
+  <span class="muted" style="font-size:.85rem">Styleguide Phase 2 · exakt nach Moodboard · Name vorbehaltlich Markenprüfung</span>
 </footer>
-
+</div>
 </body>
 </html>

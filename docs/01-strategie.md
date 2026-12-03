@@ -16,6 +16,7 @@ Friseure/Barbershops, Kosmetik- und Nagelstudios, Physio/kleine Praxen, Cafés/R
 4. Datenschutzfreundlich gebaut (EU-Hosting, keine Tracking-Cookies, lokale Schriften) – keine Garantie auf Rechtssicherheit
 
 ## Entscheidungen
-- Ansprache: „Sie“ *(Vorschlag – noch offen)*
-- Schrift: Mix – Bricolage Grotesque + Instrument Serif Italic als Akzent
-- Technik: Astro (statisch) *(Vorschlag – noch offen)*
+- Ansprache: „Sie“
+- Gestaltung: exakt nach Moodboard (Stern-Logo mit Bogen, Playfair Display + Montserrat, Midnight/Indigo/Lavender/Peach/Gold, Bilder aus dem Moodboard)
+- Logo ohne Unterzeile
+- Technik: Astro (statisch) + React-Inseln für React Bits
