@@ -1,0 +1,54 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wireframe Startseite</title>
+<link rel="stylesheet" href="../../brand/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1226;color:#DDE1F0;font-family:var(--font-body);font-size:14px}
+.w{max-width:1200px;margin:auto;padding:0 20px}
+.sec{border:1px dashed #3B4877;border-radius:14px;margin:14px 0;padding:22px;position:relative}
+.tag{position:absolute;top:-10px;left:16px;background:#0B1226;padding:0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#BFC1E3}
+.fx{position:absolute;top:-10px;right:16px;background:#E2AF7D;color:#050B1F;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.box{background:#16203F;border-radius:10px;padding:14px;color:#AEB4D3}
+.img{background:repeating-linear-gradient(45deg,#1A2547,#1A2547 8px,#1F2B52 8px,#1F2B52 16px);border-radius:10px;display:grid;place-items:center;color:#8E96BF;font-size:12px}
+.h{font-family:var(--font-display);color:#F7EFE8;margin:0}.it{font-style:italic;color:#BFC1E3}
+.btn{display:inline-block;padding:9px 16px;border-radius:99px;background:#F3E1D3;color:#050B1F;font-weight:600;font-size:12px}
+.btn.o{background:none;border:1px solid #6F78A8;color:#DDE1F0}
+.g{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.l{height:8px;background:#2A3560;border-radius:4px;margin:7px 0}.l.s{width:60%}
+.pop{outline:2px solid #E2AF7D;outline-offset:3px}
+.bar{display:none}
+@media(max-width:700px){.g3,.g4,.g2{grid-template-columns:1fr}.nav{display:none}.bar{display:flex;position:sticky;bottom:0;background:#050B1F;border-top:1px solid #3B4877;justify-content:space-around;padding:10px;margin:0 -20px}.hero{grid-template-columns:1fr!important}.hero .img{order:-1;min-height:220px!important}}
+</style></head><body><div class="w">
+
+<div class="sec"><span class="tag">1 Header</span><div class="row"><img src="../../brand/logo/logo-horizontal-negativ.svg" style="height:30px"><span class="nav" style="margin-left:auto;display:flex;gap:18px">Leistungen ▾ · Preise · Beispielprojekte · Über uns · Kontakt</span><span class="btn">Erstberatung →</span></div></div>
+
+<div class="sec"><span class="tag">2 Hero</span><span class="fx">BlurText · ShinyText · Particles</span>
+<div class="g hero" style="grid-template-columns:1.1fr 1fr;align-items:stretch">
+<div style="padding:20px 0"><h1 class="h" style="font-size:44px;line-height:1.05">Make Your Business<br><span class="it">Shine.</span></h1>
+<p>Moderne Websites, starke Google-Profile und einfache Online-Terminbuchung für lokale Unternehmen in der Region Stuttgart.</p>
+<div class="row"><span class="btn">Kostenlose Erstberatung →</span><span class="btn o">Leistungen ansehen</span></div>
+<p style="font-size:12px;color:#BFC1E3">EU-Hosting · ohne Tracking-Cookies · Deutsch + Ihre Sprache</p><p style="font-size:11px">⌄ Nach unten scrollen</p></div>
+<div class="img" style="min-height:300px">Bild: Gebäude mit Mond (Moodboard)</div></div></div>
+
+<div class="sec"><span class="tag">3 Für wen</span><span class="fx">RotatingText</span><h2 class="h" style="font-size:26px">Für Ihren <span class="it">Barbershop ▸ Kosmetikstudio ▸ Café …</span></h2></div>
+
+<div class="sec"><span class="tag">4 Leistungen</span><span class="fx">SpotlightCard</span><h2 class="h" style="font-size:26px;margin-bottom:14px">Drei Leistungen. <span class="it">Ein Ansprechpartner.</span></h2>
+<div class="g g3"><div class="box">✦ <b>Website</b><div class="l"></div><div class="l s"></div><div class="l"></div>Mehr →</div><div class="box">✦ <b>Google-Profil</b><div class="l"></div><div class="l s"></div><div class="l"></div>Mehr →</div><div class="box">✦ <b>Online-Buchung</b><div class="l"></div><div class="l s"></div><div class="l"></div>Mehr →</div></div></div>
+
+<div class="sec"><span class="tag">5 Vorteile (Bento wie Moodboard)</span><span class="fx">AnimatedContent</span>
+<div class="g g4"><div class="box">Zweisprachig</div><div class="img" style="min-height:90px">Bild Laptop</div><div class="box">Alles aus einer Hand</div><div class="box">Feste Monatspauschale</div><div class="box">Änderungen in 3 Werktagen</div><div class="box">Datenschutzfreundlich</div><div class="img" style="min-height:90px">Bild Horizont</div><div class="box">Persönlich vor Ort</div></div></div>
+
+<div class="sec"><span class="tag">6 Ablauf</span><span class="fx">ScrollReveal</span><div class="g g4"><div class="box"><b>01</b> Erstgespräch</div><div class="box"><b>02</b> Konzept &amp; Inhalte</div><div class="box"><b>03</b> Umsetzung &amp; Freigabe</div><div class="box"><b>04</b> Live &amp; Betreuung</div></div></div>
+
+<div class="sec"><span class="tag">7 Beispielprojekte</span><span class="fx">TiltedCard</span><div class="g g3"><div><div class="img" style="min-height:130px">Barbershop</div><small>Konzeptarbeit</small></div><div><div class="img" style="min-height:130px">Kosmetikstudio</div><small>Konzeptarbeit</small></div><div><div class="img" style="min-height:130px">Café</div><small>Konzeptarbeit</small></div></div></div>
+
+<div class="sec"><span class="tag">8 Pakete</span><span class="fx">StarBorder</span><div class="g g3"><div class="box"><b>Start</b><br><span class="h" style="font-size:28px">39 €</span>/Monat<br>+ 390 € Einrichtung<div class="l"></div><div class="l s"></div>1. Jahr: 858 €</div><div class="box pop"><span class="btn" style="padding:2px 8px;font-size:10px">Beliebt</span><br><b>Standard</b><br><span class="h" style="font-size:28px">59 €</span>/Monat<br>+ 590 € Einrichtung<div class="l"></div><div class="l s"></div>1. Jahr: 1.298 €</div><div class="box"><b>Plus</b><br><span class="h" style="font-size:28px">89 €</span>/Monat<br>+ 890 € Einrichtung<div class="l"></div><div class="l s"></div>1. Jahr: 1.958 €</div></div>
+<p style="font-size:12px">★ Für unsere ersten 3 Kunden: 50 % auf die Einrichtung – gegen Referenz und Google-Bewertung · <u>Alle Details zu den Preisen</u></p></div>
+
+<div class="sec"><span class="tag">9 FAQ</span><div class="g"><div class="box">▸ Wie lange ist die Laufzeit?</div><div class="box">▸ Ich kenne mich mit Technik nicht aus – geht das trotzdem?</div><div class="box">▸ Welche zweite Sprache ist möglich?</div></div></div>
+
+<div class="sec"><span class="tag">10 Kontakt</span><div class="g g2"><div><h2 class="h" style="font-size:26px">Lassen Sie uns <span class="it">sprechen.</span></h2><p>Telefon · WhatsApp · E-Mail</p></div><div class="box">Name · E-Mail oder Telefon · Wunschleistung ▾ · Nachricht<br><br><span class="btn">Anfrage senden →</span></div></div></div>
+
+<div class="sec"><span class="tag">11 Footer</span>Logo · Leistungen · Stuttgart · Ludwigsburg · Kornwestheim · Impressum · Datenschutz · AGB</div>
+
+<div class="bar"><span>📞 Anrufen</span><span>WhatsApp</span><span class="btn">Erstberatung</span></div>
+</div></body></html>
