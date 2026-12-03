@@ -103,6 +103,8 @@ Philosophie · Qualität · Persönliche Betreuung · Platz für Foto und kurze 
 Formular (Name, Unternehmen, E-Mail, Telefon, Wunschleistung, Nachricht) → `[FORM_ENDPOINT]` · E-Mail · Telefon · WhatsApp-Link · Datenschutz-Hinweis unter dem Button · Spam-Schutz per unsichtbarem Feld (kein Captcha-Dienst nötig)
 
 ### Lokale Seiten (Stuttgart / Ludwigsburg / Kornwestheim)
+
+> **Gestrichen (Dez. 2026):** Keine Städteseiten. Versteckte Seiten nur für Google gelten als Doorway Pages (Spam-Richtlinie) – deshalb ganz weggelassen.
 Eigener Einleitungstext je Ort · typische Branchen dort · „Termin bei Ihnen vor Ort“ · Leistungen kurz · Pakete-Link · CTA. Strukturierte Daten (LocalBusiness / ProfessionalService) mit `areaServed`.
 
 ---
