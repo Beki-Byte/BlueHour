@@ -7,7 +7,7 @@ interface Props { lang: Lang; title?: string; accent?: string; sub?: string }
 const { lang } = Astro.props;
 const u = t(lang);
 const title = Astro.props.title ?? (lang === 'de' ? 'Das Erstgespräch kostet nichts.' : 'The first consultation is free.');
-const accent = Astro.props.accent ?? (lang === 'de' ? 'Die ersten drei Kunden zahlen die halbe Einrichtung.' : 'Our first three clients pay half the setup fee.');
+const accent = Astro.props.accent ?? (lang === 'de' ? 'Die ersten drei Kunden zahlen nur die halben Startkosten.' : 'Our first three clients pay only half the setup cost.');
 const sub = Astro.props.sub ?? (lang === 'de'
   ? `Unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`
   : `No obligation. We reply within ${site.antwortzeit.en}.`);
