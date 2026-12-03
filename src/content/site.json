@@ -16,7 +16,7 @@
     "en": "Hello Blue Hour, I'm interested in a free initial consultation."
   },
   "formEndpoint": "[FORM_ENDPOINT]",
-  "antwortzeit": { "de": "1–2 Werktage", "en": "1–2 business days" },
+  "antwortzeit": { "de": "1–2 Werktagen", "en": "1–2 business days" },
   "region": ["Stuttgart", "Ludwigsburg", "Kornwestheim"],
   "gruendung": "2026",
   "statistik": {

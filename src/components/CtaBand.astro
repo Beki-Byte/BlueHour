@@ -6,11 +6,11 @@ import { t, routes, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; title?: string; accent?: string; sub?: string }
 const { lang } = Astro.props;
 const u = t(lang);
-const title = Astro.props.title ?? (lang === 'de' ? 'Lassen Sie Ihr Unternehmen' : 'Let your business');
-const accent = Astro.props.accent ?? (lang === 'de' ? 'leuchten.' : 'shine.');
+const title = Astro.props.title ?? (lang === 'de' ? 'Das Erstgespräch kostet nichts.' : 'The first consultation is free.');
+const accent = Astro.props.accent ?? (lang === 'de' ? 'Die ersten drei Kunden zahlen die halbe Einrichtung.' : 'Our first three clients pay half the setup fee.');
 const sub = Astro.props.sub ?? (lang === 'de'
-  ? `Kostenloses Erstgespräch, unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`
-  : `Free, no-obligation first conversation. We reply within ${site.antwortzeit.en}.`);
+  ? `Unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`
+  : `No obligation. We reply within ${site.antwortzeit.en}.`);
 ---
 <section class="section">
   <div class="wrap">

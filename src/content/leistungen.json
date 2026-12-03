@@ -26,7 +26,7 @@
         "vorteile": [
           { "t": "Schnell geladen", "d": "Schlanke, statische Seiten – auch mit schwachem Netz." },
           { "t": "In Ihrer Sprache", "d": "Kundinnen und Kunden lesen Ihr Angebot in ihrer Muttersprache." },
-          { "t": "Datenschutzfreundlich", "d": "Keine Tracking-Cookies, kein Cookie-Banner nötig." },
+          { "t": "Kein Cookie-Banner nötig", "d": "Keine Tracking-Cookies, EU-Hosting, lokale Schriften." },
           { "t": "Immer aktuell", "d": "Änderungen per WhatsApp schicken – Umsetzung in 3 Werktagen." }
         ]
       },
@@ -49,7 +49,7 @@
         "vorteile": [
           { "t": "Loads fast", "d": "Lean, static pages – even on a weak connection." },
           { "t": "In your language", "d": "Customers read about your business in their native language." },
-          { "t": "Privacy-friendly", "d": "No tracking cookies, no cookie banner needed." },
+          { "t": "No cookie banner needed", "d": "No tracking cookies, EU hosting, local fonts." },
           { "t": "Always up to date", "d": "Send changes via WhatsApp – done within 3 business days." }
         ]
       }

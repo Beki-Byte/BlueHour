@@ -15,7 +15,7 @@ const address = `${site.strasse}, ${site.plz} ${site.ort}`;
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 ---
 <Base lang={lang} title={de ? 'Kontakt – kostenlose Erstberatung' : 'Contact – free consultation'} description={de ? `Schreiben Sie uns für eine kostenlose Erstberatung – per Formular, Telefon, E-Mail oder WhatsApp. Antwort innerhalb von ${site.antwortzeit.de}.` : `Get in touch for a free consultation – via form, phone, email or WhatsApp. Reply within ${site.antwortzeit.en}.`} alt={routes.contact[de ? 'en' : 'de']} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs)]}>
-  <PageHero eyebrow={u.nav.contact} title={de ? 'Lassen Sie uns' : "Let's"} accent={de ? 'sprechen.' : 'talk.'} sub={de ? `Erzählen Sie uns kurz von Ihrem Betrieb. Die Erstberatung ist kostenlos und unverbindlich – wir melden uns innerhalb von ${site.antwortzeit.de}.` : `Tell us briefly about your business. The consultation is free and without obligation – we'll get back to you within ${site.antwortzeit.en}.`} image="wellen-seide" crumbs={crumbs} />
+  <PageHero eyebrow={u.nav.contact} title={de ? 'Schreiben Sie uns,' : 'Tell us'} accent={de ? 'was Sie vorhaben.' : 'what you have in mind.'} sub={de ? `Erzählen Sie uns kurz von Ihrem Betrieb. Die Erstberatung ist kostenlos und unverbindlich – wir melden uns innerhalb von ${site.antwortzeit.de}.` : `Tell us briefly about your business. The consultation is free and without obligation – we'll get back to you within ${site.antwortzeit.en}.`} image="wellen-seide" crumbs={crumbs} />
   <section class="section tight">
     <div class="wrap grid-c">
       <div class="tile"><ContactForm lang={lang} /></div>
