@@ -5,8 +5,9 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
+<div class="steps-progress" aria-hidden="true"></div>
 <Reveal client:visible stagger={0.14}>
-<ol class="steps">
+<ol class="steps" data-steps>
   {ablauf[lang].map((s, i) => (
     <li>
       <span class="n" aria-hidden="true">0{i + 1}</span>

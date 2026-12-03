@@ -15,7 +15,7 @@ const sub = Astro.props.sub ?? (lang === 'de'
 <section class="section">
   <div class="wrap">
     <div class="cta-band">
-      <Image src={img('wellen-seide')} alt="" widths={[640, 1104]} sizes="(min-width: 1200px) 1200px, 100vw" loading="lazy" />
+      <Image data-parallax src={img('wellen-seide')} alt="" widths={[640, 1104]} sizes="(min-width: 1200px) 1200px, 100vw" loading="lazy" />
       <Title client:visible text={title} accent={accent} />
       <p class="lead">{sub}</p>
       <div class="btns">

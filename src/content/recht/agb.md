@@ -31,9 +31,9 @@ description: AGB von Blue Hour für Website-, Google-Profil- und Buchungsleistun
 
 ## § 4 Änderungen im Rahmen der Betreuung
 
-(1) Im monatlichen Preis ist je nach Paket ein Kontingent an Änderungen enthalten. Eine **kleine Änderung** (ca. 15 Minuten, z. B. Text ändern, Bild tauschen, Öffnungszeiten oder Preise anpassen) zählt einfach. Eine **mittlere Änderung** (ca. 1 Stunde, z. B. neuer Abschnitt oder neue Seite im bestehenden Design) zählt dreifach. **Große Updates** (z. B. neues Design, neue Funktionen, Branding) sind nicht enthalten und werden gesondert angeboten.
+(1) Im monatlichen Preis ist je nach Paket ein Kontingent an Änderungen enthalten. Eine **kleine Änderung** (ca. 15 Minuten, z. B. Text ändern, Bild tauschen, Öffnungszeiten oder Preise anpassen) zählt einfach. Eine **mittlere Änderung** (ca. 1 Stunde, z. B. neuer Abschnitt oder neue Seite im bestehenden Design) zählt dreifach. **Große Updates** (z. B. neues Design, neue Funktionen, Branding) sind nicht enthalten und werden nach Aufwand zum Stundensatz von [STUNDENSATZ] € abgerechnet; vorab erhält der Kunde eine Schätzung des Aufwands.
 
-(2) Nicht genutzte Änderungen verfallen am Monatsende. Zusätzliche Änderungen werden nach der jeweils gültigen Preisliste abgerechnet (derzeit: kleine Änderung 10 €, mittlere Änderung 30 €, 5er-Paket kleine Änderungen 40 € ohne Ablaufdatum, Express-Umsetzung innerhalb von 24 Stunden +50 %).
+(2) Nicht genutzte Änderungen verfallen am Monatsende. Zusätzliche Änderungen werden nach der jeweils gültigen Preisliste abgerechnet (derzeit: kleine Änderung 10 €, mittlere Änderung 30 €, 5er-Paket kleine Änderungen 40 € ohne Ablaufdatum, Express-Umsetzung einer zusätzlichen Änderung innerhalb von 24 Stunden: Aufschlag von 50 % auf deren Preis).
 
 (3) Änderungen werden in der Regel innerhalb von 3 Werktagen umgesetzt. Fehler, die Blue Hour zu vertreten hat, werden kostenlos behoben und nicht auf das Kontingent angerechnet.
 

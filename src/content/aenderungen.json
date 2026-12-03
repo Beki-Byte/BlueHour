@@ -3,40 +3,152 @@
   "stufen": [
     {
       "id": "klein",
-      "titel": { "de": "Kleine Änderung", "en": "Small change" },
-      "zaehlt": { "de": "zählt 1× · ca. 15 Minuten", "en": "counts 1× · approx. 15 minutes" },
+      "titel": {
+        "de": "Kleine Änderung",
+        "en": "Small change"
+      },
+      "zaehlt": {
+        "de": "zählt 1× · ca. 15 Minuten",
+        "en": "counts 1× · approx. 15 minutes"
+      },
       "beispiele": {
-        "de": ["Text ändern", "Bild tauschen", "Öffnungszeiten oder Preise anpassen", "Einen Punkt hinzufügen"],
-        "en": ["Edit a text", "Swap an image", "Update opening hours or prices", "Add an item"]
+        "de": [
+          "Text ändern",
+          "Bild tauschen",
+          "Öffnungszeiten oder Preise anpassen",
+          "Einen Punkt hinzufügen"
+        ],
+        "en": [
+          "Edit a text",
+          "Swap an image",
+          "Update opening hours or prices",
+          "Add an item"
+        ]
       }
     },
     {
       "id": "mittel",
-      "titel": { "de": "Mittlere Änderung", "en": "Medium change" },
-      "zaehlt": { "de": "zählt 3× · ca. 1 Stunde", "en": "counts 3× · approx. 1 hour" },
+      "titel": {
+        "de": "Mittlere Änderung",
+        "en": "Medium change"
+      },
+      "zaehlt": {
+        "de": "zählt 3× · ca. 1 Stunde",
+        "en": "counts 3× · approx. 1 hour"
+      },
       "beispiele": {
-        "de": ["Neuer Abschnitt", "Neue Seite im bestehenden Design", "Bereiche umsortieren"],
-        "en": ["New section", "New page in the existing design", "Rearrange sections"]
+        "de": [
+          "Neuer Abschnitt",
+          "Neue Seite im bestehenden Design",
+          "Bereiche umsortieren"
+        ],
+        "en": [
+          "New section",
+          "New page in the existing design",
+          "Rearrange sections"
+        ]
       }
     },
     {
       "id": "gross",
-      "titel": { "de": "Großes Update", "en": "Major update" },
-      "zaehlt": { "de": "nicht im Paket · eigenes Angebot", "en": "not included · separate quote" },
+      "titel": {
+        "de": "Großes Update",
+        "en": "Major update"
+      },
+      "zaehlt": {
+        "de": "nicht im Paket · nach Aufwand",
+        "en": "not included · billed by the hour"
+      },
       "beispiele": {
-        "de": ["Neues Design", "Neue Funktionen", "Logo oder Branding", "Komplett neue Website"],
-        "en": ["New design", "New features", "Logo or branding", "Completely new website"]
+        "de": [
+          "Neues Design",
+          "Neue Funktionen",
+          "Logo oder Branding",
+          "Komplett neue Website"
+        ],
+        "en": [
+          "New design",
+          "New features",
+          "Logo or branding",
+          "Completely new website"
+        ]
+      },
+      "preis": {
+        "de": "[STUNDENSATZ] € pro Stunde",
+        "en": "€[HOURLY RATE] per hour"
       }
     }
   ],
   "regeln": {
-    "de": ["Unsere eigenen Fehler korrigieren wir immer kostenlos.", "Nicht genutzte Änderungen verfallen am Monatsende.", "Umsetzung innerhalb von 3 Werktagen."],
-    "en": ["We always fix our own mistakes free of charge.", "Unused changes expire at the end of the month.", "Done within 3 business days."]
+    "de": [
+      "Unsere eigenen Fehler korrigieren wir immer kostenlos.",
+      "Nicht genutzte Änderungen verfallen am Monatsende.",
+      "Umsetzung innerhalb von 3 Werktagen."
+    ],
+    "en": [
+      "We always fix our own mistakes free of charge.",
+      "Unused changes expire at the end of the month.",
+      "Done within 3 business days."
+    ]
   },
   "zusatz": [
-    { "titel": { "de": "Kleine Änderung", "en": "Small change" }, "preis": { "de": "10 €", "en": "€10" } },
-    { "titel": { "de": "Mittlere Änderung", "en": "Medium change" }, "preis": { "de": "30 €", "en": "€30" } },
-    { "titel": { "de": "5er-Paket kleine Änderungen (ohne Ablaufdatum)", "en": "Pack of 5 small changes (never expires)" }, "preis": { "de": "40 €", "en": "€40" } },
-    { "titel": { "de": "Express-Umsetzung in 24 Stunden", "en": "Express – done within 24 hours" }, "preis": { "de": "+50 %", "en": "+50%" } }
+    {
+      "titel": {
+        "de": "Kleine Änderung",
+        "en": "Small change"
+      },
+      "preis": {
+        "de": "10 €",
+        "en": "€10"
+      }
+    },
+    {
+      "titel": {
+        "de": "Mittlere Änderung",
+        "en": "Medium change"
+      },
+      "preis": {
+        "de": "30 €",
+        "en": "€30"
+      }
+    },
+    {
+      "titel": {
+        "de": "5er-Paket kleine Änderungen (ohne Ablaufdatum)",
+        "en": "Pack of 5 small changes (never expires)"
+      },
+      "preis": {
+        "de": "40 €",
+        "en": "€40"
+      }
+    },
+    {
+      "titel": {
+        "de": "Express: fertig in 24 Stunden statt 3 Werktagen",
+        "en": "Express: done in 24 hours instead of 3 business days"
+      },
+      "preis": {
+        "de": "+50 %",
+        "en": "+50%"
+      },
+      "hinweis": {
+        "de": "Aufschlag auf eine bezahlte Zusatz-Änderung, z. B. kleine Änderung 15 € statt 10 €.",
+        "en": "Surcharge on a paid extra change, e.g. small change €15 instead of €10."
+      }
+    },
+    {
+      "titel": {
+        "de": "Großes Update (neues Design, neue Funktionen, Logo)",
+        "en": "Major update (new design, new features, logo)"
+      },
+      "preis": {
+        "de": "[STUNDENSATZ] € / Std.",
+        "en": "€[HOURLY RATE] / h"
+      },
+      "hinweis": {
+        "de": "Vorher bekommen Sie eine Schätzung der Stunden.",
+        "en": "You get an estimate of the hours beforehand."
+      }
+    }
   ]
 }

@@ -12,7 +12,7 @@ const shot = (p: (typeof projekte)[number]) => (p.typ === 'referenz' ? (p as any
 <div class="projects">
   {projekte.map((p) => (
     <a class="project" href={projectHref(lang, p.id)}>
-      <div class="shot">
+      <div class="shot" data-img-reveal>
         <Image src={img(shot(p))} alt={`${p[lang].name} – ${lang === 'de' ? 'Ansicht der Website' : 'website preview'}`} widths={[480, 800]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" />
         <span class={`badge${p.typ === 'konzept' ? ' outline' : ''}`}>{p.typ === 'referenz' ? u.reference : u.concept}</span>
       </div>

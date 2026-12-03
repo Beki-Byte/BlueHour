@@ -1,0 +1,26 @@
+---
+// Laufband mit echten Fakten. Ohne JS steht es still und ist komplett lesbar (umbricht).
+import type { Lang } from '../i18n/ui';
+const de = Astro.props.lang === 'de';
+const items = de
+  ? ['Website', 'Google-Profil', 'Online-Termine', 'EU-Hosting', 'Kein Cookie-Banner', 'Änderungen per WhatsApp', 'Ab 39 € im Monat']
+  : ['Website', 'Google profile', 'Online booking', 'EU hosting', 'No cookie banner', 'Changes via WhatsApp', 'From €39 a month'];
+interface Props { lang: Lang }
+---
+<section class="marquee" aria-label={de ? 'Kurz gesagt' : 'In short'}>
+  <div class="mq-track" data-marquee>
+    <ul class="mq-row">{items.map((x) => <li>{x}<span aria-hidden="true">✦</span></li>)}</ul>
+    <ul class="mq-row" aria-hidden="true">{items.map((x) => <li>{x}<span>✦</span></li>)}</ul>
+  </div>
+</section>
+<style>
+  .marquee{overflow:hidden;padding-block:clamp(1.4rem,3vw,2.4rem);border-block:1px solid var(--line)}
+  .mq-track{display:flex;width:max-content}
+  .mq-row{display:flex;list-style:none;margin:0;padding:0;flex:none}
+  .mq-row li{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.6rem);padding-right:clamp(1.2rem,3vw,2.6rem);font-family:var(--font-display);font-style:italic;font-size:clamp(1.6rem,1rem + 2.6vw,3.4rem);white-space:nowrap;color:var(--ivory)}
+  .mq-row li:nth-child(even){color:var(--lavender-light)}
+  .mq-row li span{font-style:normal;font-size:.5em;color:var(--gold)}
+  :global(html:not(.fx)) .mq-track{width:auto}
+  :global(html:not(.fx)) .mq-row{flex-wrap:wrap;justify-content:center;padding-inline:var(--gutter)}
+  :global(html:not(.fx)) .mq-row[aria-hidden]{display:none}
+</style>

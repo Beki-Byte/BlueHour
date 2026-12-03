@@ -28,7 +28,7 @@ const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { hre
   <section class="section tight">
     <div class="wrap shots">
       <div class="desk"><Tilted client:visible src={deskImg.src} alt={`${c.name} – ${de ? 'Desktop-Ansicht' : 'desktop view'}`} /></div>
-      <div class="mob"><Image src={img(mob)} alt={`${c.name} – ${de ? 'Ansicht auf dem Smartphone' : 'smartphone view'}`} widths={[260, 390]} sizes="260px" loading="lazy" /></div>
+      <div class="mob" data-img-reveal><Image src={img(mob)} alt={`${c.name} – ${de ? 'Ansicht auf dem Smartphone' : 'smartphone view'}`} widths={[260, 390]} sizes="260px" loading="lazy" /></div>
     </div>
   </section>
 

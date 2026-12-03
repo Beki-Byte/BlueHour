@@ -23,7 +23,7 @@ const icons = ['stern', 'chat', 'schild', 'hand'];
   <PageHero eyebrow={u.nav.about} title={c.h1} accent={c.h1Akzent} sub={c.intro} image="berg-daemmerung" crumbs={crumbs} />
   <section class="section tight">
     <div class="wrap split">
-      <div class="tile img story-img"><Image src={img('horizont-bogen')} alt="" widths={[480]} sizes="(min-width: 900px) 40vw, 100vw" loading="lazy" /></div>
+      <div class="tile img story-img" data-img-reveal><Image data-parallax src={img('horizont-bogen')} alt="" widths={[480]} sizes="(min-width: 900px) 40vw, 100vw" loading="lazy" /></div>
       <div>
         <p class="eyebrow">{site.name}</p>
         <p class="lead" style="color:var(--ivory)">{c.geschichte}</p>

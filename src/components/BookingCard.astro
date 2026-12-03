@@ -1,0 +1,61 @@
+---
+// Zeigt, was der Statement-Satz beschreibt: späte Suche → Ergebnis → freier Termin → gebucht.
+// Ohne JS / bei reduzierter Bewegung steht der Endzustand da; src/scripts/motion.ts spielt die Szene ab.
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const t = de ? {
+  label: 'Beispiel: Suche um 23:04 Uhr, Treffer mit Online-Termin, gebucht für Samstag 10:30',
+  day: 'Freitag', query: 'barbershop in der nähe', name: 'Ihr Betrieb', kind: 'Barbershop',
+  status: 'Online-Termin möglich', slotsLabel: 'Samstag', btn: 'Termin buchen', done: 'Gebucht · Sa 10:30',
+  slots: [['10:00', 'belegt'], ['10:30', 'frei'], ['11:15', 'frei']],
+} : {
+  label: 'Example: search at 11:04 pm, result with online booking, booked for Saturday 10:30',
+  day: 'Friday', query: 'barbershop near me', name: 'Your business', kind: 'Barbershop',
+  status: 'Online booking available', slotsLabel: 'Saturday', btn: 'Book appointment', done: 'Booked · Sat 10:30',
+  slots: [['10:00', 'taken'], ['10:30', 'free'], ['11:15', 'free']],
+};
+---
+<figure class="bcard" role="img" aria-label={t.label} data-bcard>
+  <div aria-hidden="true">
+    <div class="bc-top" data-b="1"><span class="bc-time">23:04</span><span class="bc-day">{t.day}</span></div>
+    <div class="bc-search" data-b="2">
+      <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="bc-q" data-q={t.query}>{t.query}</span><i class="bc-caret"></i>
+    </div>
+    <div class="bc-result" data-b="3">
+      <div class="bc-avatar">✦</div>
+      <div><p class="bc-name">{t.name}</p><p class="bc-kind">{t.kind} · <span>{t.status}</span></p></div>
+    </div>
+    <p class="bc-label" data-b="4">{t.slotsLabel}</p>
+    <div class="bc-slots" data-b="4">
+      {t.slots.map(([time, st], i) => <span class={`bc-slot${i === 0 ? ' off' : ''}${i === 1 ? ' pick' : ''}`}>{time}<small>{st}</small></span>)}
+    </div>
+    <div class="bc-btn" data-b="5">{t.btn}</div>
+    <div class="bc-done" data-b="6"><span class="bc-check">✓</span>{t.done}</div>
+  </div>
+</figure>
+
+<style>
+  .bcard{margin:0;width:min(100%,360px);justify-self:center;padding:22px;border-radius:30px;background:linear-gradient(160deg,rgba(28,38,84,.78),rgba(10,18,44,.88));border:1px solid rgba(191,193,227,.18);box-shadow:0 30px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(247,239,232,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:.92rem}
+  .bc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  .bc-time{font-family:var(--font-display);font-size:2.6rem;line-height:1;color:var(--ivory)}
+  .bc-day{color:var(--lavender-light);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .bc-search{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;background:rgba(247,239,232,.07);border:1px solid rgba(191,193,227,.16);color:var(--text-muted)}
+  .bc-q{color:var(--ivory);white-space:nowrap;overflow:hidden}
+  .bc-caret{width:1.5px;height:1.1em;background:var(--gold);margin-left:-6px;opacity:0}
+  .bc-result{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:rgba(247,239,232,.05)}
+  .bc-avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:#0B1433;font-size:1.1rem}
+  .bc-name{margin:0;font-family:var(--font-display);font-size:1.15rem;color:var(--ivory)}
+  .bc-kind{margin:2px 0 0;color:var(--text-muted);font-size:.8rem}
+  .bc-kind span{color:#9FD8B5}
+  .bc-label{margin:16px 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender-light)}
+  .bc-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bc-slot{display:grid;gap:1px;text-align:center;padding:9px 4px;border-radius:14px;border:1px solid rgba(191,193,227,.2);color:var(--ivory);font-weight:600}
+  .bc-slot small{font-weight:400;font-size:.68rem;color:var(--text-muted)}
+  .bc-slot.off{opacity:.4;text-decoration:line-through}
+  .bc-slot.pick{border-color:var(--gold);background:rgba(226,175,125,.14)}
+  .bc-btn{margin-top:14px;padding:12px;border-radius:999px;text-align:center;font-weight:600;background:var(--ivory);color:#0B1433}
+  .bc-done{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:#9FD8B5;font-weight:600;font-size:.88rem}
+  .bc-check{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#9FD8B5;color:#0B1433;font-size:.75rem}
+</style>

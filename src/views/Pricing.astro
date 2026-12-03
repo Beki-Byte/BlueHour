@@ -79,6 +79,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
           <div class={`tile${i === 0 ? ' cream' : ''}`}>
             <h3>{s.titel[lang]}</h3>
             <p class={i === 0 ? '' : 'muted'} style="font-weight:600;font-size:.9rem">{s.zaehlt[lang]}</p>
+            {'preis' in s && s.preis && <p class="stufe-preis">{(s.preis as Record<string, string>)[lang]}</p>}
             <ul class={`checks${i === 0 ? ' on-light' : ''}`}>{s.beispiele[lang].map((b) => <li>{b}</li>)}</ul>
           </div>
         ))}
@@ -97,7 +98,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
       </div>
       <div class="tile">
         <dl class="price-list">
-          {aend.zusatz.map((z) => (<div><dt>{z.titel[lang]}</dt><dd>{z.preis[lang]}</dd></div>))}
+          {aend.zusatz.map((z) => (<div><dt>{z.titel[lang]}{'hinweis' in z && z.hinweis && <small>{(z.hinweis as Record<string, string>)[lang]}</small>}</dt><dd>{z.preis[lang]}</dd></div>))}
         </dl>
       </div>
     </div>
@@ -115,5 +116,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
   .price-list div{display:flex;justify-content:space-between;gap:1em;padding:1em 0;border-bottom:1px solid var(--line)}
   .price-list div:last-child{border-bottom:0}
   .price-list dd{margin:0;font-family:var(--font-display);font-size:1.5rem;white-space:nowrap}
+  .price-list dt small{display:block;margin-top:.35em;font-size:.85rem;color:var(--text-muted);line-height:1.5}
+  .stufe-preis{margin:.2rem 0 1rem;font-family:var(--font-display);font-size:1.5rem;color:var(--gold)}
   .compare tbody th{font-weight:500}
 </style>
