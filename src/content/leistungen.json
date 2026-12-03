@@ -1,0 +1,180 @@
+{
+  "_hinweis": "Die drei Leistungen. 'h1' + 'h1Akzent' ergeben die Überschrift (Akzent = kursives Wort).",
+  "leistungen": [
+    {
+      "id": "website",
+      "nr": "01",
+      "icon": "website",
+      "faq": "website",
+      "pakete": ["start", "standard", "plus"],
+      "de": {
+        "slug": "website",
+        "name": "Website",
+        "teaser": "Ein moderner Auftritt, der auf dem Smartphone genauso überzeugt wie am Computer – auf Deutsch und in einer zweiten Sprache Ihrer Wahl.",
+        "punkte": ["Modernes Design, Mobile-First", "Deutsch + Sprache nach Wahl", "Impressum, Datenschutz, EU-Hosting"],
+        "metaTitle": "Website für lokale Unternehmen in Stuttgart – zweisprachig",
+        "metaDescription": "Moderne, schnelle Website für Friseure, Studios, Praxen und Cafés in der Region Stuttgart. Deutsch + Sprache nach Wahl, EU-Hosting, ohne Tracking-Cookies.",
+        "h1": "Ihre Website.",
+        "h1Akzent": "Zweisprachig.",
+        "sub": "Modern, schnell und auf jedem Smartphone schön – damit neue Kundinnen und Kunden sofort sehen, was Sie können.",
+        "probleme": [
+          { "t": "Nur Instagram, keine Website", "d": "Wer Sie bei Google sucht, findet keine Öffnungszeiten, keine Preise und keinen Weg, Sie zu erreichen." },
+          { "t": "Die alte Seite wirkt veraltet", "d": "Auf dem Handy verrutscht alles, Fotos sind klein, und Änderungen dauern Wochen." },
+          { "t": "Keine Zeit für Technik", "d": "Hosting, Datenschutz, Baukasten – das kostet Abende, die Sie lieber anders verbringen." }
+        ],
+        "bekommen": ["Modernes Design, für das Smartphone zuerst gebaut", "Deutsch + eine Sprache Ihrer Wahl (z. B. Türkisch, Englisch, Arabisch, Russisch)", "Kontaktformular", "WhatsApp-Button – ein einfacher Link, ohne fremde Widgets", "Google Maps, das erst nach einem Klick lädt", "SEO-Grundlagen: Titel, Beschreibungen, strukturierte Daten", "Impressum und Datenschutzerklärung", "Hosting in der EU"],
+        "vorteile": [
+          { "t": "Schnell geladen", "d": "Schlanke, statische Seiten – auch mit schwachem Netz." },
+          { "t": "In Ihrer Sprache", "d": "Kundinnen und Kunden lesen Ihr Angebot in ihrer Muttersprache." },
+          { "t": "Datenschutzfreundlich", "d": "Keine Tracking-Cookies, kein Cookie-Banner nötig." },
+          { "t": "Immer aktuell", "d": "Änderungen per WhatsApp schicken – Umsetzung in 3 Werktagen." }
+        ]
+      },
+      "en": {
+        "slug": "website",
+        "name": "Website",
+        "teaser": "A modern presence that looks just as good on a smartphone as on a computer – in German and a second language of your choice.",
+        "punkte": ["Modern, mobile-first design", "German + language of your choice", "Imprint, privacy policy, EU hosting"],
+        "metaTitle": "Websites for local businesses in Stuttgart – bilingual",
+        "metaDescription": "Modern, fast websites for hairdressers, studios, practices and cafés in the Stuttgart region. German + a language of your choice, EU hosting, no tracking cookies.",
+        "h1": "Your website.",
+        "h1Akzent": "Bilingual.",
+        "sub": "Modern, fast and beautiful on every phone – so new customers instantly see what you do.",
+        "probleme": [
+          { "t": "Instagram only, no website", "d": "People searching on Google find no opening hours, no prices and no way to reach you." },
+          { "t": "The old site looks outdated", "d": "Everything shifts on mobile, photos are tiny and changes take weeks." },
+          { "t": "No time for tech", "d": "Hosting, privacy rules, site builders – it costs evenings you'd rather spend differently." }
+        ],
+        "bekommen": ["Modern design, built for smartphones first", "German + one language of your choice (e.g. Turkish, English, Arabic, Russian)", "Contact form", "WhatsApp button – a simple link, no third-party widgets", "Google Maps that only loads after a click", "SEO basics: titles, descriptions, structured data", "Imprint and privacy policy", "Hosting in the EU"],
+        "vorteile": [
+          { "t": "Loads fast", "d": "Lean, static pages – even on a weak connection." },
+          { "t": "In your language", "d": "Customers read about your business in their native language." },
+          { "t": "Privacy-friendly", "d": "No tracking cookies, no cookie banner needed." },
+          { "t": "Always up to date", "d": "Send changes via WhatsApp – done within 3 business days." }
+        ]
+      }
+    },
+    {
+      "id": "google",
+      "nr": "02",
+      "icon": "google",
+      "faq": "google",
+      "pakete": ["start", "standard", "plus"],
+      "de": {
+        "slug": "google-profil",
+        "name": "Google-Profil",
+        "teaser": "Ihr Google-Unternehmensprofil – vollständig, mit schönen Fotos, richtigen Öffnungszeiten und Antworten auf Bewertungen.",
+        "punkte": ["Einrichtung und Kategorien", "Fotos, Leistungen, Öffnungszeiten", "Antworten auf Bewertungen"],
+        "metaTitle": "Google-Unternehmensprofil einrichten & pflegen – Region Stuttgart",
+        "metaDescription": "Wir richten Ihr Google-Unternehmensprofil ein und pflegen es: Kategorien, Öffnungszeiten, Fotos, Leistungen und Antworten auf Bewertungen.",
+        "h1": "Bei Google",
+        "h1Akzent": "gefunden werden.",
+        "sub": "Die meisten Kundinnen und Kunden sehen zuerst Ihr Google-Profil – noch vor Ihrer Website. Wir sorgen dafür, dass es überzeugt.",
+        "probleme": [
+          { "t": "Falsche Öffnungszeiten", "d": "Kundschaft steht vor verschlossener Tür – und schreibt eine schlechte Bewertung." },
+          { "t": "Keine oder alte Fotos", "d": "Ein Profil ohne gute Bilder wird schneller weggeklickt." },
+          { "t": "Bewertungen bleiben unbeantwortet", "d": "Dabei zeigen Antworten neuen Kunden, dass Ihnen Qualität wichtig ist." }
+        ],
+        "bekommen": ["Einrichtung oder Übernahme Ihres Profils", "Passende Kategorien", "Öffnungszeiten inklusive Feiertage", "Fotos auswählen und hochladen", "Leistungen und Beschreibung", "Antworten auf Bewertungen (ab Paket Standard)", "4 Google-Posts pro Monat (Paket Plus)"],
+        "vorteile": [
+          { "t": "Mehr Anrufe", "d": "Mit vollständigem Profil finden Kunden schneller den Anruf-Button." },
+          { "t": "Mehr Vertrauen", "d": "Gepflegte Fotos und Antworten wirken professionell." },
+          { "t": "Richtige Infos", "d": "Öffnungszeiten und Adresse stimmen – immer." },
+          { "t": "Keine Arbeit für Sie", "d": "Wir kümmern uns, Sie bekommen kurze Rückmeldungen." }
+        ]
+      },
+      "en": {
+        "slug": "google-business-profile",
+        "name": "Google Profile",
+        "teaser": "Your Google Business Profile – complete, with great photos, correct opening hours and replies to reviews.",
+        "punkte": ["Setup and categories", "Photos, services, opening hours", "Replies to reviews"],
+        "metaTitle": "Google Business Profile setup & care – Stuttgart region",
+        "metaDescription": "We set up and maintain your Google Business Profile: categories, opening hours, photos, services and replies to reviews.",
+        "h1": "Get found",
+        "h1Akzent": "on Google.",
+        "sub": "Most customers see your Google profile first – even before your website. We make sure it convinces them.",
+        "probleme": [
+          { "t": "Wrong opening hours", "d": "Customers find a locked door – and leave a bad review." },
+          { "t": "No photos or old ones", "d": "A profile without good images gets skipped faster." },
+          { "t": "Reviews stay unanswered", "d": "Yet replies show new customers that you care about quality." }
+        ],
+        "bekommen": ["Setting up or taking over your profile", "The right categories", "Opening hours including holidays", "Selecting and uploading photos", "Services and description", "Replies to reviews (from Standard package)", "4 Google posts per month (Plus package)"],
+        "vorteile": [
+          { "t": "More calls", "d": "A complete profile helps customers find the call button faster." },
+          { "t": "More trust", "d": "Fresh photos and replies look professional." },
+          { "t": "Correct info", "d": "Opening hours and address are always right." },
+          { "t": "No work for you", "d": "We handle it, you get short updates." }
+        ]
+      }
+    },
+    {
+      "id": "buchung",
+      "nr": "03",
+      "icon": "buchung",
+      "faq": "buchung",
+      "pakete": ["standard", "plus"],
+      "de": {
+        "slug": "online-terminbuchung",
+        "name": "Online-Buchung",
+        "teaser": "Termine rund um die Uhr – ohne Telefon während der Behandlung. Mit einem bewährten Buchungstool, sauber in Ihre Website eingebunden.",
+        "punkte": ["Fertiges Tool, Server in Deutschland", "Einrichtung und Einbindung", "Erinnerungen per E-Mail"],
+        "metaTitle": "Online-Terminbuchung einrichten – für Friseure, Studios & Praxen",
+        "metaDescription": "Wir richten ein bewährtes Buchungstool mit Servern in Deutschland ein und binden es in Ihre Website ein – für Termine rund um die Uhr.",
+        "h1": "Termine, die sich",
+        "h1Akzent": "selbst buchen.",
+        "sub": "Ihre Kundschaft bucht, wann sie will – auch abends und am Wochenende. Sie arbeiten in Ruhe weiter.",
+        "probleme": [
+          { "t": "Das Telefon klingelt während der Arbeit", "d": "Sie unterbrechen Kunden oder verpassen neue Anfragen." },
+          { "t": "Termine per WhatsApp-Chaos", "d": "Nachrichten gehen unter, Doppelbuchungen passieren." },
+          { "t": "Leere Lücken im Kalender", "d": "Abgesagte Termine werden nicht wieder vergeben." }
+        ],
+        "bekommen": ["Auswahl eines passenden Tools (z. B. Zeeg oder meetergo – Server in Deutschland, AV-Vertrag)", "Einrichtung Ihrer Leistungen, Dauer und Zeiten", "Einbindung in Ihre Website", "Automatische Bestätigungen und Erinnerungen", "Kurze Einweisung für Sie"],
+        "hinweis": "Wir programmieren kein eigenes Buchungssystem, sondern richten bewährte Tools ein. Für Arzt- und Zahnarztpraxen empfehlen wir spezialisierte Praxis-Software.",
+        "vorteile": [
+          { "t": "Rund um die Uhr", "d": "Buchungen auch nachts und am Sonntag." },
+          { "t": "Weniger Ausfälle", "d": "Erinnerungen senken vergessene Termine." },
+          { "t": "Mehr Ruhe", "d": "Weniger Telefonate während der Arbeit." },
+          { "t": "Datenschutz", "d": "Tools mit Servern in Deutschland und AV-Vertrag." }
+        ]
+      },
+      "en": {
+        "slug": "online-booking",
+        "name": "Online booking",
+        "teaser": "Appointments around the clock – no phone calls mid-treatment. A proven booking tool, neatly embedded in your website.",
+        "punkte": ["Proven tool, servers in Germany", "Setup and embedding", "Email reminders"],
+        "metaTitle": "Online booking setup – for salons, studios & practices",
+        "metaDescription": "We set up a proven booking tool with servers in Germany and embed it in your website – for appointments around the clock.",
+        "h1": "Appointments that",
+        "h1Akzent": "book themselves.",
+        "sub": "Your customers book whenever they like – even evenings and weekends. You keep working in peace.",
+        "probleme": [
+          { "t": "The phone rings mid-work", "d": "You interrupt customers or miss new requests." },
+          { "t": "WhatsApp booking chaos", "d": "Messages get lost, double bookings happen." },
+          { "t": "Empty gaps in your calendar", "d": "Cancelled slots don't get filled again." }
+        ],
+        "bekommen": ["Choosing a suitable tool (e.g. Zeeg or meetergo – servers in Germany, data processing agreement)", "Setting up your services, durations and hours", "Embedding it in your website", "Automatic confirmations and reminders", "A short introduction for you"],
+        "hinweis": "We don't build our own booking system – we set up proven tools. For doctors and dentists we recommend specialised practice software.",
+        "vorteile": [
+          { "t": "24/7", "d": "Bookings even at night and on Sundays." },
+          { "t": "Fewer no-shows", "d": "Reminders reduce forgotten appointments." },
+          { "t": "More calm", "d": "Fewer phone calls while you work." },
+          { "t": "Privacy", "d": "Tools with servers in Germany and a data processing agreement." }
+        ]
+      }
+    }
+  ],
+  "ablauf": {
+    "de": [
+      { "t": "Erstgespräch", "d": "Kostenlos, persönlich oder per Video. Wir lernen Ihren Betrieb kennen und empfehlen das passende Paket." },
+      { "t": "Konzept & Inhalte", "d": "Wir schreiben die Texte mit Ihnen, wählen Fotos aus und zeigen Ihnen einen ersten Entwurf." },
+      { "t": "Umsetzung & Freigabe", "d": "Wir bauen alles fertig. Sie prüfen in Ruhe und geben frei." },
+      { "t": "Live & Betreuung", "d": "Ihre Seite geht online. Danach kümmern wir uns jeden Monat um Änderungen und Pflege." }
+    ],
+    "en": [
+      { "t": "First conversation", "d": "Free, in person or via video. We get to know your business and recommend the right package." },
+      { "t": "Concept & content", "d": "We write the texts with you, choose photos and show you a first draft." },
+      { "t": "Build & approval", "d": "We build everything. You review at your own pace and approve." },
+      { "t": "Live & care", "d": "Your site goes live. Every month we take care of changes and maintenance." }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+---
+import ProjectDetail from '../../views/ProjectDetail.astro';
+import { projekte } from '../../lib/data';
+export function getStaticPaths() { return projekte.map((p) => ({ params: { slug: p.de.slug }, props: { id: p.id } })); }
+---
+<ProjectDetail lang="de" id={Astro.props.id} />

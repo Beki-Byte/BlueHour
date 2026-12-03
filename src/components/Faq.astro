@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../i18n/ui';
+import { faqFor } from '../lib/data';
+interface Props { lang: Lang; seite: string; title?: string; schema?: boolean }
+const { lang, seite, title } = Astro.props;
+const items = faqFor(seite, lang);
+const heading = title ?? (lang === 'de' ? 'Häufige Fragen' : 'Frequently asked questions');
+---
+<section class="section" aria-labelledby={`faq-${seite}`}>
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">FAQ</p>
+      <h2 id={`faq-${seite}`}>{heading}</h2>
+    </div>
+    <div class="faq">
+      {items.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.f}</summary>
+          <div class="a"><p>{q.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

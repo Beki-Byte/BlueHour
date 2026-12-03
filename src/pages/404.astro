@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base lang="de" title="Seite nicht gefunden" description="Diese Seite gibt es nicht (mehr)." noindex>
+  <PageHero eyebrow="404" title="Hier ist es" accent="noch dunkel." sub="Diese Seite gibt es nicht (mehr). This page doesn't exist." image="himmel-sterne">
+    <div class="btns" style="margin-top:var(--space-6)"><a class="btn btn-primary" href="/">Zur Startseite <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/en/" hreflang="en">English home</a></div>
+  </PageHero>
+</Base>

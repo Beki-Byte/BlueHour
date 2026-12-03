@@ -1,0 +1,27 @@
+{
+  "_hinweis": "Zentrale Angaben. Alles in [ECKIGEN KLAMMERN] ist ein Platzhalter. Markenname auch in brand/brand.config.json ändern (für die Logos).",
+  "name": "Blue Hour",
+  "slogan": "Make Your Business Shine.",
+  "domain": "https://example.com",
+  "inhaber": "[NAME]",
+  "strasse": "[STRASSE NR.]",
+  "plz": "[PLZ]",
+  "ort": "[ORT]",
+  "email": "[E-MAIL]",
+  "telefon": "[TELEFON]",
+  "telefonLink": "+490000000000",
+  "whatsapp": "490000000000",
+  "whatsappText": {
+    "de": "Hallo Blue Hour, ich interessiere mich für eine kostenlose Erstberatung.",
+    "en": "Hello Blue Hour, I'm interested in a free initial consultation."
+  },
+  "formEndpoint": "[FORM_ENDPOINT]",
+  "antwortzeit": { "de": "1–2 Werktage", "en": "1–2 business days" },
+  "region": ["Stuttgart", "Ludwigsburg", "Kornwestheim"],
+  "gruendung": "2026",
+  "statistik": {
+    "_hinweis": "Cookiefreie, EU-gehostete Statistik. Script-URL und Domain eintragen, sonst wird nichts geladen.",
+    "scriptUrl": "",
+    "dataDomain": ""
+  }
+}

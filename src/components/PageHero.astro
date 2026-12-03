@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/data';
+interface Props { eyebrow?: string; title: string; accent?: string; sub?: string; image?: string; crumbs?: { href: string; label: string }[] }
+const { eyebrow, title, accent, sub, image = 'himmel-wolken', crumbs = [] } = Astro.props;
+---
+<section class="page-hero">
+  <div class="bg"><Image src={img(image)} alt="" widths={[640, 1056]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb"><ol class="crumbs">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}</ol></nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}{accent && <> <span class="it">{accent}</span></>}</h1>
+    {sub && <p class="lead">{sub}</p>}
+    <slot />
+  </div>
+</section>

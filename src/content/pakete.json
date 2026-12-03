@@ -1,0 +1,53 @@
+{
+  "_hinweis": "Preise und Leistungen der Pakete. Zahlen ohne €-Zeichen eintragen. 'beliebt': true markiert ein Paket.",
+  "laufzeit": {
+    "de": "Alle Pakete: 12 Monate Mindestlaufzeit, danach monatlich kündbar.",
+    "en": "All packages: 12-month minimum term, then cancellable monthly."
+  },
+  "mwst": {
+    "de": "Preise zzgl. ggf. gesetzlicher MwSt. [MWST-HINWEIS – wird noch geklärt]",
+    "en": "Prices plus statutory VAT where applicable. [VAT NOTE – to be confirmed]"
+  },
+  "erstkunden": {
+    "de": "Für unsere ersten 3 Kunden: 50 % auf die Einrichtung – im Gegenzug für eine Referenz und eine ehrliche Google-Bewertung.",
+    "en": "For our first 3 clients: 50% off the setup fee – in return for a reference and an honest Google review."
+  },
+  "pakete": [
+    {
+      "id": "start",
+      "name": "Start",
+      "einmalig": 390,
+      "monatlich": 39,
+      "beliebt": false,
+      "fuer": { "de": "Für alle, die schnell professionell online sein wollen.", "en": "For businesses that want a professional presence – fast." },
+      "leistungen": {
+        "de": ["One-Pager-Website (Deutsch + 1 Sprache nach Wahl)", "EU-Hosting, Impressum, Datenschutz", "Google-Profil einrichten", "1 kleine Änderung pro Monat"],
+        "en": ["One-page website (German + 1 language of your choice)", "EU hosting, imprint, privacy policy", "Google Business Profile setup", "1 small change per month"]
+      }
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "einmalig": 590,
+      "monatlich": 59,
+      "beliebt": true,
+      "fuer": { "de": "Für Betriebe, die Termine online vergeben wollen.", "en": "For businesses that want to take bookings online." },
+      "leistungen": {
+        "de": ["Website bis 5 Seiten (Deutsch + 1 Sprache nach Wahl)", "Online-Terminbuchung einrichten", "Google-Profil-Pflege (Fotos, Öffnungszeiten, Antworten auf Bewertungen)", "3 kleine Änderungen ODER 1 mittlere pro Monat"],
+        "en": ["Website up to 5 pages (German + 1 language of your choice)", "Online booking set up", "Google Business Profile care (photos, opening hours, review replies)", "3 small changes OR 1 medium change per month"]
+      }
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "einmalig": 890,
+      "monatlich": 89,
+      "beliebt": false,
+      "fuer": { "de": "Für alle, die bei Google dauerhaft präsent sein wollen.", "en": "For businesses that want to stay visible on Google." },
+      "leistungen": {
+        "de": ["Alles aus Standard", "6 kleine Änderungen ODER 2 mittlere pro Monat", "4 Google-Posts pro Monat", "Monatlicher Kurzbericht zur Sichtbarkeit"],
+        "en": ["Everything in Standard", "6 small changes OR 2 medium changes per month", "4 Google posts per month", "Short monthly visibility report"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Lokale Landingpages (nur Deutsch). Ehrliche, ortsbezogene Texte – keine erfundenen Kunden vor Ort.",
+  "orte": [
+    {
+      "slug": "webdesign-stuttgart",
+      "ort": "Stuttgart",
+      "metaTitle": "Webdesign Stuttgart – Websites für lokale Unternehmen",
+      "metaDescription": "Websites, Google-Unternehmensprofil und Online-Terminbuchung für kleine Unternehmen in Stuttgart. Zweisprachig, EU-Hosting, ohne Tracking-Cookies. Ab 39 € im Monat.",
+      "intro": "In Stuttgart suchen Kundinnen und Kunden zuerst bei Google – nach dem Friseur in West, dem Kosmetikstudio im Süden oder der Physiopraxis in Bad Cannstatt. Wir sorgen dafür, dass Ihr Betrieb dort gut aussieht und leicht erreichbar ist.",
+      "punkte": ["Persönliches Erstgespräch in Stuttgart oder per Video", "Website auf Deutsch und in einer zweiten Sprache – für eine Stadt mit vielen Sprachen", "Google-Profil mit richtigen Öffnungszeiten und Fotos", "Online-Terminbuchung, damit das Telefon in Ruhe bleibt"]
+    },
+    {
+      "slug": "webdesign-ludwigsburg",
+      "ort": "Ludwigsburg",
+      "metaTitle": "Webdesign Ludwigsburg – Websites für lokale Unternehmen",
+      "metaDescription": "Websites, Google-Unternehmensprofil und Online-Terminbuchung für kleine Unternehmen in Ludwigsburg. Zweisprachig, EU-Hosting, ohne Tracking-Cookies. Ab 39 € im Monat.",
+      "intro": "Ob Barbershop in der Innenstadt, Studio in Eglosheim oder Nachhilfe in Oßweil: Wer in Ludwigsburg neue Kundschaft gewinnen will, braucht einen Auftritt, der auf dem Smartphone überzeugt.",
+      "punkte": ["Erstgespräch vor Ort in Ludwigsburg oder per Video", "Moderne Website, mobil zuerst gebaut", "Google-Profil vollständig und gepflegt", "Online-Buchung mit bewährten Tools"]
+    },
+    {
+      "slug": "webdesign-kornwestheim",
+      "ort": "Kornwestheim",
+      "metaTitle": "Webdesign Kornwestheim – Websites für lokale Unternehmen",
+      "metaDescription": "Websites, Google-Unternehmensprofil und Online-Terminbuchung für kleine Unternehmen in Kornwestheim. Zweisprachig, EU-Hosting, ohne Tracking-Cookies. Ab 39 € im Monat.",
+      "intro": "Kornwestheim liegt mitten in unserer Region zwischen Stuttgart und Ludwigsburg. Wir kennen die kurzen Wege – und wissen, wie wichtig ein guter erster Eindruck im Netz für Betriebe vor Ort ist.",
+      "punkte": ["Kurze Wege: Erstgespräch gern persönlich", "Website auf Deutsch + Sprache Ihrer Wahl", "Google-Profil, das Kunden direkt zum Anruf führt", "Online-Terminbuchung rund um die Uhr"]
+    }
+  ]
+}

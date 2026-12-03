@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Packages from '../components/Packages.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import orte from '../content/orte.json';
+import { leistungen, serviceHref, site } from '../lib/data';
+import { orgSchema, breadcrumbSchema } from '../lib/schema';
+import { t, routes } from '../i18n/ui';
+
+export function getStaticPaths() {
+  return orte.orte.map((o) => ({ params: { ort: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const u = t('de');
+const crumbs = [{ href: '/', label: 'Start' }, { href: `/${o.slug}/`, label: `Webdesign ${o.ort}` }];
+const local = { ...orgSchema('de'), '@id': undefined, areaServed: { '@type': 'City', name: o.ort }, url: `${site.domain}/${o.slug}/` };
+const images: Record<string, string> = { Stuttgart: 'gebaeude-fenster', Ludwigsburg: 'berg-daemmerung', Kornwestheim: 'horizont-bogen' };
+---
+<Base lang="de" title={o.metaTitle} description={o.metaDescription} alt={null} jsonld={[local, breadcrumbSchema(crumbs)]}>
+  <PageHero eyebrow={`Region · ${o.ort}`} title={`Webdesign ${o.ort}.`} accent="Persönlich vor Ort." sub={o.intro} image={images[o.ort]} crumbs={crumbs}>
+    <div class="btns" style="margin-top:var(--space-6)"><a class="btn btn-primary" href={routes.contact.de}>{u.cta} <span class="arr" aria-hidden="true">→</span></a></div>
+  </PageHero>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head"><h2>Was wir für Betriebe in {o.ort} <span class="it">tun.</span></h2></div>
+      <div class="tile cream"><ul class="checks on-light" style="font-size:1.05rem">{o.punkte.map((p) => <li>{p}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Leistungen</p><h2>Drei Leistungen. <span class="it">Ein Ansprechpartner.</span></h2></div>
+      <div class="grid g3">
+        {leistungen.map((l) => (<a class="tile svc-link" href={serviceHref('de', l.id)}><Icon name={l.icon} /><h3>{l.de.name}</h3><p class="muted">{l.de.teaser}</p><span class="link">{u.more} <span class="arr" aria-hidden="true">→</span></span></a>))}
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Preise</p><h2>Feste Pakete – <span class="it">auch in {o.ort}.</span></h2></div>
+      <Packages lang="de" />
+    </div>
+  </section>
+  <CtaBand lang="de" title={`Ihr Betrieb in ${o.ort} –`} accent="bald online sichtbar." />
+</Base>
+<style>.svc-link{text-decoration:none;display:block}.svc-link:hover{border-color:var(--line-strong)}</style>

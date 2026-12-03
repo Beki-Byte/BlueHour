@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { orgSchema, breadcrumbSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { href: routes.projects[lang], label: u.nav.projects }];
+---
+<Base lang={lang} title={de ? 'Projekte – echte Arbeit und Konzepte' : 'Projects – real work and concepts'} description={de ? 'Ein echtes Kundenprojekt und zwei klar gekennzeichnete Konzeptarbeiten: So sehen Websites von Blue Hour aus.' : 'One real client project and two clearly labelled concept works: this is what Blue Hour websites look like.'} alt={routes.projects[de ? 'en' : 'de']} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs)]}>
+  <PageHero eyebrow={u.nav.projects} title={de ? 'Was wir' : 'What we'} accent={de ? 'bauen.' : 'build.'} sub={de ? 'Wir sind neu – deshalb zeigen wir ehrlich, was es gibt: ein echtes Kundenprojekt und zwei Konzeptarbeiten für erfundene Betriebe, klar gekennzeichnet.' : "We're new – so we show honestly what exists: one real client project and two concept works for fictional businesses, clearly labelled."} image="gebaeude-fenster" crumbs={crumbs} />
+  <section class="section tight"><div class="wrap"><ProjectCards lang={lang} /></div></section>
+  <CtaBand lang={lang} title={de ? 'Ihr Betrieb als' : 'Your business as'} accent={de ? 'nächstes Projekt?' : 'our next project?'} />
+</Base>

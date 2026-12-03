@@ -1,0 +1,81 @@
+---
+import { site } from '../lib/data';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const u = t(lang);
+const f = u.form;
+const thanks = new URL(routes.thanks[lang], site.domain).toString();
+---
+<form class="form" action={site.formEndpoint} method="POST" accept-charset="UTF-8" data-contact-form data-lang={lang}>
+  <input type="hidden" name="_next" value={thanks} />
+  <input type="hidden" name="sprache" value={lang} />
+  <div class="hp" aria-hidden="true">
+    <label for={`website-${compact}`}>Website</label>
+    <input id={`website-${compact}`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for={`name-${compact}`}>{f.name}</label>
+      <input id={`name-${compact}`} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={`firma-${compact}`}>{f.company} <span class="opt">({f.optional})</span></label>
+      <input id={`firma-${compact}`} name="unternehmen" type="text" autocomplete="organization" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for={`email-${compact}`}>{f.email}</label>
+      <input id={`email-${compact}`} name="email" type="email" autocomplete="email" inputmode="email" aria-describedby={`hint-${compact}`} />
+    </div>
+    <div class="field">
+      <label for={`tel-${compact}`}>{f.phone}</label>
+      <input id={`tel-${compact}`} name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby={`hint-${compact}`} />
+    </div>
+  </div>
+  <p class="form-note" id={`hint-${compact}`} style="margin:-.4rem 0 0">{f.contactHint}</p>
+  <div class="field">
+    <label for={`leistung-${compact}`}>{f.service}</label>
+    <select id={`leistung-${compact}`} name="wunschleistung" required>
+      <option value="">{f.choose}</option>
+      {f.options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  </div>
+  {!compact && (
+    <div class="field">
+      <label for={`msg-${compact}`}>{f.message} <span class="opt">({f.optional})</span></label>
+      <textarea id={`msg-${compact}`} name="nachricht" rows="5"></textarea>
+    </div>
+  )}
+  <p class="form-error" role="alert" aria-live="polite"></p>
+  <div>
+    <button class="btn btn-primary" type="submit">{f.submit} <span class="arr" aria-hidden="true">→</span></button>
+  </div>
+  <p class="form-note">{f.privacy} <a href={routes.privacy[lang]} hreflang="de">{f.privacyLink}</a>. {f.response} {site.antwortzeit[lang]}.</p>
+</form>
+
+<script>
+  // E-Mail ODER Telefon ist Pflicht. Ohne JS prüft der Formular-Dienst.
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const lang = form.dataset.lang;
+    const params = new URLSearchParams(location.search);
+    const paket = params.get('paket');
+    const select = form.querySelector<HTMLSelectElement>('select[name="wunschleistung"]');
+    if (paket && select) {
+      const want = { start: 1, standard: 2, plus: 3 }[paket as 'start' | 'standard' | 'plus'];
+      const opts = Array.from(select.options).filter((o) => o.value);
+      if (want) select.value = opts[2 + want].value;
+    }
+    form.addEventListener('submit', (e) => {
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      const tel = (form.elements.namedItem('telefon') as HTMLInputElement).value.trim();
+      const err = form.querySelector('.form-error')!;
+      if (!email && !tel) {
+        e.preventDefault();
+        err.textContent = lang === 'de' ? 'Bitte geben Sie eine E-Mail-Adresse oder Telefonnummer an.' : 'Please enter an email address or phone number.';
+        (form.elements.namedItem('email') as HTMLInputElement).focus();
+      } else err.textContent = '';
+    });
+  });
+</script>

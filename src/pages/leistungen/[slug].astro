@@ -1,0 +1,8 @@
+---
+import ServicePage from '../../views/ServicePage.astro';
+import { leistungen } from '../../lib/data';
+export function getStaticPaths() {
+  return leistungen.map((l) => ({ params: { slug: l.de.slug }, props: { id: l.id } }));
+}
+---
+<ServicePage lang="de" id={Astro.props.id} />

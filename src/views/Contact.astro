@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappHref } from '../lib/data';
+import { orgSchema, breadcrumbSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { href: routes.contact[lang], label: u.nav.contact }];
+const address = `${site.strasse}, ${site.plz} ${site.ort}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+---
+<Base lang={lang} title={de ? 'Kontakt – kostenlose Erstberatung' : 'Contact – free consultation'} description={de ? `Schreiben Sie uns für eine kostenlose Erstberatung – per Formular, Telefon, E-Mail oder WhatsApp. Antwort innerhalb von ${site.antwortzeit.de}.` : `Get in touch for a free consultation – via form, phone, email or WhatsApp. Reply within ${site.antwortzeit.en}.`} alt={routes.contact[de ? 'en' : 'de']} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs)]}>
+  <PageHero eyebrow={u.nav.contact} title={de ? 'Lassen Sie uns' : "Let's"} accent={de ? 'sprechen.' : 'talk.'} sub={de ? `Erzählen Sie uns kurz von Ihrem Betrieb. Die Erstberatung ist kostenlos und unverbindlich – wir melden uns innerhalb von ${site.antwortzeit.de}.` : `Tell us briefly about your business. The consultation is free and without obligation – we'll get back to you within ${site.antwortzeit.en}.`} image="wellen-seide" crumbs={crumbs} />
+  <section class="section tight">
+    <div class="wrap grid-c">
+      <div class="tile"><ContactForm lang={lang} /></div>
+      <aside class="side">
+        <div class="tile cream">
+          <h2 style="font-size:var(--step-2)">{de ? 'Direkt erreichen' : 'Reach us directly'}</h2>
+          <ul class="direct">
+            <li><Icon name="telefon" class="ci" /><a href={`tel:${site.telefonLink}`}>{site.telefon}</a></li>
+            <li><Icon name="chat" class="ci" /><a href={whatsappHref(lang)} target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><Icon name="mail" class="ci" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><Icon name="ort" class="ci" /><span>{address}</span></li>
+          </ul>
+          <p class="small" style="margin:0">{de ? 'Termine vor Ort in Stuttgart, Ludwigsburg und Kornwestheim – oder per Video.' : 'Meetings in Stuttgart, Ludwigsburg and Kornwestheim – or via video.'}</p>
+        </div>
+        <div class="map" data-map={mapSrc}>
+          <p>{de ? 'Die Karte wird von Google Maps geladen. Dabei werden Daten (z. B. Ihre IP-Adresse) an Google übertragen.' : 'The map is loaded from Google Maps. This transfers data (e.g. your IP address) to Google.'} <a href={routes.privacy[lang]} hreflang="de">{u.footer.privacy}</a></p>
+          <button class="btn btn-ghost" type="button">{de ? 'Karte laden' : 'Load map'}</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.map!; f.title = 'Google Maps'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(f);
+    });
+  });
+</script>
+<style>
+  .grid-c{display:grid;gap:var(--space-6);align-items:start}
+  @media (min-width:960px){.grid-c{grid-template-columns:1.4fr 1fr}}
+  .side{display:grid;gap:var(--space-5)}
+  .direct{list-style:none;padding:0;margin:var(--space-4) 0 var(--space-5);display:grid;gap:var(--space-4)}
+  .direct li{display:flex;gap:.8em;align-items:center}
+  .direct a{color:var(--midnight);font-weight:500}
+  :global(.cream .ci){width:26px;height:26px;color:var(--indigo);flex:none}
+  .map{border:1px dashed var(--line-strong);border-radius:var(--radius-tile);padding:var(--space-5);min-height:220px;display:grid;align-content:center;gap:var(--space-3);font-size:var(--step--1);color:var(--text-muted);overflow:hidden}
+  .map a{color:var(--lavender-light)}
+  .map button{justify-self:start}
+  .map :global(iframe){width:100%;height:320px;border:0;border-radius:12px}
+</style>

@@ -1,0 +1,97 @@
+---
+import logo from '../../brand/logo/logo-horizontal-negativ.svg?url';
+import LangSwitch from './islands/LangSwitch';
+import { t, routes, type Lang } from '../i18n/ui';
+import { leistungen, serviceHref, site } from '../lib/data';
+
+interface Props { lang: Lang; deHref: string; enHref: string; hasAlt: boolean }
+const { lang, deHref, enHref } = Astro.props;
+const u = t(lang);
+const path = Astro.url.pathname;
+const nav = [
+  { href: routes.pricing[lang], label: u.nav.pricing },
+  { href: routes.projects[lang], label: u.nav.projects },
+  { href: routes.about[lang], label: u.nav.about },
+  { href: routes.contact[lang], label: u.nav.contact },
+];
+const services = leistungen.map((l) => ({ href: serviceHref(lang, l.id), label: l[lang].name }));
+const isActive = (href: string) => href !== '/' && href !== '/en/' && path.startsWith(href);
+const servicesActive = path.includes('/leistungen/') || path.includes('/services/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={routes.home[lang]} aria-label={`${site.name} – ${lang === 'de' ? 'Startseite' : 'Home'}`}>
+      <img src={logo} alt={site.name} width="190" height="40" />
+    </a>
+
+    <nav class="nav-desktop" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+      <ul>
+        <li class="has-sub">
+          <a href={`${routes.home[lang]}#leistungen`} aria-current={servicesActive ? 'page' : undefined}>{u.nav.services}</a>
+          <ul class="sub">
+            {services.map((s) => <li><a href={s.href} aria-current={path === s.href ? 'page' : undefined}>{s.label}</a></li>)}
+          </ul>
+        </li>
+        {nav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <LangSwitch client:idle current={lang} deHref={deHref} enHref={enHref} label={u.langLabel} />
+      <a class="btn btn-primary btn-sm cta-desktop" href={routes.contact[lang]}>{u.ctaShort} <span class="arr" aria-hidden="true">→</span></a>
+      <details class="menu">
+        <summary aria-label={u.menu}>
+          <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        </summary>
+        <div class="menu-panel">
+          <nav aria-label={u.menu}>
+            <p class="eyebrow">{u.nav.services}</p>
+            <ul class="menu-services">
+              {services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+            </ul>
+            <ul class="menu-main">
+              {nav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+            </ul>
+            <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(5,11,31,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(191,193,227,.1)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+  .brand img{height:34px;width:auto}
+  @media (min-width:1024px){.brand img{height:40px}}
+  .nav-desktop{display:none}
+  @media (min-width:1080px){.nav-desktop{display:block}}
+  .nav-desktop>ul{display:flex;gap:.25rem;list-style:none;padding:0;margin:0}
+  .nav-desktop a{display:block;padding:.6em .9em;text-decoration:none;font-size:.92rem;color:var(--text-muted);border-radius:var(--radius-pill);transition:color var(--dur) var(--ease)}
+  .nav-desktop a:hover,.nav-desktop a[aria-current="page"]{color:var(--ivory)}
+  .nav-desktop a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.5em;text-decoration-thickness:1px}
+  .has-sub{position:relative}
+  .sub{position:absolute;top:100%;left:0;min-width:230px;list-style:none;margin:0;padding:.5rem;background:rgba(10,20,48,.96);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-tile);opacity:0;visibility:hidden;transform:translateY(6px);transition:all var(--dur) var(--ease)}
+  .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:none}
+  .sub a{border-radius:10px}
+  .sub a:hover{background:rgba(191,193,227,.08)}
+  .actions{display:flex;align-items:center;gap:.75rem}
+  .btn-sm{min-height:42px;padding:.6em 1.2em;font-size:.88rem}
+  .cta-desktop{display:none}
+  @media (min-width:720px){.cta-desktop{display:inline-flex}}
+  .menu{position:relative}
+  @media (min-width:1080px){.menu{display:none}}
+  .menu summary{list-style:none;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%}
+  .menu summary::-webkit-details-marker{display:none}
+  .burger{display:grid;gap:6px;width:18px}
+  .burger i{display:block;height:1.5px;background:var(--ivory);transition:transform var(--dur) var(--ease)}
+  .menu[open] .burger i:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .menu[open] .burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .menu-panel{position:fixed;top:72px;left:0;right:0;height:calc(100dvh - 72px);overflow-y:auto;background:var(--midnight);padding:2rem var(--gutter) 6rem;border-top:1px solid var(--line)}
+  .menu-panel ul{list-style:none;padding:0;margin:0 0 2rem}
+  .menu-services a{display:block;font-family:var(--font-display);font-size:1.9rem;text-decoration:none;padding:.25em 0}
+  .menu-main a{display:block;text-decoration:none;padding:.7em 0;border-bottom:1px solid var(--line);color:var(--text-muted);font-size:1.05rem}
+  .menu-main a[aria-current="page"]{color:var(--ivory)}
+  .menu-panel .btn{width:100%}
+</style>

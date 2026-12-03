@@ -1,0 +1,81 @@
+---
+import logo from '../../brand/logo/logo-negativ.svg?url';
+import { t, routes, type Lang } from '../i18n/ui';
+import { leistungen, serviceHref, site, whatsappHref } from '../lib/data';
+import orte from '../content/orte.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="brandcol">
+        <img src={logo} alt={site.name} width="150" height="150" loading="lazy" />
+        <p class="claim">{u.footer.claim}</p>
+        <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <p class="eyebrow">{u.footer.services}</p>
+          <ul>
+            {leistungen.map((l) => <li><a href={serviceHref(lang, l.id)}>{l[lang].name}</a></li>)}
+            <li><a href={routes.pricing[lang]}>{u.nav.pricing}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">{site.name}</p>
+          <ul>
+            <li><a href={routes.projects[lang]}>{u.nav.projects}</a></li>
+            <li><a href={routes.about[lang]}>{u.nav.about}</a></li>
+            <li><a href={routes.contact[lang]}>{u.nav.contact}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">{u.footer.local}</p>
+          <ul>
+            {orte.orte.map((o) => <li><a href={`/${o.slug}/`} hreflang="de">{lang === 'de' ? `Webdesign ${o.ort}` : o.ort}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">{u.nav.contact}</p>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={`tel:${site.telefonLink}`}>{site.telefon}</a></li>
+            <li><a href={whatsappHref(lang)} rel="noopener" target="_blank">WhatsApp</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <p>© {year} {site.name} · {site.slogan}</p>
+      <p class="note">{u.footer.note}</p>
+      <ul class="legal" aria-label={u.footer.legal}>
+        <li><a href={routes.imprint[lang]} hreflang="de">{u.footer.imprint}</a></li>
+        <li><a href={routes.privacy[lang]} hreflang="de">{u.footer.privacy}</a></li>
+        <li><a href={routes.terms[lang]} hreflang="de">{u.footer.terms}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer{border-top:1px solid var(--line);padding:var(--space-8) 0 calc(var(--space-6) + 80px);background:linear-gradient(180deg,var(--midnight),#070F2A)}
+  @media (min-width:900px){.site-footer{padding-bottom:var(--space-6)}}
+  .top{display:grid;gap:var(--space-7)}
+  @media (min-width:900px){.top{grid-template-columns:1fr 2fr}}
+  .brandcol img{width:130px;height:auto;margin-bottom:var(--space-5)}
+  .claim{color:var(--text-muted);max-width:34ch;font-size:.95rem;margin-bottom:var(--space-5)}
+  .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6)}
+  @media (min-width:720px){.cols{grid-template-columns:repeat(4,1fr)}}
+  .cols ul,.legal{list-style:none;padding:0;margin:0}
+  .cols li{margin-bottom:.55em}
+  .cols a,.legal a{color:var(--text-muted);text-decoration:none;font-size:.92rem;word-break:break-word}
+  .cols a:hover,.legal a:hover{color:var(--ivory)}
+  .eyebrow{margin-bottom:var(--space-4)}
+  .bottom{margin-top:var(--space-8);padding-top:var(--space-5);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);justify-content:space-between;align-items:center;font-size:var(--step--1);color:var(--text-muted)}
+  .bottom p{margin:0}
+  .legal{display:flex;gap:var(--space-5)}
+</style>

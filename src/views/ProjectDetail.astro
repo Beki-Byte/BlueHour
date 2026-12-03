@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tilted from '../components/islands/Tilted';
+import { projekte, projectHref, img, serviceHref, leistungen } from '../lib/data';
+import { orgSchema, breadcrumbSchema } from '../lib/schema';
+import { getImage } from 'astro:assets';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const p = projekte.find((x) => x.id === id)! as any;
+const c = p[lang];
+const ref = p.typ === 'referenz';
+const desk = ref ? p.bilder.desktop : `${p.bild}/desktop.webp`;
+const mob = ref ? p.bilder.mobil : `${p.bild}/mobil.webp`;
+const deskImg = await getImage({ src: img(desk), width: 1200, format: 'webp' });
+const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { href: routes.projects[lang], label: u.nav.projects }, { href: projectHref(lang, id), label: c.name }];
+---
+<Base lang={lang} title={`${c.name} – ${ref ? u.reference : u.concept}`} description={`${c.branche}: ${c.kurz}`} alt={projectHref(de ? 'en' : 'de', id)} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs)]}>
+  <PageHero eyebrow={c.branche} title={c.name} sub={c.kurz} image="himmel-sterne" crumbs={crumbs}>
+    <p style="margin-top:var(--space-5)"><span class={`badge${ref ? '' : ' outline'}`}>{ref ? u.reference : u.concept}</span></p>
+  </PageHero>
+
+  <section class="section tight">
+    <div class="wrap shots">
+      <div class="desk"><Tilted client:visible src={deskImg.src} alt={`${c.name} – ${de ? 'Desktop-Ansicht' : 'desktop view'}`} /></div>
+      <div class="mob"><Image src={img(mob)} alt={`${c.name} – ${de ? 'Ansicht auf dem Smartphone' : 'smartphone view'}`} widths={[260, 390]} sizes="260px" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{de ? 'Ausgangslage' : 'Starting point'}</p>
+        <p class="lead">{c.ausgangslage}</p>
+        <p class="eyebrow" style="margin-top:var(--space-6)">{de ? 'Leistungen' : 'Services'}</p>
+        <ul class="pills">{p.leistungen.map((lid: string) => { const l = leistungen.find((x) => x.id === lid)!; return <li><a class="pill" href={serviceHref(lang, lid)}>{l[lang].name}</a></li>; })}</ul>
+      </div>
+      <div class="tile">
+        <h2 style="font-size:var(--step-2)">{de ? 'Umsetzung' : 'What we did'}</h2>
+        <ul class="checks">{c.umsetzung.map((x: string) => <li>{x}</li>)}</ul>
+        {ref && <p style="margin-top:var(--space-5)"><a class="link" href={p.url} target="_blank" rel="noopener">{de ? 'Website besuchen' : 'Visit website'} <span class="arr" aria-hidden="true">↗</span></a></p>}
+      </div>
+    </div>
+    <div class="wrap"><p class="disclaimer">{c.hinweis}</p></div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .shots{display:grid;gap:var(--space-6);align-items:end}
+  @media (min-width:900px){.shots{grid-template-columns:1fr 260px}}
+  .desk{aspect-ratio:16/10}
+  .mob{max-width:260px;margin-inline:auto;border-radius:28px;overflow:hidden;border:6px solid #1A2448;box-shadow:var(--shadow-tile)}
+  .mob img{aspect-ratio:390/760;object-fit:cover;object-position:top;width:100%}
+  .split{display:grid;gap:var(--space-7);align-items:start}
+  @media (min-width:900px){.split{grid-template-columns:1fr 1fr}}
+  .pills a{text-decoration:none;display:inline-block}
+  .pills a:hover{border-color:var(--ivory)}
+  .disclaimer{margin-top:var(--space-6);font-size:var(--step--1);color:var(--text-muted);border-top:1px solid var(--line);padding-top:var(--space-4)}
+  :global(.desk .tilted-card-figure),:global(.desk figure){margin:0;height:100%}
+</style>

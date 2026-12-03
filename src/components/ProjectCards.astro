@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { projekte, img, projectHref } from '../lib/data';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; headingLevel?: 'h2' | 'h3' }
+const { lang } = Astro.props;
+const u = t(lang);
+const shot = (p: (typeof projekte)[number]) => (p.typ === 'referenz' ? (p as any).bilder.desktop : `${(p as any).bild}/desktop.webp`);
+---
+<div class="projects">
+  {projekte.map((p) => (
+    <a class="project" href={projectHref(lang, p.id)}>
+      <div class="shot">
+        <Image src={img(shot(p))} alt={`${p[lang].name} – ${lang === 'de' ? 'Ansicht der Website' : 'website preview'}`} widths={[480, 800]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" />
+        <span class={`badge${p.typ === 'konzept' ? ' outline' : ''}`}>{p.typ === 'referenz' ? u.reference : u.concept}</span>
+      </div>
+      <p class="meta">{p[lang].branche}</p>
+      <h3>{p[lang].name}</h3>
+      <p>{p[lang].kurz}</p>
+      <span class="link">{u.viewProject} <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>

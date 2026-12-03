@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import data from '../content/ueber-uns.json';
+import { img, site } from '../lib/data';
+import { orgSchema, breadcrumbSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const c = data[lang];
+const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { href: routes.about[lang], label: u.nav.about }];
+const icons = ['stern', 'chat', 'schild', 'hand'];
+---
+<Base lang={lang} title={c.metaTitle} description={c.metaDescription} alt={routes.about[de ? 'en' : 'de']} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs)]}>
+  <PageHero eyebrow={u.nav.about} title={c.h1} accent={c.h1Akzent} sub={c.intro} image="berg-daemmerung" crumbs={crumbs} />
+  <section class="section tight">
+    <div class="wrap split">
+      <div class="tile img story-img"><Image src={img('horizont-bogen')} alt="" widths={[480]} sizes="(min-width: 900px) 40vw, 100vw" loading="lazy" /></div>
+      <div>
+        <p class="eyebrow">{site.name}</p>
+        <p class="lead" style="color:var(--ivory)">{c.geschichte}</p>
+        <ul class="pills" style="margin-top:var(--space-5)">{site.region.map((r) => <li class="pill">{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section tight" aria-labelledby="h-werte">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">{de ? 'Wofür wir stehen' : 'What we stand for'}</p><h2 id="h-werte">{de ? 'Unsere' : 'Our'} <span class="it">{de ? 'Werte.' : 'values.'}</span></h2></div>
+      <div class="grid g4">{c.werte.map((w, i) => (<div class={`tile${i === 1 ? ' cream' : ''}`}><Icon name={icons[i]} /><h3 style="font-size:1.35rem">{w.t}</h3><p class={i === 1 ? '' : 'muted'}>{w.d}</p></div>))}</div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap person">
+      <div class="photo" role="img" aria-label={de ? 'Platz für ein Foto' : 'Space for a photo'}><span>[FOTO]</span></div>
+      <div>
+        <p class="eyebrow">{c.person.rolle}</p>
+        <h2>{c.person.name}</h2>
+        <p class="lead">{c.person.text}</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .split{display:grid;gap:var(--space-7);align-items:center}
+  @media (min-width:900px){.split{grid-template-columns:.9fr 1.1fr}}
+  .story-img{aspect-ratio:480/450}
+  .person{display:grid;gap:var(--space-6);align-items:center}
+  @media (min-width:720px){.person{grid-template-columns:260px 1fr}}
+  .photo{aspect-ratio:4/5;border-radius:var(--radius-tile);border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--text-muted);background:var(--card);max-width:260px}
+</style>

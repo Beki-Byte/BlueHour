@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+interface Props { frontmatter: { title: string; description: string } }
+const { frontmatter } = Astro.props;
+---
+<Base lang="de" title={frontmatter.title} description={frontmatter.description} alt={null} noindex={false}>
+  <PageHero title={frontmatter.title} image="himmel-wolken" />
+  <section class="section tight" style="padding-top:0"><div class="wrap prose"><slot /></div></section>
+</Base>

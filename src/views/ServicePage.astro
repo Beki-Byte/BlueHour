@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Reveal from '../components/islands/Reveal';
+import { leistungen, serviceHref } from '../lib/data';
+import { serviceSchema, breadcrumbSchema, faqSchema, orgSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const l = leistungen.find((x) => x.id === id)!;
+const c = l[lang] as (typeof l)['de'] & { hinweis?: string };
+const other: Lang = de ? 'en' : 'de';
+const here = serviceHref(lang, id);
+const crumbs = [
+  { href: routes.home[lang], label: de ? 'Start' : 'Home' },
+  { href: `${routes.home[lang]}#leistungen`, label: u.nav.services },
+  { href: here, label: c.name },
+];
+const images: Record<string, string> = { website: 'laptop-abend', google: 'gebaeude-fenster', buchung: 'himmel-sterne' };
+const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, lang), breadcrumbSchema(crumbs), faqSchema(lang, l.faq)];
+---
+<Base lang={lang} title={c.metaTitle} description={c.metaDescription} alt={serviceHref(other, id)} jsonld={jsonld}>
+  <PageHero eyebrow={`${l.nr} · ${c.name}`} title={c.h1} accent={c.h1Akzent} sub={c.sub} image={images[id]} crumbs={crumbs}>
+    <div class="btns" style="margin-top:var(--space-6)">
+      <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href={routes.pricing[lang]}>{u.nav.pricing}</a>
+    </div>
+  </PageHero>
+
+  <section class="section tight" aria-labelledby="h-probleme">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{de ? 'Kennen Sie das?' : 'Sound familiar?'}</p>
+        <h2 id="h-probleme">{de ? 'Typische Situationen' : 'Typical situations'} <span class="it">{de ? 'im Alltag.' : 'we hear.'}</span></h2>
+      </div>
+      <div class="grid g3">
+        {c.probleme.map((p) => (<div class="tile"><h3>{p.t}</h3><p class="muted">{p.d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-bekommen">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{de ? 'Was Sie bekommen' : 'What you get'}</p>
+        <h2 id="h-bekommen">{de ? 'Alles drin –' : 'All included –'} <span class="it">{de ? 'verständlich erklärt.' : 'clearly explained.'}</span></h2>
+        {c.hinweis && <p class="note-box">{c.hinweis}</p>}
+      </div>
+      <div class="tile cream">
+        <ul class="checks on-light">{c.bekommen.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="h-vorteile">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{de ? 'Ihre Vorteile' : 'Your benefits'}</p>
+        <h2 id="h-vorteile">{de ? 'Was sich für Sie' : 'What changes'} <span class="it">{de ? 'ändert.' : 'for you.'}</span></h2>
+      </div>
+      <Reveal client:visible>
+        <div class="grid g4">
+          {c.vorteile.map((v) => (<div class="tile"><Icon name="stern" /><h3 style="font-size:1.35rem">{v.t}</h3><p class="muted">{v.d}</p></div>))}
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-ablauf">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{de ? 'Ablauf' : 'Process'}</p>
+        <h2 id="h-ablauf">{de ? 'So läuft es' : 'How it'} <span class="it">{de ? 'ab.' : 'works.'}</span></h2>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-pakete">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{u.nav.pricing}</p>
+        <h2 id="h-pakete">{de ? 'Enthalten in' : 'Included in'} <span class="it">{de ? 'diesen Paketen.' : 'these packages.'}</span></h2>
+      </div>
+      <Packages lang={lang} />
+    </div>
+  </section>
+
+  <Faq lang={lang} seite={l.faq} />
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .split{display:grid;gap:var(--space-7);align-items:start}
+  @media (min-width:900px){.split{grid-template-columns:1fr 1.1fr}}
+  .note-box{border-left:2px solid var(--gold);padding:.4em 0 .4em 1em;color:var(--text-muted);max-width:44ch}
+  .tile.cream .checks{font-size:1rem}
+</style>

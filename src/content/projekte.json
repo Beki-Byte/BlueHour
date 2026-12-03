@@ -1,0 +1,80 @@
+{
+  "_hinweis": "Projekte. typ 'referenz' = echtes Kundenprojekt (nur mit Einwilligung!), typ 'konzept' = Konzeptarbeit (fiktives Unternehmen, klar gekennzeichnet). Keine erfundenen Zahlen oder Bewertungen.",
+  "projekte": [
+    {
+      "id": "derya-kilic",
+      "typ": "referenz",
+      "url": "https://www.deryasenkilic.de",
+      "bilder": { "desktop": "referenzen/derya-kilic/desktop-hero.webp", "mobil": "referenzen/derya-kilic/mobil-hero.webp", "komplett": "referenzen/derya-kilic/desktop-komplett.webp" },
+      "leistungen": ["website", "buchung"],
+      "de": {
+        "slug": "derya-kilic-beratung",
+        "name": "Derya Kılıç",
+        "branche": "Psychologische Beratung · Kornwestheim",
+        "kurz": "Dreisprachige Website mit Online-Terminbuchung, WhatsApp-Kontakt, Preisliste und FAQ.",
+        "ausgangslage": "Eine Beraterin mit Kundinnen und Kunden aus mehreren Sprachräumen brauchte einen ruhigen, vertrauenswürdigen Auftritt – und einen einfachen Weg, Termine zu vereinbaren.",
+        "umsetzung": ["Website auf Türkisch, Deutsch und Englisch", "Online-Terminbuchung direkt auf der Seite", "WhatsApp- und Instagram-Kontakt mit einem Klick", "Übersichtliche Preisliste und häufige Fragen", "Ruhiges Design in warmen Tönen"],
+        "hinweis": "Echtes Kundenprojekt, mit Einwilligung gezeigt. Die Seite wird von der Inhaberin selbst betrieben; Cookie-Einstellungen und Statistik auf dieser Seite liegen in ihrer Verantwortung."
+      },
+      "en": {
+        "slug": "derya-kilic-counselling",
+        "name": "Derya Kılıç",
+        "branche": "Psychological counselling · Kornwestheim",
+        "kurz": "Trilingual website with online booking, WhatsApp contact, price list and FAQ.",
+        "ausgangslage": "A counsellor with clients from several language backgrounds needed a calm, trustworthy presence – and an easy way to book appointments.",
+        "umsetzung": ["Website in Turkish, German and English", "Online booking right on the site", "One-click WhatsApp and Instagram contact", "Clear price list and FAQ", "Calm design in warm tones"],
+        "hinweis": "Real client project, shown with consent. The site is operated by its owner; cookie settings and statistics on that site are her responsibility."
+      }
+    },
+    {
+      "id": "klinge-kamm",
+      "typ": "konzept",
+      "bild": "konzepte/klinge-kamm",
+      "leistungen": ["website", "google", "buchung"],
+      "farben": { "bg": "#14110F", "akzent": "#C8A46A", "text": "#F2ECE4" },
+      "de": {
+        "slug": "klinge-und-kamm-barbershop",
+        "name": "Klinge & Kamm",
+        "branche": "Barbershop · Ludwigsburg",
+        "kurz": "Konzept: Website mit Preisliste, Online-Buchung und Türkisch als zweiter Sprache.",
+        "ausgangslage": "Fiktives Beispiel: Ein Barbershop mit vielen Stammkunden, der Termine bisher nur per Telefon und Instagram vergibt.",
+        "umsetzung": ["One-Pager mit Leistungen und Preisen", "Online-Terminbuchung für Schnitt und Bart", "Deutsch + Türkisch", "Google-Profil mit Fotos und Öffnungszeiten", "Dunkles Design mit Messing-Akzenten"],
+        "hinweis": "Konzeptarbeit: Das Unternehmen ist erfunden und dient nur als Beispiel für unsere Arbeitsweise."
+      },
+      "en": {
+        "slug": "klinge-und-kamm-barbershop",
+        "name": "Klinge & Kamm",
+        "branche": "Barbershop · Ludwigsburg",
+        "kurz": "Concept: website with price list, online booking and Turkish as a second language.",
+        "ausgangslage": "Fictional example: a barbershop with many regulars that only takes appointments by phone and Instagram.",
+        "umsetzung": ["One-pager with services and prices", "Online booking for cuts and beard trims", "German + Turkish", "Google profile with photos and opening hours", "Dark design with brass accents"],
+        "hinweis": "Concept work: this business is fictional and only illustrates how we work."
+      }
+    },
+    {
+      "id": "cafe-morgenrot",
+      "typ": "konzept",
+      "bild": "konzepte/cafe-morgenrot",
+      "leistungen": ["website", "google"],
+      "farben": { "bg": "#F6EFE6", "akzent": "#B5543B", "text": "#2A1E17" },
+      "de": {
+        "slug": "cafe-morgenrot",
+        "name": "Café Morgenrot",
+        "branche": "Café · Kornwestheim",
+        "kurz": "Konzept: Website mit Speisekarte, Öffnungszeiten und gepflegtem Google-Profil.",
+        "ausgangslage": "Fiktives Beispiel: Ein kleines Frühstückscafé, dessen Öffnungszeiten bei Google oft nicht stimmen.",
+        "umsetzung": ["Website mit Frühstückskarte", "Deutsch + Englisch", "Karte, die erst nach Klick lädt", "Google-Profil mit aktuellen Fotos und Feiertagszeiten", "Helles, warmes Design"],
+        "hinweis": "Konzeptarbeit: Das Unternehmen ist erfunden und dient nur als Beispiel für unsere Arbeitsweise."
+      },
+      "en": {
+        "slug": "cafe-morgenrot",
+        "name": "Café Morgenrot",
+        "branche": "Café · Kornwestheim",
+        "kurz": "Concept: website with menu, opening hours and a well-kept Google profile.",
+        "ausgangslage": "Fictional example: a small breakfast café whose Google opening hours are often wrong.",
+        "umsetzung": ["Website with breakfast menu", "German + English", "Map that only loads after a click", "Google profile with fresh photos and holiday hours", "Light, warm design"],
+        "hinweis": "Concept work: this business is fictional and only illustrates how we work."
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data';
+import { routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+---
+<Base lang={lang} title={de ? 'Danke für Ihre Anfrage' : 'Thank you'} description={de ? 'Ihre Anfrage ist angekommen.' : 'Your request has arrived.'} alt={routes.thanks[de ? 'en' : 'de']} noindex>
+  <PageHero eyebrow={de ? 'Anfrage gesendet' : 'Request sent'} title={de ? 'Vielen Dank.' : 'Thank you.'} accent={de ? 'Wir melden uns.' : "We'll be in touch."} sub={de ? `Ihre Nachricht ist angekommen. Wir antworten innerhalb von ${site.antwortzeit.de}.` : `Your message has arrived. We'll reply within ${site.antwortzeit.en}.`} image="himmel-sterne">
+    <p style="margin-top:var(--space-6)"><a class="btn btn-primary" href={routes.home[lang]}>{de ? 'Zur Startseite' : 'Back to home'} <span class="arr" aria-hidden="true">→</span></a></p>
+  </PageHero>
+</Base>

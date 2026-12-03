@@ -1,0 +1,265 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroTitle from '../components/islands/HeroTitle';
+import Rotating from '../components/islands/Rotating';
+import Stars from '../components/islands/Stars';
+import Spotlight from '../components/islands/Spotlight';
+import Reveal from '../components/islands/Reveal';
+import Icon from '../components/Icon.astro';
+import Packages from '../components/Packages.astro';
+import Steps from '../components/Steps.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import Faq from '../components/Faq.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { img, leistungen, serviceHref, site, whatsappHref } from '../lib/data';
+import { orgSchema, faqSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+
+const c = de ? {
+  title: 'Blue Hour – Websites & Google-Profile für lokale Unternehmen in Stuttgart',
+  desc: 'Moderne, zweisprachige Websites, Google-Unternehmensprofil und Online-Terminbuchung für Friseure, Studios, Praxen und Cafés in Stuttgart, Ludwigsburg und Kornwestheim. Ab 39 € im Monat.',
+  eyebrow: 'Digitalagentur · Stuttgart · Ludwigsburg · Kornwestheim',
+  line1: 'Make Your Business',
+  sub: 'Wir bringen lokale Unternehmen online zum Leuchten – mit einer modernen Website auf Deutsch und in Ihrer Sprache, einem gepflegten Google-Profil und Online-Terminbuchung. Alles aus einer Hand, zum festen Monatspreis.',
+  forPre: 'Gemacht für',
+  forList: ['Barbershops', 'Friseursalons', 'Kosmetikstudios', 'Physiopraxen', 'Cafés', 'Nachhilfe-Institute'],
+  forSub: 'Wir arbeiten für Betriebe, die mit Menschen arbeiten – und keine Zeit für Technik haben. Sie erzählen uns, was Sie ausmacht. Den Rest übernehmen wir.',
+  servEy: 'Leistungen', servH: 'Drei Leistungen.', servA: 'Ein Ansprechpartner.',
+  benEy: 'Warum Blue Hour', benH: 'Alles, was Ihr Betrieb', benA: 'online braucht.',
+  ben: [
+    { i: 'sprache', t: 'Zweisprachig', d: 'Deutsch + eine Sprache Ihrer Wahl – Türkisch, Englisch, Arabisch, Russisch …' },
+    { i: 'hand', t: 'Alles aus einer Hand', d: 'Website, Google-Profil und Buchung – abgestimmt und gepflegt.' },
+    { i: 'preis', t: 'Feste Monatspauschale', d: 'Keine Stundenzettel, keine Überraschungen. Ab 39 € im Monat.' },
+    { i: 'zeit', t: 'Änderungen in 3 Werktagen', d: 'Per WhatsApp schicken – wir setzen um.' },
+    { i: 'schild', t: 'Datenschutzfreundlich', d: 'EU-Hosting, lokale Schriften, keine Tracking-Cookies.' },
+    { i: 'ort', t: 'Persönlich vor Ort', d: 'Erstgespräch in Stuttgart, Ludwigsburg oder Kornwestheim.' },
+  ],
+  stepsEy: 'Ablauf', stepsH: 'In vier Schritten', stepsA: 'online.',
+  projEy: 'Projekte', projH: 'Was wir', projA: 'bauen.', projSub: 'Ein echtes Kundenprojekt und zwei Konzeptarbeiten – klar gekennzeichnet. Keine erfundenen Referenzen.',
+  pkgEy: 'Preise', pkgH: 'Transparente Pakete.', pkgA: 'Fester Monatspreis.',
+  conEy: 'Kontakt', conH: 'Lassen Sie uns', conA: 'sprechen.', conSub: `Kostenlos und unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`,
+  heroAlt: 'Gebäude in der blauen Stunde mit Mond',
+} : {
+  title: 'Blue Hour – Websites & Google profiles for local businesses in Stuttgart',
+  desc: 'Modern bilingual websites, Google Business Profile and online booking for hairdressers, studios, practices and cafés in Stuttgart, Ludwigsburg and Kornwestheim. From €39 per month.',
+  eyebrow: 'Digital agency · Stuttgart · Ludwigsburg · Kornwestheim',
+  line1: 'Make Your Business',
+  sub: 'We help local businesses shine online – with a modern website in German and your language, a well-kept Google profile and online booking. All from one source, for a fixed monthly price.',
+  forPre: 'Made for',
+  forList: ['barbershops', 'hair salons', 'beauty studios', 'physio practices', 'cafés', 'tutoring centres'],
+  forSub: 'We work for businesses that work with people – and have no time for tech. You tell us what makes you special. We take care of the rest.',
+  servEy: 'Services', servH: 'Three services.', servA: 'One contact.',
+  benEy: 'Why Blue Hour', benH: 'Everything your business', benA: 'needs online.',
+  ben: [
+    { i: 'sprache', t: 'Bilingual', d: 'German + a language of your choice – Turkish, English, Arabic, Russian …' },
+    { i: 'hand', t: 'All from one source', d: 'Website, Google profile and booking – aligned and maintained.' },
+    { i: 'preis', t: 'Fixed monthly fee', d: 'No timesheets, no surprises. From €39 per month.' },
+    { i: 'zeit', t: 'Changes in 3 business days', d: 'Send them via WhatsApp – we do the rest.' },
+    { i: 'schild', t: 'Privacy-friendly', d: 'EU hosting, local fonts, no tracking cookies.' },
+    { i: 'ort', t: 'Local and personal', d: 'First meeting in Stuttgart, Ludwigsburg or Kornwestheim.' },
+  ],
+  stepsEy: 'Process', stepsH: 'Online in', stepsA: 'four steps.',
+  projEy: 'Projects', projH: 'What we', projA: 'build.', projSub: 'One real client project and two concept works – clearly labelled. No made-up references.',
+  pkgEy: 'Pricing', pkgH: 'Transparent packages.', pkgA: 'Fixed monthly price.',
+  conEy: 'Contact', conH: "Let's", conA: 'talk.', conSub: `Free and without obligation. We reply within ${site.antwortzeit.en}.`,
+  heroAlt: 'Building at blue hour with the moon',
+};
+const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
+---
+<Base lang={lang} title={c.title} description={c.desc} alt={de ? '/en/' : '/'} jsonld={jsonld}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-sky" aria-hidden="true"><Stars client:only="react" /></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <HeroTitle client:load line1={c.line1} accent="Shine." />
+        <p class="lead">{c.sub}</p>
+        <div class="btns">
+          <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#leistungen">{u.seeServices}</a>
+        </div>
+        <ul class="trust">{u.trustline.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="hero-visual">
+        <Image src={img('hero-gebaeude-mond')} alt={c.heroAlt} widths={[400, 728]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+    <a class="scroll-hint" href="#fuer-wen"><span class="mouse" aria-hidden="true"></span>{u.scroll}</a>
+  </section>
+
+  <!-- FÜR WEN -->
+  <section class="section tight for" id="fuer-wen">
+    <div class="wrap center">
+      <h2 class="for-h">{c.forPre} <span class="it rot"><Rotating client:visible texts={c.forList} /></span></h2>
+      <noscript><p class="muted">{c.forList.join(' · ')}</p></noscript>
+      <p class="lead center">{c.forSub}</p>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="section" id="leistungen" aria-labelledby="h-leistungen">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.servEy}</p>
+        <h2 id="h-leistungen">{c.servH} <span class="it">{c.servA}</span></h2>
+      </div>
+      <div class="grid g3">
+        {leistungen.map((l) => (
+          <Spotlight client:visible className="svc">
+            <span class="num">{l.nr}</span>
+            <Icon name={l.icon} />
+            <h3><a class="stretch" href={serviceHref(lang, l.id)}>{l[lang].name}</a></h3>
+            <p class="muted">{l[lang].teaser}</p>
+            <ul class="checks">{l[lang].punkte.map((p) => <li>{p}</li>)}</ul>
+            <span class="link">{u.more} <span class="arr" aria-hidden="true">→</span></span>
+          </Spotlight>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- VORTEILE / BENTO -->
+  <section class="section" aria-labelledby="h-vorteile">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.benEy}</p>
+        <h2 id="h-vorteile">{c.benH} <span class="it">{c.benA}</span></h2>
+      </div>
+      <Reveal client:visible>
+        <div class="bento">
+          <div class="tile img b-a"><Image src={img('laptop-abend')} alt="" widths={[400, 616]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" /></div>
+          {c.ben.map((b, i) => (
+            <div class={`tile b-${i}${i === 2 ? ' cream' : ''}${i === 4 ? ' backdrop' : ''}`}>
+              <Icon name={b.i} />
+              <h3>{b.t}</h3>
+              <p class={i === 4 ? '' : 'muted'}>{b.d}</p>
+            </div>
+          ))}
+          <div class="tile img b-b"><Image src={img('gebaeude-fenster')} alt="" widths={[400, 650]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" /></div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="section" aria-labelledby="h-ablauf">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.stepsEy}</p>
+        <h2 id="h-ablauf">{c.stepsH} <span class="it">{c.stepsA}</span></h2>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+
+  <!-- PROJEKTE -->
+  <section class="section" aria-labelledby="h-projekte">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.projEy}</p>
+        <h2 id="h-projekte">{c.projH} <span class="it">{c.projA}</span></h2>
+        <p class="lead">{c.projSub}</p>
+      </div>
+      <ProjectCards lang={lang} />
+    </div>
+  </section>
+
+  <!-- PAKETE -->
+  <section class="section" aria-labelledby="h-pakete">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{c.pkgEy}</p>
+        <h2 id="h-pakete">{c.pkgH} <span class="it">{c.pkgA}</span></h2>
+      </div>
+      <Packages lang={lang} />
+    </div>
+  </section>
+
+  <Faq lang={lang} seite="start" />
+
+  <!-- KONTAKT -->
+  <section class="section contact-sec" id="kontakt" aria-labelledby="h-kontakt">
+    <Image class="contact-bg" src={img('wellen-seide')} alt="" widths={[640, 1104]} sizes="100vw" loading="lazy" />
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">{c.conEy}</p>
+        <h2 id="h-kontakt">{c.conH} <span class="it">{c.conA}</span></h2>
+        <p class="lead">{c.conSub}</p>
+        <ul class="contact-list">
+          <li><Icon name="telefon" class="ci" /><a href={`tel:${site.telefonLink}`}>{site.telefon}</a></li>
+          <li><Icon name="chat" class="ci" /><a href={whatsappHref(lang)} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><Icon name="mail" class="ci" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+      <div class="tile form-tile"><ContactForm lang={lang} compact /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(72px + var(--space-7)) 0 var(--space-8);background:radial-gradient(120% 80% at 80% 10%,#1B2650 0%,rgba(5,11,31,0) 60%),linear-gradient(180deg,#0A1430 0%,var(--midnight) 100%);overflow:hidden;isolation:isolate}
+  .hero-sky{position:absolute;inset:0;z-index:-1;opacity:.85}
+  .hero-grid{display:grid;gap:var(--space-7);align-items:center}
+  @media (min-width:900px){.hero-grid{grid-template-columns:1.25fr .9fr}}
+  .hero-copy .lead{margin:var(--space-5) 0 var(--space-6)}
+  .hero-copy .trust{margin-top:var(--space-6)}
+  :global(.hero-title){font-size:clamp(2.9rem,1.6rem + 5.6vw,6.4rem);line-height:1;margin:0}
+  :global(.hero-l1){display:flex!important;flex-wrap:wrap}
+  :global(.hero-l2){display:block;font-style:italic}
+  :global(.hero-l2 .shiny-text){padding-right:.1em}
+  .hero-visual{position:relative;border-radius:var(--radius-tile);overflow:hidden;box-shadow:var(--shadow-tile);aspect-ratio:728/880;max-height:72svh;justify-self:center;width:min(100%,480px)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+  .hero-visual::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(191,193,227,.18)}
+  .scroll-hint{display:none}
+  @media (min-width:900px){.scroll-hint{display:flex;gap:.7em;align-items:center;position:absolute;bottom:var(--space-6);left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--text-muted);text-decoration:none;letter-spacing:.1em}}
+  .mouse{width:18px;height:28px;border:1.5px solid var(--line-strong);border-radius:10px;position:relative}
+  .mouse::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--lavender-light);animation:wheel 1.8s infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+  @media (prefers-reduced-motion:reduce){.mouse::after{animation:none}}
+
+  .for{border-block:1px solid var(--line);background:linear-gradient(180deg,rgba(55,68,124,.12),transparent)}
+  .for-h{font-size:var(--step-3);margin-bottom:var(--space-5)}
+  .rot{display:inline-block;min-width:6ch;text-align:left}
+  :global(.rotating){display:inline-flex;overflow:hidden;padding-bottom:.1em}
+
+  :global(.svc){height:100%;display:flex;flex-direction:column;border-radius:var(--radius-tile)!important;padding:var(--space-6)!important}
+  :global(.svc .num){position:absolute;top:var(--space-5);right:var(--space-6)}
+  :global(.svc .checks){margin:var(--space-3) 0 var(--space-5);font-size:.92rem;flex:1}
+  :global(.svc h3){margin-bottom:var(--space-3)}
+  :global(.svc .stretch){text-decoration:none}
+  :global(.svc .stretch::after){content:"";position:absolute;inset:0;z-index:3}
+  :global(.svc:focus-within){outline:2px solid var(--lavender-light);outline-offset:3px}
+  :global(.svc .stretch:focus-visible){outline:none}
+
+  .bento{display:grid;gap:var(--space-4)}
+  @media (min-width:720px){.bento{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){
+    .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto)}
+    .b-a{grid-column:span 2;grid-row:span 2}
+    .b-b{grid-column:span 2}
+  }
+  .bento .tile h3{font-size:1.35rem}
+  .bento .icon{width:34px;height:34px;margin-bottom:var(--space-4)}
+  .bento .cream .icon{color:var(--indigo)}
+  .bento .backdrop .icon{color:var(--ivory)}
+  .bento .tile.img{min-height:240px}
+
+  .contact-sec{position:relative;isolation:isolate;overflow:hidden}
+  :global(.contact-bg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35}
+  .contact-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--midnight) 0%,rgba(5,11,31,.6) 40%,var(--midnight) 100%)}
+  .contact-grid{display:grid;gap:var(--space-7);align-items:start}
+  @media (min-width:900px){.contact-grid{grid-template-columns:1fr 1.15fr}}
+  .contact-list{list-style:none;padding:0;margin-top:var(--space-6);display:grid;gap:var(--space-4)}
+  .contact-list li{display:flex;gap:.9em;align-items:center}
+  .contact-list a{text-decoration:none;font-size:1.05rem}
+  .contact-list a:hover{color:var(--lavender-light)}
+  :global(.ci){width:28px;height:28px;color:var(--lavender-light);flex:none}
+  .form-tile{background:rgba(10,20,48,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+</style>

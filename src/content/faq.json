@@ -1,0 +1,60 @@
+{
+  "_hinweis": "Häufige Fragen. 'seiten' bestimmt, wo eine Frage erscheint: start, preise, website, google, buchung.",
+  "fragen": [
+    {
+      "seiten": ["start", "preise"],
+      "de": { "f": "Wie lange bin ich an den Vertrag gebunden?", "a": "Die Mindestlaufzeit beträgt 12 Monate. Danach können Sie monatlich kündigen – ohne Haken und ohne versteckte Kosten." },
+      "en": { "f": "How long is the contract?", "a": "The minimum term is 12 months. After that you can cancel monthly – no catch and no hidden costs." }
+    },
+    {
+      "seiten": ["start", "website"],
+      "de": { "f": "Ich kenne mich mit Technik nicht aus. Geht das trotzdem?", "a": "Genau dafür sind wir da. Sie erzählen uns, was Ihr Betrieb ausmacht – um Technik, Texte, Hosting und Rechtliches kümmern wir uns. Änderungen schicken Sie uns einfach per WhatsApp oder E-Mail." },
+      "en": { "f": "I'm not technical. Can I still do this?", "a": "That's exactly what we're here for. You tell us what makes your business special – we take care of technology, texts, hosting and legal pages. Simply send us changes via WhatsApp or email." }
+    },
+    {
+      "seiten": ["start", "website"],
+      "de": { "f": "Welche zweite Sprache ist möglich?", "a": "Die Sprache Ihrer Wahl – zum Beispiel Türkisch, Englisch, Arabisch oder Russisch. So erreichen Sie auch Kundinnen und Kunden, die lieber in ihrer Muttersprache lesen." },
+      "en": { "f": "Which second language is possible?", "a": "Any language you choose – for example Turkish, English, Arabic or Russian. That way you also reach customers who prefer to read in their native language." }
+    },
+    {
+      "seiten": ["start", "website"],
+      "de": { "f": "Brauche ich eigene Fotos und Texte?", "a": "Eigene Fotos wirken am besten – wir sagen Ihnen genau, welche wir brauchen. Die Texte schreiben wir gemeinsam mit Ihnen im Erstgespräch." },
+      "en": { "f": "Do I need my own photos and texts?", "a": "Your own photos work best – we'll tell you exactly which ones we need. We write the texts together with you during the first meeting." }
+    },
+    {
+      "seiten": ["start", "preise"],
+      "de": { "f": "Was passiert, wenn ich mehr Änderungen brauche?", "a": "Kein Problem: Zusätzliche kleine Änderungen kosten 10 €, mittlere 30 €. Mit dem 5er-Paket für 40 € sparen Sie – und es verfällt nicht." },
+      "en": { "f": "What if I need more changes?", "a": "No problem: extra small changes cost €10, medium ones €30. The pack of 5 for €40 saves money – and never expires." }
+    },
+    {
+      "seiten": ["start", "website"],
+      "de": { "f": "Ist meine Website datenschutzfreundlich?", "a": "Wir bauen ohne Tracking-Cookies, hosten in der EU, binden Schriften lokal ein und laden Karten erst nach Klick. Impressum und Datenschutzerklärung erstellen wir mit Ihnen. Eine Rechtsberatung ersetzt das nicht." },
+      "en": { "f": "Is my website privacy-friendly?", "a": "We build without tracking cookies, host in the EU, load fonts locally and only load maps after a click. We create your imprint and privacy policy with you. This does not replace legal advice." }
+    },
+    {
+      "seiten": ["preise"],
+      "de": { "f": "Wem gehört die Website?", "a": "Ihre Inhalte – Texte, Fotos, Logo – gehören Ihnen. Die Einzelheiten zu Domain und Code regeln wir transparent in den AGB." },
+      "en": { "f": "Who owns the website?", "a": "Your content – texts, photos, logo – belongs to you. Details on domain and code are set out transparently in our terms." }
+    },
+    {
+      "seiten": ["google"],
+      "de": { "f": "Ich habe schon ein Google-Profil. Was dann?", "a": "Dann übernehmen wir es: Wir prüfen alle Angaben, ergänzen Fotos, Leistungen und Beschreibung und kümmern uns um Antworten auf Bewertungen." },
+      "en": { "f": "I already have a Google profile. What now?", "a": "Then we take it over: we check all details, add photos, services and a description, and take care of review replies." }
+    },
+    {
+      "seiten": ["google"],
+      "de": { "f": "Garantieren Sie Platz 1 bei Google?", "a": "Nein – das kann seriös niemand. Wir sorgen dafür, dass Ihr Profil vollständig, aktuell und gepflegt ist. Das sind die Grundlagen, auf die Google achtet." },
+      "en": { "f": "Do you guarantee the top spot on Google?", "a": "No – nobody honest can. We make sure your profile is complete, up to date and well maintained. Those are the basics Google looks at." }
+    },
+    {
+      "seiten": ["buchung"],
+      "de": { "f": "Welches Buchungstool nutzen Sie?", "a": "Wir richten bewährte Tools mit Servern in Deutschland und Auftragsverarbeitungsvertrag ein, zum Beispiel Zeeg oder meetergo. Ein eigenes Buchungssystem programmieren wir nicht." },
+      "en": { "f": "Which booking tool do you use?", "a": "We set up proven tools with servers in Germany and a data processing agreement, for example Zeeg or meetergo. We don't build our own booking system." }
+    },
+    {
+      "seiten": ["buchung"],
+      "de": { "f": "Geht das auch für Arztpraxen?", "a": "Für Arzt- und Zahnarztpraxen empfehlen wir spezialisierte Praxis-Software, weil dort besondere Anforderungen an Gesundheitsdaten gelten. Wir beraten Sie gern bei der Einbindung in Ihre Website." },
+      "en": { "f": "Does this work for medical practices?", "a": "For doctors and dentists we recommend specialised practice software, because health data has special requirements. We're happy to advise you on embedding it in your website." }
+    }
+  ]
+}

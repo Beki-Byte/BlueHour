@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { img, site, whatsappHref } from '../lib/data';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; title?: string; accent?: string; sub?: string }
+const { lang } = Astro.props;
+const u = t(lang);
+const title = Astro.props.title ?? (lang === 'de' ? 'Lassen Sie Ihr Unternehmen' : 'Let your business');
+const accent = Astro.props.accent ?? (lang === 'de' ? 'leuchten.' : 'shine.');
+const sub = Astro.props.sub ?? (lang === 'de'
+  ? `Kostenloses Erstgespräch, unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`
+  : `Free, no-obligation first conversation. We reply within ${site.antwortzeit.en}.`);
+---
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <Image src={img('wellen-seide')} alt="" widths={[640, 1104]} sizes="(min-width: 1200px) 1200px, 100vw" loading="lazy" />
+      <h2>{title} <span class="it">{accent}</span></h2>
+      <p class="lead">{sub}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={whatsappHref(lang)} target="_blank" rel="noopener">{u.whatsapp}</a>
+      </div>
+    </div>
+  </div>
+</section>

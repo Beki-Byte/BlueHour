@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site, abs, img } from '../lib/data';
+import { t, type Lang } from '../i18n/ui';
+import favicon from '../../brand/logo/favicon.svg?url';
+import appIcon from '../../brand/logo/icon-app.svg?url';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Pfad der Seite in der anderen Sprache (für Umschalter + hreflang). null = keine Übersetzung. */
+  alt?: string | null;
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+
+const { lang, title, description, alt = null, jsonld = [], noindex = false } = Astro.props;
+const u = t(lang);
+const path = Astro.url.pathname;
+const canonical = abs(path);
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const deHref = lang === 'de' ? path : (alt ?? '/');
+const enHref = lang === 'en' ? path : (alt ?? '/en/');
+const og = await getImage({ src: img('hero-gebaeude-mond'), format: 'jpeg', width: 1200 });
+const ogImage = Astro.props.ogImage ?? abs(og.src);
+const stats = site.statistik;
+---
+<!doctype html>
+<html lang={u.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {alt && (
+      <>
+        <link rel="alternate" hreflang="de" href={abs(deHref)} />
+        <link rel="alternate" hreflang="en" href={abs(enHref)} />
+        <link rel="alternate" hreflang="x-default" href={abs(deHref)} />
+      </>
+    )}
+    <meta name="theme-color" content="#050B1F" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={appIcon} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={u.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    {stats.scriptUrl && <script defer data-domain={stats.dataDomain} src={stats.scriptUrl}></script>}
+    <noscript><style>.rb-anim,.rb-anim *{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">{u.skip}</a>
+    <Header lang={lang} deHref={deHref} enHref={enHref} hasAlt={!!alt} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <MobileBar lang={lang} />
+  </body>
+</html>

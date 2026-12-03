@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import aend from '../content/aenderungen.json';
+import { pakete } from '../lib/data';
+import { orgSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+import { t, routes, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const de = lang === 'de';
+const other: Lang = de ? 'en' : 'de';
+const crumbs = [{ href: routes.home[lang], label: de ? 'Start' : 'Home' }, { href: routes.pricing[lang], label: u.nav.pricing }];
+const P = pakete.pakete;
+const yes = de ? 'Enthalten' : 'Included';
+const no = de ? 'Nicht enthalten' : 'Not included';
+const rows: { label: string; v: (string | boolean)[] }[] = de ? [
+  { label: 'Website', v: ['One-Pager', 'bis 5 Seiten', 'bis 5 Seiten'] },
+  { label: 'Deutsch + 1 Sprache nach Wahl', v: [true, true, true] },
+  { label: 'EU-Hosting, Impressum, Datenschutz', v: [true, true, true] },
+  { label: 'Google-Profil einrichten', v: [true, true, true] },
+  { label: 'Google-Profil-Pflege & Antworten auf Bewertungen', v: [false, true, true] },
+  { label: 'Online-Terminbuchung', v: [false, true, true] },
+  { label: 'Google-Posts', v: [false, false, '4 pro Monat'] },
+  { label: 'Monatlicher Kurzbericht', v: [false, false, true] },
+  { label: 'Änderungen pro Monat', v: ['1 klein', '3 klein oder 1 mittel', '6 klein oder 2 mittel'] },
+] : [
+  { label: 'Website', v: ['One-pager', 'up to 5 pages', 'up to 5 pages'] },
+  { label: 'German + 1 language of your choice', v: [true, true, true] },
+  { label: 'EU hosting, imprint, privacy policy', v: [true, true, true] },
+  { label: 'Google profile setup', v: [true, true, true] },
+  { label: 'Google profile care & review replies', v: [false, true, true] },
+  { label: 'Online booking', v: [false, true, true] },
+  { label: 'Google posts', v: [false, false, '4 per month'] },
+  { label: 'Short monthly report', v: [false, false, true] },
+  { label: 'Changes per month', v: ['1 small', '3 small or 1 medium', '6 small or 2 medium'] },
+];
+---
+<Base lang={lang} title={de ? 'Preise – Pakete ab 39 € im Monat' : 'Pricing – packages from €39 per month'} description={de ? 'Transparente Pakete für Website, Google-Profil und Online-Buchung: Start 39 €, Standard 59 €, Plus 89 € im Monat. Was eine Änderung ist, steht klar erklärt.' : 'Transparent packages for website, Google profile and online booking: Start €39, Standard €59, Plus €89 per month. What counts as a change is clearly explained.'} alt={routes.pricing[other]} jsonld={[orgSchema(lang), breadcrumbSchema(crumbs), faqSchema(lang, 'preise')]}>
+  <PageHero eyebrow={u.nav.pricing} title={de ? 'Transparente Preise.' : 'Transparent pricing.'} accent={de ? 'Keine Überraschungen.' : 'No surprises.'} sub={de ? 'Einmalige Einrichtung plus fester Monatspreis – mit Hosting, Pflege und Änderungen. Sie wissen immer, was Sie zahlen.' : 'One-time setup plus a fixed monthly price – including hosting, care and changes. You always know what you pay.'} image="himmel-wolken" crumbs={crumbs} />
+
+  <section class="section tight" aria-label={de ? 'Pakete' : 'Packages'}>
+    <div class="wrap"><Packages lang={lang} details={false} /></div>
+  </section>
+
+  <section class="section tight compare-wrap" aria-labelledby="h-vergleich">
+    <div class="wrap">
+      <div class="section-head"><h2 id="h-vergleich">{de ? 'Pakete im' : 'Packages'} <span class="it">{de ? 'Vergleich.' : 'compared.'}</span></h2></div>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="sr-only">{de ? 'Leistung' : 'Feature'}</span></th>{P.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr><th scope="row">{r.label}</th>{r.v.map((v) => <td>{v === true ? <span class="yes" aria-label={yes}>●</span> : v === false ? <span class="no" aria-label={no}>–</span> : v}</td>)}</tr>
+            ))}
+            <tr><th scope="row">{de ? 'Monatlich' : 'Monthly'}</th>{P.map((p) => <td><strong>{p.monatlich} €</strong></td>)}</tr>
+            <tr><th scope="row">{de ? 'Einrichtung (einmalig)' : 'Setup (one-time)'}</th>{P.map((p) => <td>{p.einmalig} €</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-aenderung">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{de ? 'Klar definiert' : 'Clearly defined'}</p>
+        <h2 id="h-aenderung">{de ? 'Was ist eine' : 'What is a'} <span class="it">{de ? 'Änderung?' : 'change?'}</span></h2>
+        <p class="lead">{de ? 'Damit es keine Missverständnisse gibt: So zählen wir Änderungen in Ihrem Paket.' : 'To avoid misunderstandings: this is how we count changes in your package.'}</p>
+      </div>
+      <div class="grid g3">
+        {aend.stufen.map((s, i) => (
+          <div class={`tile${i === 0 ? ' cream' : ''}`}>
+            <h3>{s.titel[lang]}</h3>
+            <p class={i === 0 ? '' : 'muted'} style="font-weight:600;font-size:.9rem">{s.zaehlt[lang]}</p>
+            <ul class={`checks${i === 0 ? ' on-light' : ''}`}>{s.beispiele[lang].map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <ul class="rules">{aend.regeln[lang].map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="h-zusatz">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{de ? 'Mehr Änderungen nötig?' : 'Need more changes?'}</p>
+        <h2 id="h-zusatz">{de ? 'Zusatz-' : 'Extra'} <span class="it">{de ? 'Änderungen.' : 'changes.'}</span></h2>
+        <p class="muted">{pakete.laufzeit[lang]}<br />{pakete.mwst[lang]}</p>
+      </div>
+      <div class="tile">
+        <dl class="price-list">
+          {aend.zusatz.map((z) => (<div><dt>{z.titel[lang]}</dt><dd>{z.preis[lang]}</dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Faq lang={lang} seite="preise" />
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .rules{list-style:none;padding:0;margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:.6em 2em;color:var(--text-muted);font-size:.92rem}
+  .rules li::before{content:"✦ ";color:var(--gold)}
+  .split{display:grid;gap:var(--space-7);align-items:center}
+  @media (min-width:900px){.split{grid-template-columns:1fr 1.1fr}}
+  .price-list{margin:0;display:grid}
+  .price-list div{display:flex;justify-content:space-between;gap:1em;padding:1em 0;border-bottom:1px solid var(--line)}
+  .price-list div:last-child{border-bottom:0}
+  .price-list dd{margin:0;font-family:var(--font-display);font-size:1.5rem;white-space:nowrap}
+  .compare tbody th{font-weight:500}
+</style>

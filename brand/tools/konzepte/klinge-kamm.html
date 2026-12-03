@@ -1,0 +1,30 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Klinge & Kamm – Konzept</title>
+<style>
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-var.woff2);font-weight:100 900}
+@font-face{font-family:P;src:url(../../fonts/playfair-display-latin-var.woff2);font-weight:400 900}
+*{box-sizing:border-box}body{margin:0;background:#14110F;color:#F2ECE4;font-family:M,sans-serif}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #2c2620}
+.logo{font-weight:800;letter-spacing:.28em;font-size:15px}.logo b{color:#C8A46A}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:13px;color:#b9ad9f;letter-spacing:.08em;text-transform:uppercase}
+.nav .btn{font-size:12px}
+.btn{display:inline-block;background:#C8A46A;color:#14110F;padding:14px 26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;text-decoration:none}
+.btn.o{background:none;border:1px solid #C8A46A;color:#C8A46A}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;padding:7vh 5vw 6vh;align-items:center}
+.kick{color:#C8A46A;letter-spacing:.35em;font-size:12px;text-transform:uppercase;font-weight:600}
+h1{font-family:P,serif;font-weight:700;font-size:clamp(44px,6.4vw,92px);line-height:.98;margin:18px 0 22px}
+h1 i{color:#C8A46A}
+p{color:#b9ad9f;line-height:1.7;max-width:44ch}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.art{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#3a2f25 0,#1d1814 60%);border:1px solid #3a3027;position:relative;display:grid;place-items:center}
+.art svg{width:58%;color:#C8A46A}
+.art .tag{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;color:#b9ad9f;text-transform:uppercase}
+.prices{padding:2vh 5vw 8vh;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pr{border:1px solid #2f2822;padding:22px}.pr h3{margin:0 0 6px;font-family:P,serif;font-size:24px}.pr .p{color:#C8A46A;font-weight:700;font-size:20px}
+.lang{border:1px solid #3a3027;padding:6px 10px;font-size:11px;letter-spacing:.15em}
+@media(max-width:700px){.nav ul{display:none}.hero{grid-template-columns:1fr;padding-top:5vh}.art{aspect-ratio:16/11}.prices{grid-template-columns:1fr}.nav .btn{display:none}}
+</style></head><body>
+<header class="nav"><div class="logo">KLINGE <b>&amp;</b> KAMM</div><ul><li>Leistungen</li><li>Preise</li><li>Team</li><li>Kontakt</li></ul><div style="display:flex;gap:10px;align-items:center"><span class="lang">DE · TR</span><a class="btn" href="#">Termin buchen</a></div></header>
+<section class="hero"><div><div class="kick">Barbershop · Ludwigsburg</div><h1>Schnitt.<br>Bart.<br><i>Haltung.</i></h1><p>Klassische Herrenschnitte und Bartpflege in der Ludwigsburger Innenstadt. Termin online buchen – oder einfach vorbeikommen.</p><div class="cta"><a class="btn" href="#">Termin online buchen</a><a class="btn o" href="#">WhatsApp</a></div></div>
+<div class="art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="50" cy="50" r="44"/><path d="M30 70L66 30M38 74l36-40"/><path d="M28 34h24M28 40h24M28 46h24" opacity=".7"/></svg><div class="tag"><span>Di–Sa</span><span>10–19 Uhr</span></div></div></section>
+<section class="prices"><div class="pr"><h3>Haarschnitt</h3><div class="p">ab [–] €</div><p>Waschen, Schnitt, Styling</p></div><div class="pr"><h3>Bart</h3><div class="p">ab [–] €</div><p>Konturen, Heißtuch, Öl</p></div><div class="pr"><h3>Komplett</h3><div class="p">ab [–] €</div><p>Schnitt + Bart</p></div></section>
+</body></html>

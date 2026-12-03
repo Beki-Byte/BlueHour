@@ -1,0 +1,5 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { Content, frontmatter } from '../content/recht/datenschutz.md';
+---
+<Legal frontmatter={frontmatter as any}><Content /></Legal>

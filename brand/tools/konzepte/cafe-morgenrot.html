@@ -1,0 +1,28 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Café Morgenrot – Konzept</title>
+<style>
+@font-face{font-family:M;src:url(../../fonts/montserrat-latin-var.woff2);font-weight:100 900}
+@font-face{font-family:P;src:url(../../fonts/playfair-display-latin-var.woff2);font-weight:400 900}
+@font-face{font-family:P;src:url(../../fonts/playfair-display-latin-italic-var.woff2);font-weight:400 900;font-style:italic}
+*{box-sizing:border-box}body{margin:0;background:#F6EFE6;color:#2A1E17;font-family:M,sans-serif}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 5vw}
+.logo{font-family:P,serif;font-style:italic;font-size:26px}.logo span{color:#B5543B}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
+.btn{display:inline-block;background:#B5543B;color:#FFF7EF;padding:14px 24px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none}
+.btn.o{background:none;border:1.5px solid #2A1E17;color:#2A1E17}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:5vh 5vw 6vh;align-items:center}
+.kick{color:#B5543B;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:P,serif;font-weight:500;font-size:clamp(44px,6vw,88px);line-height:1;margin:16px 0 20px}h1 i{color:#B5543B}
+p{line-height:1.7;max-width:42ch;color:#5a4637}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.sun{aspect-ratio:1;border-radius:50% 50% 24px 24px;background:linear-gradient(180deg,#F2B27A 0%,#E0805A 55%,#B5543B 100%);position:relative;overflow:hidden}
+.sun::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:60%;background:#F6EFE6;border-radius:50%}
+.sun .c{position:absolute;left:50%;top:30%;width:34%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#FFE2B8}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 5vw 8vh}
+.card{background:#fff;border-radius:20px;padding:22px}.card h3{font-family:P,serif;font-size:22px;margin:0 0 6px}.card p{margin:0;font-size:14px}
+.lang{font-size:12px;border:1px solid #d9c9b8;border-radius:999px;padding:6px 12px}
+@media(max-width:700px){.nav ul{display:none}.hero{grid-template-columns:1fr}.sun{max-width:70%;margin:0 auto}.info{grid-template-columns:1fr}}
+</style></head><body>
+<header class="nav"><div class="logo">Café <span>Morgenrot</span></div><ul><li>Frühstück</li><li>Karte</li><li>Über uns</li><li>Anfahrt</li></ul><span class="lang">DE · EN</span></header>
+<section class="hero"><div><div class="kick">Frühstückscafé · Kornwestheim</div><h1>Guten Morgen,<br><i>Kornwestheim.</i></h1><p>Frisches Frühstück, guter Kaffee und ein ruhiger Platz am Fenster. Heute geöffnet ab 8 Uhr.</p><div class="cta"><a class="btn" href="#">Frühstückskarte</a><a class="btn o" href="#">Anfahrt</a></div></div><div class="sun"><div class="c"></div></div></section>
+<section class="info"><div class="card"><h3>Öffnungszeiten</h3><p>Mo–Fr 8–15 Uhr · Sa–So 9–16 Uhr</p></div><div class="card"><h3>Frühstück</h3><p>Süß, herzhaft, vegan – bis 14 Uhr</p></div><div class="card"><h3>Karte</h3><p>Lädt erst nach Klick – datenschutzfreundlich</p></div></section>
+</body></html>
