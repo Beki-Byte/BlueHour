@@ -1,4 +1,7 @@
 ---
+import Statement from '../components/islands/Statement';
+import Reveal from '../components/islands/Reveal';
+import Title from '../components/islands/Title';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -24,14 +27,16 @@ const icons = ['stern', 'chat', 'schild', 'hand'];
       <div>
         <p class="eyebrow">{site.name}</p>
         <p class="lead" style="color:var(--ivory)">{c.geschichte}</p>
-        <ul class="pills" style="margin-top:var(--space-5)">{site.region.map((r) => <li class="pill">{r}</li>)}</ul>
       </div>
     </div>
   </section>
+  <section class="section statement-sec" aria-label={de ? 'Unser Anspruch' : 'Our aim'}>
+    <div class="wrap"><Statement client:visible text={de ? 'Gute Betriebe verdienen es, gefunden zu werden. Wir machen Technik einfach – damit Sie sich auf Ihre Kundschaft konzentrieren können.' : 'Good businesses deserve to be found. We make tech simple – so you can focus on your customers.'} /></div>
+  </section>
   <section class="section tight" aria-labelledby="h-werte">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">{de ? 'Wofür wir stehen' : 'What we stand for'}</p><h2 id="h-werte">{de ? 'Unsere' : 'Our'} <span class="it">{de ? 'Werte.' : 'values.'}</span></h2></div>
-      <div class="grid g4">{c.werte.map((w, i) => (<div class={`tile${i === 1 ? ' cream' : ''}`}><Icon name={icons[i]} /><h3 style="font-size:1.35rem">{w.t}</h3><p class={i === 1 ? '' : 'muted'}>{w.d}</p></div>))}</div>
+      <div class="section-head"><p class="eyebrow">{de ? 'Wofür wir stehen' : 'What we stand for'}</p><Title client:visible id="h-werte" text={de ? 'Unsere' : 'Our'} accent={de ? 'Werte.' : 'values.'} /></div>
+      <Reveal client:visible stagger={0.1}><div class="grid g4">{c.werte.map((w, i) => (<div class={`tile${i === 1 ? ' cream' : ''}`}><Icon name={icons[i]} /><h3 style="font-size:1.35rem">{w.t}</h3><p class={i === 1 ? '' : 'muted'}>{w.d}</p></div>))}</div></Reveal>
     </div>
   </section>
   <section class="section tight">
@@ -39,7 +44,7 @@ const icons = ['stern', 'chat', 'schild', 'hand'];
       <div class="photo" role="img" aria-label={de ? 'Platz für ein Foto' : 'Space for a photo'}><span>[FOTO]</span></div>
       <div>
         <p class="eyebrow">{c.person.rolle}</p>
-        <h2>{c.person.name}</h2>
+        <Title client:visible text={c.person.name} />
         <p class="lead">{c.person.text}</p>
       </div>
     </div>

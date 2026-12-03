@@ -98,7 +98,12 @@ const AnimatedContent = ({
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const ctx = gsap.context(() => {
-      const targets: Element[] = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
+      // Anpassung Blue Hour: Astro legt Kinder in <astro-slot> – dessen Kinder animieren
+      let pool: Element = el;
+      while (pool.children.length === 1 && /^ASTRO-(STATIC-)?SLOT$/.test(pool.children[0].tagName)) pool = pool.children[0];
+      const items = Array.from(pool.children).length === 1 && stagger > 0 ? Array.from(pool.children[0].children) : Array.from(pool.children);
+      const real = items.map((e) => (/^ASTRO-/.test(e.tagName) && e.firstElementChild ? e.firstElementChild : e));
+      const targets: Element[] = stagger > 0 && real.length ? real : [el];
       const horizontal = direction === 'horizontal';
       const axis = horizontal ? 'x' : 'y';
       const sign = reverse ? -1 : 1;

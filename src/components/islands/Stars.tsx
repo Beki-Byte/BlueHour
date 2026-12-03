@@ -5,7 +5,7 @@ import Particles from '../reactbits/Particles';
 export default function Stars() {
   const [on, setOn] = useState(false);
   useEffect(() => {
-    const ok = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches;
+    const ok = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
     setOn(ok);
   }, []);
   if (!on) return null;

@@ -1,4 +1,5 @@
 ---
+import Reveal from './islands/Reveal';
 import { Image } from 'astro:assets';
 import { projekte, img, projectHref } from '../lib/data';
 import { t, type Lang } from '../i18n/ui';
@@ -7,6 +8,7 @@ const { lang } = Astro.props;
 const u = t(lang);
 const shot = (p: (typeof projekte)[number]) => (p.typ === 'referenz' ? (p as any).bilder.desktop : `${(p as any).bild}/desktop.webp`);
 ---
+<Reveal client:visible stagger={0.14}>
 <div class="projects">
   {projekte.map((p) => (
     <a class="project" href={projectHref(lang, p.id)}>
@@ -21,3 +23,4 @@ const shot = (p: (typeof projekte)[number]) => (p.typ === 'referenz' ? (p as any
     </a>
   ))}
 </div>
+</Reveal>

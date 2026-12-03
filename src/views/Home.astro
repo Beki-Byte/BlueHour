@@ -1,4 +1,6 @@
 ---
+import Statement from '../components/islands/Statement';
+import Title from '../components/islands/Title';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroTitle from '../components/islands/HeroTitle';
@@ -22,14 +24,15 @@ const u = t(lang);
 const de = lang === 'de';
 
 const c = de ? {
-  title: 'Blue Hour – Websites & Google-Profile für lokale Unternehmen in Stuttgart',
-  desc: 'Moderne, zweisprachige Websites, Google-Unternehmensprofil und Online-Terminbuchung für Friseure, Studios, Praxen und Cafés in Stuttgart, Ludwigsburg und Kornwestheim. Ab 39 € im Monat.',
-  eyebrow: 'Digitalagentur · Stuttgart · Ludwigsburg · Kornwestheim',
+  title: 'Blue Hour – Websites & Google-Profile für lokale Unternehmen',
+  desc: 'Moderne, zweisprachige Websites, Google-Unternehmensprofil und Online-Terminbuchung für Friseure, Studios, Praxen und Cafés. Ab 39 € im Monat.',
+  eyebrow: 'Digitalagentur für lokale Unternehmen',
   line1: 'Make Your Business',
   sub: 'Wir bringen lokale Unternehmen online zum Leuchten – mit einer modernen Website auf Deutsch und in Ihrer Sprache, einem gepflegten Google-Profil und Online-Terminbuchung. Alles aus einer Hand, zum festen Monatspreis.',
   forPre: 'Gemacht für',
   forList: ['Barbershops', 'Friseursalons', 'Kosmetikstudios', 'Physiopraxen', 'Cafés', 'Nachhilfe-Institute'],
   forSub: 'Wir arbeiten für Betriebe, die mit Menschen arbeiten – und keine Zeit für Technik haben. Sie erzählen uns, was Sie ausmacht. Den Rest übernehmen wir.',
+  statement: 'Ihre Kundschaft sucht Sie zuerst im Netz. Wir sorgen dafür, dass sie Sie dort findet – und auf den ersten Blick sieht, warum sie zu Ihnen kommen sollte.',
   servEy: 'Leistungen', servH: 'Drei Leistungen.', servA: 'Ein Ansprechpartner.',
   benEy: 'Warum Blue Hour', benH: 'Alles, was Ihr Betrieb', benA: 'online braucht.',
   ben: [
@@ -38,7 +41,7 @@ const c = de ? {
     { i: 'preis', t: 'Feste Monatspauschale', d: 'Keine Stundenzettel, keine Überraschungen. Ab 39 € im Monat.' },
     { i: 'zeit', t: 'Änderungen in 3 Werktagen', d: 'Per WhatsApp schicken – wir setzen um.' },
     { i: 'schild', t: 'Datenschutzfreundlich', d: 'EU-Hosting, lokale Schriften, keine Tracking-Cookies.' },
-    { i: 'ort', t: 'Persönlich vor Ort', d: 'Erstgespräch in Stuttgart, Ludwigsburg oder Kornwestheim.' },
+    { i: 'chat', t: 'Feste Ansprechperson', d: 'Ein Kontakt für alles – per WhatsApp, Telefon oder E-Mail.' },
   ],
   stepsEy: 'Ablauf', stepsH: 'In vier Schritten', stepsA: 'online.',
   projEy: 'Projekte', projH: 'Was wir', projA: 'bauen.', projSub: 'Ein echtes Kundenprojekt und zwei Konzeptarbeiten – klar gekennzeichnet. Keine erfundenen Referenzen.',
@@ -46,14 +49,15 @@ const c = de ? {
   conEy: 'Kontakt', conH: 'Lassen Sie uns', conA: 'sprechen.', conSub: `Kostenlos und unverbindlich. Wir antworten innerhalb von ${site.antwortzeit.de}.`,
   heroAlt: 'Gebäude in der blauen Stunde mit Mond',
 } : {
-  title: 'Blue Hour – Websites & Google profiles for local businesses in Stuttgart',
-  desc: 'Modern bilingual websites, Google Business Profile and online booking for hairdressers, studios, practices and cafés in Stuttgart, Ludwigsburg and Kornwestheim. From €39 per month.',
-  eyebrow: 'Digital agency · Stuttgart · Ludwigsburg · Kornwestheim',
+  title: 'Blue Hour – Websites & Google profiles for local businesses',
+  desc: 'Modern bilingual websites, Google Business Profile and online booking for hairdressers, studios, practices and cafés. From €39 per month.',
+  eyebrow: 'Digital agency for local businesses',
   line1: 'Make Your Business',
   sub: 'We help local businesses shine online – with a modern website in German and your language, a well-kept Google profile and online booking. All from one source, for a fixed monthly price.',
   forPre: 'Made for',
   forList: ['barbershops', 'hair salons', 'beauty studios', 'physio practices', 'cafés', 'tutoring centres'],
   forSub: 'We work for businesses that work with people – and have no time for tech. You tell us what makes you special. We take care of the rest.',
+  statement: 'Your customers look for you online first. We make sure they find you there – and see at a glance why they should come to you.',
   servEy: 'Services', servH: 'Three services.', servA: 'One contact.',
   benEy: 'Why Blue Hour', benH: 'Everything your business', benA: 'needs online.',
   ben: [
@@ -62,7 +66,7 @@ const c = de ? {
     { i: 'preis', t: 'Fixed monthly fee', d: 'No timesheets, no surprises. From €39 per month.' },
     { i: 'zeit', t: 'Changes in 3 business days', d: 'Send them via WhatsApp – we do the rest.' },
     { i: 'schild', t: 'Privacy-friendly', d: 'EU hosting, local fonts, no tracking cookies.' },
-    { i: 'ort', t: 'Local and personal', d: 'First meeting in Stuttgart, Ludwigsburg or Kornwestheim.' },
+    { i: 'chat', t: 'One contact person', d: 'One contact for everything – via WhatsApp, phone or email.' },
   ],
   stepsEy: 'Process', stepsH: 'Online in', stepsA: 'four steps.',
   projEy: 'Projects', projH: 'What we', projA: 'build.', projSub: 'One real client project and two concept works – clearly labelled. No made-up references.',
@@ -80,16 +84,22 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
       <div class="hero-copy">
         <p class="eyebrow">{c.eyebrow}</p>
         <HeroTitle client:load line1={c.line1} accent="Shine." />
+        <Reveal client:load stagger={0.12} delay={0.45} distance={28}>
+        <div class="hero-more">
         <p class="lead">{c.sub}</p>
         <div class="btns">
           <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#leistungen">{u.seeServices}</a>
         </div>
         <ul class="trust">{u.trustline.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        </Reveal>
       </div>
+      <Reveal client:load delay={0.25} scale={0.92} distance={30} className="hero-visual-wrap">
       <div class="hero-visual">
         <Image src={img('hero-gebaeude-mond')} alt={c.heroAlt} widths={[400, 728]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" fetchpriority="high" />
       </div>
+      </Reveal>
     </div>
     <a class="scroll-hint" href="#fuer-wen"><span class="mouse" aria-hidden="true"></span>{u.scroll}</a>
   </section>
@@ -97,10 +107,15 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
   <!-- FÜR WEN -->
   <section class="section tight for" id="fuer-wen">
     <div class="wrap center">
-      <h2 class="for-h">{c.forPre} <span class="it rot"><Rotating client:visible texts={c.forList} /></span></h2>
+      <h2 class="for-h">{c.forPre} <span class="rot"><Rotating client:visible texts={c.forList} /></span></h2>
       <noscript><p class="muted">{c.forList.join(' · ')}</p></noscript>
       <p class="lead center">{c.forSub}</p>
     </div>
+  </section>
+
+  <!-- SCROLL-TEXT -->
+  <section class="section statement-sec" aria-label={de ? 'Unser Versprechen' : 'Our promise'}>
+    <div class="wrap"><Statement client:visible text={c.statement} /></div>
   </section>
 
   <!-- LEISTUNGEN -->
@@ -108,8 +123,9 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{c.servEy}</p>
-        <h2 id="h-leistungen">{c.servH} <span class="it">{c.servA}</span></h2>
+        <Title client:visible id="h-leistungen" text={c.servH} accent={c.servA} />
       </div>
+      <Reveal client:visible stagger={0.14}>
       <div class="grid g3">
         {leistungen.map((l) => (
           <Spotlight client:visible className="svc">
@@ -122,6 +138,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
           </Spotlight>
         ))}
       </div>
+      </Reveal>
     </div>
   </section>
 
@@ -130,9 +147,9 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{c.benEy}</p>
-        <h2 id="h-vorteile">{c.benH} <span class="it">{c.benA}</span></h2>
+        <Title client:visible id="h-vorteile" text={c.benH} accent={c.benA} />
       </div>
-      <Reveal client:visible>
+      <Reveal client:visible stagger={0.08}>
         <div class="bento">
           <div class="tile img b-a"><Image src={img('laptop-abend')} alt="" widths={[400, 616]} sizes="(min-width: 900px) 33vw, 100vw" loading="lazy" /></div>
           {c.ben.map((b, i) => (
@@ -153,7 +170,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{c.stepsEy}</p>
-        <h2 id="h-ablauf">{c.stepsH} <span class="it">{c.stepsA}</span></h2>
+        <Title client:visible id="h-ablauf" text={c.stepsH} accent={c.stepsA} />
       </div>
       <Steps lang={lang} />
     </div>
@@ -164,7 +181,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{c.projEy}</p>
-        <h2 id="h-projekte">{c.projH} <span class="it">{c.projA}</span></h2>
+        <Title client:visible id="h-projekte" text={c.projH} accent={c.projA} />
         <p class="lead">{c.projSub}</p>
       </div>
       <ProjectCards lang={lang} />
@@ -176,7 +193,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{c.pkgEy}</p>
-        <h2 id="h-pakete">{c.pkgH} <span class="it">{c.pkgA}</span></h2>
+        <Title client:visible id="h-pakete" text={c.pkgH} accent={c.pkgA} />
       </div>
       <Packages lang={lang} />
     </div>
@@ -190,7 +207,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
     <div class="wrap contact-grid">
       <div>
         <p class="eyebrow">{c.conEy}</p>
-        <h2 id="h-kontakt">{c.conH} <span class="it">{c.conA}</span></h2>
+        <Title client:visible id="h-kontakt" text={c.conH} accent={c.conA} />
         <p class="lead">{c.conSub}</p>
         <ul class="contact-list">
           <li><Icon name="telefon" class="ci" /><a href={`tel:${site.telefonLink}`}>{site.telefon}</a></li>
@@ -198,7 +215,7 @@ const jsonld = [orgSchema(lang), faqSchema(lang, 'start')];
           <li><Icon name="mail" class="ci" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
-      <div class="tile form-tile"><ContactForm lang={lang} compact /></div>
+      <Reveal client:visible distance={40} className="form-reveal"><div class="tile form-tile"><ContactForm lang={lang} compact /></div></Reveal>
     </div>
   </section>
 </Base>

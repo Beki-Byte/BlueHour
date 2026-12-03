@@ -1,4 +1,5 @@
 ---
+import Title from '../components/islands/Title';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -39,11 +40,13 @@ const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, 
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{de ? 'Kennen Sie das?' : 'Sound familiar?'}</p>
-        <h2 id="h-probleme">{de ? 'Typische Situationen' : 'Typical situations'} <span class="it">{de ? 'im Alltag.' : 'we hear.'}</span></h2>
+        <Title client:visible id="h-probleme" text={de ? 'Typische Situationen' : 'Typical situations'} accent={de ? 'im Alltag.' : 'we hear.'} />
       </div>
+      <Reveal client:visible stagger={0.12}>
       <div class="grid g3">
         {c.probleme.map((p) => (<div class="tile"><h3>{p.t}</h3><p class="muted">{p.d}</p></div>))}
       </div>
+      </Reveal>
     </div>
   </section>
 
@@ -51,12 +54,14 @@ const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, 
     <div class="wrap split">
       <div>
         <p class="eyebrow">{de ? 'Was Sie bekommen' : 'What you get'}</p>
-        <h2 id="h-bekommen">{de ? 'Alles drin –' : 'All included –'} <span class="it">{de ? 'verständlich erklärt.' : 'clearly explained.'}</span></h2>
+        <Title client:visible id="h-bekommen" text={de ? 'Alles drin –' : 'All included –'} accent={de ? 'verständlich erklärt.' : 'clearly explained.'} />
         {c.hinweis && <p class="note-box">{c.hinweis}</p>}
       </div>
+      <Reveal client:visible distance={40}>
       <div class="tile cream">
         <ul class="checks on-light">{c.bekommen.map((b) => <li>{b}</li>)}</ul>
       </div>
+      </Reveal>
     </div>
   </section>
 
@@ -64,9 +69,9 @@ const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, 
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{de ? 'Ihre Vorteile' : 'Your benefits'}</p>
-        <h2 id="h-vorteile">{de ? 'Was sich für Sie' : 'What changes'} <span class="it">{de ? 'ändert.' : 'for you.'}</span></h2>
+        <Title client:visible id="h-vorteile" text={de ? 'Was sich für Sie' : 'What changes'} accent={de ? 'ändert.' : 'for you.'} />
       </div>
-      <Reveal client:visible>
+      <Reveal client:visible stagger={0.1}>
         <div class="grid g4">
           {c.vorteile.map((v) => (<div class="tile"><Icon name="stern" /><h3 style="font-size:1.35rem">{v.t}</h3><p class="muted">{v.d}</p></div>))}
         </div>
@@ -78,7 +83,7 @@ const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, 
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{de ? 'Ablauf' : 'Process'}</p>
-        <h2 id="h-ablauf">{de ? 'So läuft es' : 'How it'} <span class="it">{de ? 'ab.' : 'works.'}</span></h2>
+        <Title client:visible id="h-ablauf" text={de ? 'So läuft es' : 'How it'} accent={de ? 'ab.' : 'works.'} />
       </div>
       <Steps lang={lang} />
     </div>
@@ -88,7 +93,7 @@ const jsonld = [orgSchema(lang), serviceSchema(c.name, c.metaDescription, here, 
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{u.nav.pricing}</p>
-        <h2 id="h-pakete">{de ? 'Enthalten in' : 'Included in'} <span class="it">{de ? 'diesen Paketen.' : 'these packages.'}</span></h2>
+        <Title client:visible id="h-pakete" text={de ? 'Enthalten in' : 'Included in'} accent={de ? 'diesen Paketen.' : 'these packages.'} />
       </div>
       <Packages lang={lang} />
     </div>

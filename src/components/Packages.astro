@@ -1,4 +1,5 @@
 ---
+import Reveal from './islands/Reveal';
 import StarBox from './islands/StarBox';
 import { pakete } from '../lib/data';
 import { t, euro, routes, type Lang } from '../i18n/ui';
@@ -7,6 +8,7 @@ const { lang, filter, details = true } = Astro.props;
 const u = t(lang);
 const list = filter ? pakete.pakete.filter((p) => filter.includes(p.id)) : pakete.pakete;
 ---
+<Reveal client:visible stagger={0.14}>
 <div class="pkgs">
   {list.map((p) => {
     const card = (
@@ -26,6 +28,7 @@ const list = filter ? pakete.pakete.filter((p) => filter.includes(p.id)) : paket
     return p.beliebt ? <div class="star-wrap"><StarBox client:visible>{card}</StarBox></div> : card;
   })}
 </div>
+</Reveal>
 <div class="offer">
   <span class="badge">{lang === 'de' ? 'Erstkunden' : 'First clients'}</span>
   <p style="margin:0">{pakete.erstkunden[lang]}</p>

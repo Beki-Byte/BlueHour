@@ -12,7 +12,7 @@ export default function HeaderGlass() {
       blur={12}
       backgroundOpacity={0.18}
       saturation={1.5}
-      distortionScale={-70}
+      distortionScale={-45}
       displace={0.6}
       redOffset={0}
       greenOffset={3}

@@ -39,7 +39,7 @@ export const ui = {
     scroll: 'Nach unten scrollen',
     langLabel: 'Sprache wählen',
     footer: {
-      claim: 'Websites, Google-Profile und Online-Terminbuchung für lokale Unternehmen in der Region Stuttgart.',
+      claim: 'Websites, Google-Profile und Online-Terminbuchung für lokale Unternehmen.',
       services: 'Leistungen',
       company: 'Blue Hour',
       local: 'Region',
@@ -93,7 +93,7 @@ export const ui = {
     scroll: 'Scroll down',
     langLabel: 'Choose language',
     footer: {
-      claim: 'Websites, Google Business Profiles and online booking for local businesses in the Stuttgart region.',
+      claim: 'Websites, Google Business Profiles and online booking for local businesses.',
       services: 'Services',
       company: 'Blue Hour',
       local: 'Region',

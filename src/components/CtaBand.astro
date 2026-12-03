@@ -1,4 +1,5 @@
 ---
+import Title from './islands/Title';
 import { Image } from 'astro:assets';
 import { img, site, whatsappHref } from '../lib/data';
 import { t, routes, type Lang } from '../i18n/ui';
@@ -15,7 +16,7 @@ const sub = Astro.props.sub ?? (lang === 'de'
   <div class="wrap">
     <div class="cta-band">
       <Image src={img('wellen-seide')} alt="" widths={[640, 1104]} sizes="(min-width: 1200px) 1200px, 100vw" loading="lazy" />
-      <h2>{title} <span class="it">{accent}</span></h2>
+      <Title client:visible text={title} accent={accent} />
       <p class="lead">{sub}</p>
       <div class="btns">
         <a class="btn btn-primary" href={routes.contact[lang]}>{u.cta} <span class="arr" aria-hidden="true">→</span></a>

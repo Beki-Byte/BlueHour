@@ -23,7 +23,6 @@ export const orgSchema = (lang: Lang) => ({
     addressLocality: site.ort,
     addressCountry: 'DE',
   },
-  areaServed: site.region.map((name) => ({ '@type': 'City', name })),
   knowsLanguage: ['de', 'en'],
   foundingDate: site.gruendung,
 });
@@ -46,7 +45,6 @@ export const serviceSchema = (name: string, description: string, url: string, la
   url: abs(url),
   inLanguage: lang,
   provider: { '@id': orgId() },
-  areaServed: site.region.map((n) => ({ '@type': 'City', name: n })),
 });
 
 export const breadcrumbSchema = (items: { href: string; label: string }[]) => ({

@@ -2,7 +2,6 @@
 import logo from '../../brand/logo/logo-negativ.svg?url';
 import { t, routes, type Lang } from '../i18n/ui';
 import { leistungen, serviceHref, site, whatsappHref } from '../lib/data';
-import orte from '../content/orte.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -31,12 +30,6 @@ const year = new Date().getFullYear();
             <li><a href={routes.projects[lang]}>{u.nav.projects}</a></li>
             <li><a href={routes.about[lang]}>{u.nav.about}</a></li>
             <li><a href={routes.contact[lang]}>{u.nav.contact}</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="eyebrow">{u.footer.local}</p>
-          <ul>
-            {orte.orte.map((o) => <li><a href={`/${o.slug}/`} hreflang="de">{lang === 'de' ? `Webdesign ${o.ort}` : o.ort}</a></li>)}
           </ul>
         </div>
         <div>
@@ -69,7 +62,7 @@ const year = new Date().getFullYear();
   .brandcol img{width:130px;height:auto;margin-bottom:var(--space-5)}
   .claim{color:var(--text-muted);max-width:34ch;font-size:.95rem;margin-bottom:var(--space-5)}
   .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6)}
-  @media (min-width:720px){.cols{grid-template-columns:repeat(4,1fr)}}
+  @media (min-width:720px){.cols{grid-template-columns:repeat(3,1fr)}}
   .cols ul,.legal{list-style:none;padding:0;margin:0}
   .cols li{margin-bottom:.55em}
   .cols a,.legal a{color:var(--text-muted);text-decoration:none;font-size:.92rem;word-break:break-word}

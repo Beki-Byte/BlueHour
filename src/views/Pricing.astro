@@ -1,4 +1,6 @@
 ---
+import Reveal from '../components/islands/Reveal';
+import Title from '../components/islands/Title';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Packages from '../components/Packages.astro';
@@ -48,7 +50,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
 
   <section class="section tight compare-wrap" aria-labelledby="h-vergleich">
     <div class="wrap">
-      <div class="section-head"><h2 id="h-vergleich">{de ? 'Pakete im' : 'Packages'} <span class="it">{de ? 'Vergleich.' : 'compared.'}</span></h2></div>
+      <div class="section-head"><Title client:visible id="h-vergleich" text={de ? 'Pakete im' : 'Packages'} accent={de ? 'Vergleich.' : 'compared.'} /></div>
       <div class="table-scroll">
         <table class="compare">
           <thead><tr><th scope="col"><span class="sr-only">{de ? 'Leistung' : 'Feature'}</span></th>{P.map((p) => <th scope="col">{p.name}</th>)}</tr></thead>
@@ -68,9 +70,10 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{de ? 'Klar definiert' : 'Clearly defined'}</p>
-        <h2 id="h-aenderung">{de ? 'Was ist eine' : 'What is a'} <span class="it">{de ? 'Änderung?' : 'change?'}</span></h2>
+        <Title client:visible id="h-aenderung" text={de ? 'Was ist eine' : 'What is a'} accent={de ? 'Änderung?' : 'change?'} />
         <p class="lead">{de ? 'Damit es keine Missverständnisse gibt: So zählen wir Änderungen in Ihrem Paket.' : 'To avoid misunderstandings: this is how we count changes in your package.'}</p>
       </div>
+      <Reveal client:visible stagger={0.12}>
       <div class="grid g3">
         {aend.stufen.map((s, i) => (
           <div class={`tile${i === 0 ? ' cream' : ''}`}>
@@ -80,6 +83,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
           </div>
         ))}
       </div>
+      </Reveal>
       <ul class="rules">{aend.regeln[lang].map((r) => <li>{r}</li>)}</ul>
     </div>
   </section>
@@ -88,7 +92,7 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
     <div class="wrap split">
       <div>
         <p class="eyebrow">{de ? 'Mehr Änderungen nötig?' : 'Need more changes?'}</p>
-        <h2 id="h-zusatz">{de ? 'Zusatz-' : 'Extra'} <span class="it">{de ? 'Änderungen.' : 'changes.'}</span></h2>
+        <Title client:visible id="h-zusatz" text={de ? 'Zusatz-' : 'Extra'} accent={de ? 'Änderungen.' : 'changes.'} />
         <p class="muted">{pakete.laufzeit[lang]}<br />{pakete.mwst[lang]}</p>
       </div>
       <div class="tile">

@@ -1,4 +1,6 @@
 ---
+import Reveal from './islands/Reveal';
+import Title from './islands/Title';
 import type { Lang } from '../i18n/ui';
 import { faqFor } from '../lib/data';
 interface Props { lang: Lang; seite: string; title?: string; schema?: boolean }
@@ -10,8 +12,9 @@ const heading = title ?? (lang === 'de' ? 'Häufige Fragen' : 'Frequently asked 
   <div class="wrap">
     <div class="section-head center">
       <p class="eyebrow">FAQ</p>
-      <h2 id={`faq-${seite}`}>{heading}</h2>
+      <Title client:visible id={`faq-${seite}`} text={heading} />
     </div>
+    <Reveal client:visible stagger={0.08} distance={30}>
     <div class="faq">
       {items.map((q, i) => (
         <details open={i === 0}>
@@ -20,5 +23,6 @@ const heading = title ?? (lang === 'de' ? 'Häufige Fragen' : 'Frequently asked 
         </details>
       ))}
     </div>
+    </Reveal>
   </div>
 </section>

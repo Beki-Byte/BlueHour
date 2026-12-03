@@ -61,7 +61,7 @@ const stats = site.statistik;
     <meta name="twitter:card" content="summary_large_image" />
     {jsonld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     {stats.scriptUrl && <script defer data-domain={stats.dataDomain} src={stats.scriptUrl}></script>}
-    <noscript><style>.rb-anim,.rb-anim *{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+    <noscript><style>.rb-anim,.rb-anim *{opacity:1!important;filter:none!important;transform:none!important;visibility:visible!important}</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">{u.skip}</a>

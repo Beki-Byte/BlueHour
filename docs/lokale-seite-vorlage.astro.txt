@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { o } = Astro.props;
 const u = t('de');
 const crumbs = [{ href: '/', label: 'Start' }, { href: `/${o.slug}/`, label: `Webdesign ${o.ort}` }];
-const local = { ...orgSchema('de'), '@id': undefined, areaServed: { '@type': 'City', name: o.ort }, url: `${site.domain}/${o.slug}/` };
+const local = { ...orgSchema('de'), '@id': undefined, url: `${site.domain}/${o.slug}/` };
 const images: Record<string, string> = { Stuttgart: 'gebaeude-fenster', Ludwigsburg: 'berg-daemmerung', Kornwestheim: 'horizont-bogen' };
 ---
 <Base lang="de" title={o.metaTitle} description={o.metaDescription} alt={null} jsonld={[local, breadcrumbSchema(crumbs)]}>
