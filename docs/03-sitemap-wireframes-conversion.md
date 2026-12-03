@@ -90,7 +90,9 @@ Die Startseite gibt es zusätzlich als Bild: `docs/wireframes/startseite-desktop
 6. Laufzeit: 12 Monate, danach monatlich kündbar · Hinweis MwSt. *(Platzhalter)*
 7. FAQ · CTA
 
-### Beispielprojekte
+### Beispielprojekte / Referenzen
+**Echte Referenz (Vorschlag als Nr. 1):** *Derya Kılıç – Psychologische Beratung, Hypnose & Deep EFT, Kornwestheim* (deryasenkilic.de). Gebaut von Betül Kılıç. Zeigt genau die Blue-Hour-Leistungen: dreisprachig (TR/DE/EN), Online-Terminbuchung, WhatsApp- und Instagram-Kontakt, Preisliste, FAQ, Kundenportal, Google-Bewertungen. Screenshots: `brand/images/referenzen/derya-kilic/`. **Vor Veröffentlichung: schriftliches OK der Kundin.** Keine Aussagen zu Therapie-Erfolgen, nur zur Website.
+
 Übersicht mit 3 Karten → Detailseite je Projekt: Ausgangslage (fiktiv, klar gekennzeichnet) · Ziel · Lösung · Bildschirm-Ansichten Desktop/Mobil · „Diese Seite ist eine Konzeptarbeit – kein echter Kunde.“
 Vorschlag fiktive Namen (prüfe ich vor Phase 4 auf Verwechslung mit echten Betrieben): **Klinge & Kamm** (Barbershop, Ludwigsburg) · **Studio Lumi** (Kosmetik, Stuttgart) · **Café Morgenrot** (Kornwestheim).
 
