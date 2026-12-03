@@ -18,7 +18,7 @@ export default function LangSwitch({ current, deHref, enHref, label }: Props) {
   );
   return (
     <nav aria-label={label} className="lang-switch">
-      <GlassSurface width={96} height={40} borderRadius={20} brightness={60} opacity={0.9} blur={10} backgroundOpacity={0.08} saturation={1.4} distortionScale={-120} className="lang-glass">
+      <GlassSurface width={96} height={40} borderRadius={20} brightness={60} opacity={0.9} blur={10} backgroundOpacity={0.08} saturation={1.4} distortionScale={-60} displace={0.6} greenOffset={3} blueOffset={6} className="lang-glass">
         <span className="lang-inner">
           {item('de', deHref, 'Deutsch')}
           {item('en', enHref, 'English')}
