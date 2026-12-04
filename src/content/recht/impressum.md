@@ -7,14 +7,15 @@ description: Impressum von Blue Hour – Anbieterkennzeichnung nach § 5 DDG.
 
 ## Angaben gemäß § 5 DDG
 
-[NAME]<br>
+Derya Kılıç<br>
 Blue Hour<br>
-[ADRESSE]
+Biberweg 53<br>
+70806 Kornwestheim
 
 ## Kontakt
 
-Telefon: [TELEFON]<br>
-E-Mail: [E-MAIL]
+Telefon: 0170 8296913<br>
+E-Mail: kilic.betul.erva@gmail.com
 
 ## Umsatzsteuer
 
@@ -22,7 +23,7 @@ E-Mail: [E-MAIL]
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-[NAME], [ADRESSE]
+Derya Kılıç, Biberweg 53, 70806 Kornwestheim
 
 ## Verbraucherstreitbeilegung
 

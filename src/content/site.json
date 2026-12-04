@@ -3,21 +3,23 @@
   "name": "Blue Hour",
   "slogan": "Make Your Business Shine.",
   "domain": "https://example.com",
-  "inhaber": "[NAME]",
-  "strasse": "[STRASSE NR.]",
-  "plz": "[PLZ]",
-  "ort": "[ORT]",
-  "email": "[E-MAIL]",
-  "telefon": "[TELEFON]",
-  "telefonLink": "+490000000000",
-  "whatsapp": "490000000000",
+  "inhaber": "Derya Kılıç",
+  "strasse": "Biberweg 53",
+  "plz": "70806",
+  "ort": "Kornwestheim",
+  "email": "kilic.betul.erva@gmail.com",
+  "telefon": "0170 8296913",
+  "telefonLink": "+491708296913",
+  "whatsapp": "491708296913",
   "whatsappText": {
     "de": "Hallo Blue Hour, ich interessiere mich für eine kostenlose Erstberatung.",
     "en": "Hello Blue Hour, I'm interested in a free initial consultation."
   },
   "formEndpoint": "[FORM_ENDPOINT]",
-  "antwortzeit": { "de": "1–2 Werktagen", "en": "1–2 business days" },
-  "region": ["Stuttgart", "Ludwigsburg", "Kornwestheim"],
+  "antwortzeit": {
+    "de": "1–2 Werktagen",
+    "en": "1–2 business days"
+  },
   "gruendung": "2026",
   "statistik": {
     "_hinweis": "Cookiefreie, EU-gehostete Statistik. Script-URL und Domain eintragen, sonst wird nichts geladen.",

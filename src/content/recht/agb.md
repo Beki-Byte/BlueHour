@@ -7,7 +7,7 @@ description: AGB von Blue Hour für Website-, Google-Profil- und Buchungsleistun
 
 ## § 1 Geltungsbereich
 
-(1) Diese AGB gelten für alle Verträge zwischen [NAME], Blue Hour, [ADRESSE], E-Mail [E-MAIL], Telefon [TELEFON] („Blue Hour“) und ihren Kundinnen und Kunden („Kunde“).
+(1) Diese AGB gelten für alle Verträge zwischen Derya Kılıç, Blue Hour, Biberweg 53, 70806 Kornwestheim, E-Mail kilic.betul.erva@gmail.com, Telefon 0170 8296913 („Blue Hour“) und ihren Kundinnen und Kunden („Kunde“).
 
 (2) Unsere Angebote richten sich ausschließlich an Unternehmer im Sinne von § 14 BGB.
 
@@ -31,7 +31,7 @@ description: AGB von Blue Hour für Website-, Google-Profil- und Buchungsleistun
 
 ## § 4 Änderungen im Rahmen der Betreuung
 
-(1) Im monatlichen Preis ist je nach Paket ein Kontingent an Änderungen enthalten. Eine **kleine Änderung** (ca. 15 Minuten, z. B. Text ändern, Bild tauschen, Öffnungszeiten oder Preise anpassen) zählt einfach. Eine **mittlere Änderung** (ca. 1 Stunde, z. B. neuer Abschnitt oder neue Seite im bestehenden Design) zählt dreifach. **Große Updates** (z. B. neues Design, neue Funktionen, Branding) sind nicht enthalten und werden nach Aufwand zum Stundensatz von [STUNDENSATZ] € abgerechnet; vorab erhält der Kunde eine Schätzung des Aufwands.
+(1) Im monatlichen Preis ist je nach Paket ein Kontingent an Änderungen enthalten. Eine **kleine Änderung** (ca. 15 Minuten, z. B. Text ändern, Bild tauschen, Öffnungszeiten oder Preise anpassen) zählt einfach. Eine **mittlere Änderung** (ca. 1 Stunde, z. B. neuer Abschnitt oder neue Seite im bestehenden Design) zählt dreifach. **Große Updates** (z. B. neues Design, neue Funktionen, Branding) sind nicht enthalten und werden zu einem vorab vereinbarten Festpreis umgesetzt (derzeit ab: neue Funktion 190 €, Logo/Branding 290 €, neues Design bei gleichen Inhalten 490 €; komplett neue Website zum Einrichtungspreis des jeweiligen Pakets).
 
 (2) Nicht genutzte Änderungen verfallen am Monatsende. Zusätzliche Änderungen werden nach der jeweils gültigen Preisliste abgerechnet (derzeit: kleine Änderung 10 €, mittlere Änderung 30 €, 5er-Paket kleine Änderungen 40 € ohne Ablaufdatum, Express-Umsetzung einer zusätzlichen Änderung innerhalb von 24 Stunden: Aufschlag von 50 % auf deren Preis).
 
@@ -95,7 +95,7 @@ description: AGB von Blue Hour für Website-, Google-Profil- und Buchungsleistun
 
 (1) Es gilt das Recht der Bundesrepublik Deutschland.
 
-(2) Gerichtsstand ist, soweit zulässig, [ORT].
+(2) Gerichtsstand ist, soweit zulässig, der Sitz von Blue Hour.
 
 (3) Sollte eine Bestimmung unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.
 

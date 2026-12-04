@@ -39,10 +39,9 @@ export const ui = {
     scroll: 'Nach unten scrollen',
     langLabel: 'Sprache wählen',
     footer: {
-      claim: 'Websites, Google-Profile und Online-Terminbuchung für lokale Unternehmen.',
+      claim: 'Websites, Google-Profile und Online-Terminbuchung für kleine Betriebe.',
       services: 'Leistungen',
       company: 'Blue Hour',
-      local: 'Region',
       legal: 'Rechtliches',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
@@ -93,10 +92,9 @@ export const ui = {
     scroll: 'Scroll down',
     langLabel: 'Choose language',
     footer: {
-      claim: 'Websites, Google Business Profiles and online booking for local businesses.',
+      claim: 'Websites, Google Business Profiles and online booking for small businesses.',
       services: 'Services',
       company: 'Blue Hour',
-      local: 'Region',
       legal: 'Legal (German)',
       imprint: 'Imprint',
       privacy: 'Privacy policy',

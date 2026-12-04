@@ -12,10 +12,10 @@
         "name": "Website",
         "teaser": "Ein moderner Auftritt, der auf dem Smartphone genauso überzeugt wie am Computer – auf Deutsch und in einer zweiten Sprache Ihrer Wahl.",
         "punkte": ["Modernes Design, Mobile-First", "Deutsch + Sprache nach Wahl", "Impressum, Datenschutz, EU-Hosting"],
-        "metaTitle": "Website für lokale Unternehmen – zweisprachig",
+        "metaTitle": "Website für kleine Betriebe – mehrsprachig",
         "metaDescription": "Moderne, schnelle Website für Friseure, Studios, Praxen und Cafés. Deutsch + Sprache nach Wahl, EU-Hosting, ohne Tracking-Cookies.",
         "h1": "Ihre Website.",
-        "h1Akzent": "Zweisprachig.",
+        "h1Akzent": "Mehrsprachig.",
         "sub": "Modern, schnell und auf jedem Smartphone schön – damit neue Kundinnen und Kunden sofort sehen, was Sie können.",
         "probleme": [
           { "t": "Nur Instagram, keine Website", "d": "Wer Sie bei Google sucht, findet keine Öffnungszeiten, keine Preise und keinen Weg, Sie zu erreichen." },
@@ -26,7 +26,7 @@
         "vorteile": [
           { "t": "Schnell geladen", "d": "Schlanke, statische Seiten – auch mit schwachem Netz." },
           { "t": "In Ihrer Sprache", "d": "Kundinnen und Kunden lesen Ihr Angebot in ihrer Muttersprache." },
-          { "t": "Kein Cookie-Banner nötig", "d": "Keine Tracking-Cookies, EU-Hosting, lokale Schriften." },
+          { "t": "Kein Cookie-Banner nötig", "d": "Keine Tracking-Cookies, EU-Hosting, Schriften vom eigenen Server." },
           { "t": "Immer aktuell", "d": "Änderungen per WhatsApp schicken – Umsetzung in 3 Werktagen." }
         ]
       },
@@ -35,10 +35,10 @@
         "name": "Website",
         "teaser": "A modern presence that looks just as good on a smartphone as on a computer – in German and a second language of your choice.",
         "punkte": ["Modern, mobile-first design", "German + language of your choice", "Imprint, privacy policy, EU hosting"],
-        "metaTitle": "Websites for local businesses – bilingual",
+        "metaTitle": "Websites for small businesses – multilingual",
         "metaDescription": "Modern, fast websites for hairdressers, studios, practices and cafés. German + a language of your choice, EU hosting, no tracking cookies.",
         "h1": "Your website.",
-        "h1Akzent": "Bilingual.",
+        "h1Akzent": "Multilingual.",
         "sub": "Modern, fast and beautiful on every phone – so new customers instantly see what you do.",
         "probleme": [
           { "t": "Instagram only, no website", "d": "People searching on Google find no opening hours, no prices and no way to reach you." },
@@ -49,7 +49,7 @@
         "vorteile": [
           { "t": "Loads fast", "d": "Lean, static pages – even on a weak connection." },
           { "t": "In your language", "d": "Customers read about your business in their native language." },
-          { "t": "No cookie banner needed", "d": "No tracking cookies, EU hosting, local fonts." },
+          { "t": "No cookie banner needed", "d": "No tracking cookies, EU hosting, self-hosted fonts." },
           { "t": "Always up to date", "d": "Send changes via WhatsApp – done within 3 business days." }
         ]
       }

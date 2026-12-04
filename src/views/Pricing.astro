@@ -100,6 +100,11 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
         <dl class="price-list">
           {aend.zusatz.map((z) => (<div><dt>{z.titel[lang]}{'hinweis' in z && z.hinweis && <small>{(z.hinweis as Record<string, string>)[lang]}</small>}</dt><dd>{z.preis[lang]}</dd></div>))}
         </dl>
+        <h3 class="pl-h">{de ? 'Große Updates · Festpreis' : 'Major updates · fixed price'}</h3>
+        <p class="pl-sub">{de ? 'Vor dem Start bekommen Sie einen festen Preis. Er ändert sich nicht mehr.' : 'Before we start, you get a fixed price. It does not change.'}</p>
+        <dl class="price-list">
+          {aend.gross.map((z) => (<div><dt>{z.titel[lang]}{'hinweis' in z && z.hinweis && <small>{(z.hinweis as Record<string, string>)[lang]}</small>}</dt><dd>{z.preis[lang]}</dd></div>))}
+        </dl>
       </div>
     </div>
   </section>
@@ -117,6 +122,8 @@ const rows: { label: string; v: (string | boolean)[] }[] = de ? [
   .price-list div:last-child{border-bottom:0}
   .price-list dd{margin:0;font-family:var(--font-display);font-size:1.5rem;white-space:nowrap}
   .price-list dt small{display:block;margin-top:.35em;font-size:.85rem;color:var(--text-muted);line-height:1.5}
+  .pl-h{margin:var(--space-6) 0 .3rem;font-size:1.35rem}
+  .pl-sub{margin:0 0 .4rem;color:var(--text-muted);font-size:.9rem}
   .stufe-preis{margin:.2rem 0 1rem;font-family:var(--font-display);font-size:1.5rem;color:var(--gold)}
   .compare tbody th{font-weight:500}
 </style>

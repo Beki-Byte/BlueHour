@@ -28,8 +28,8 @@
     },
     {
       "seiten": ["start", "website"],
-      "de": { "f": "Ist meine Website datenschutzfreundlich?", "a": "Wir bauen ohne Tracking-Cookies, hosten in der EU, binden Schriften lokal ein und laden Karten erst nach Klick. Impressum und Datenschutzerklärung erstellen wir mit Ihnen. Eine Rechtsberatung ersetzt das nicht." },
-      "en": { "f": "Is my website privacy-friendly?", "a": "We build without tracking cookies, host in the EU, load fonts locally and only load maps after a click. We create your imprint and privacy policy with you. This does not replace legal advice." }
+      "de": { "f": "Ist meine Website datenschutzfreundlich?", "a": "Wir bauen ohne Tracking-Cookies, hosten in der EU, laden Schriften vom eigenen Server und laden Karten erst nach Klick. Impressum und Datenschutzerklärung erstellen wir mit Ihnen. Eine Rechtsberatung ersetzt das nicht." },
+      "en": { "f": "Is my website privacy-friendly?", "a": "We build without tracking cookies, host in the EU, serve fonts from our own server and only load maps after a click. We create your imprint and privacy policy with you. This does not replace legal advice." }
     },
     {
       "seiten": ["preise"],

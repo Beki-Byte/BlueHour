@@ -56,8 +56,8 @@
         "en": "Major update"
       },
       "zaehlt": {
-        "de": "nicht im Paket · nach Aufwand",
-        "en": "not included · billed by the hour"
+        "de": "nicht im Paket · Festpreis vorab",
+        "en": "not included · fixed price agreed upfront"
       },
       "beispiele": {
         "de": [
@@ -74,8 +74,8 @@
         ]
       },
       "preis": {
-        "de": "[STUNDENSATZ] € pro Stunde",
-        "en": "€[HOURLY RATE] per hour"
+        "de": "ab 190 €",
+        "en": "from €190"
       }
     }
   ],
@@ -135,19 +135,51 @@
         "de": "Aufschlag auf eine bezahlte Zusatz-Änderung, z. B. kleine Änderung 15 € statt 10 €.",
         "en": "Surcharge on a paid extra change, e.g. small change €15 instead of €10."
       }
+    }
+  ],
+  "gross": [
+    {
+      "titel": {
+        "de": "Neue Funktion (z. B. Speisekarte, Galerie, Formular)",
+        "en": "New feature (e.g. menu, gallery, form)"
+      },
+      "preis": {
+        "de": "ab 190 €",
+        "en": "from €190"
+      }
     },
     {
       "titel": {
-        "de": "Großes Update (neues Design, neue Funktionen, Logo)",
-        "en": "Major update (new design, new features, logo)"
+        "de": "Logo / Branding",
+        "en": "Logo / branding"
       },
       "preis": {
-        "de": "[STUNDENSATZ] € / Std.",
-        "en": "€[HOURLY RATE] / h"
+        "de": "ab 290 €",
+        "en": "from €290"
+      }
+    },
+    {
+      "titel": {
+        "de": "Neues Design, gleiche Inhalte",
+        "en": "New design, same content"
+      },
+      "preis": {
+        "de": "ab 490 €",
+        "en": "from €490"
+      }
+    },
+    {
+      "titel": {
+        "de": "Komplett neue Website",
+        "en": "Completely new website"
+      },
+      "preis": {
+        "de": "390–890 €",
+        "en": "€390–890"
       },
       "hinweis": {
-        "de": "Vorher bekommen Sie eine Schätzung der Stunden.",
-        "en": "You get an estimate of the hours beforehand."
+        "de": "So viel wie die Einrichtung Ihres Pakets: 390, 590 oder 890 €.",
+        "en": "The same as your package setup: €390, €590 or €890."
       }
     }
   ]
