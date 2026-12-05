@@ -75,7 +75,7 @@
           { "t": "Keine oder alte Fotos", "d": "Ein Profil ohne gute Bilder wird schneller weggeklickt." },
           { "t": "Bewertungen bleiben unbeantwortet", "d": "Dabei zeigen Antworten neuen Kunden, dass Ihnen Qualität wichtig ist." }
         ],
-        "bekommen": ["Einrichtung oder Übernahme Ihres Profils", "Passende Kategorien", "Öffnungszeiten inklusive Feiertage", "Fotos auswählen und hochladen", "Leistungen und Beschreibung", "Antworten auf Bewertungen (ab Paket Standard)", "4 Google-Posts pro Monat (Paket Plus)"],
+        "bekommen": ["Einrichtung oder Übernahme Ihres Profils", "Passende Kategorien", "Öffnungszeiten inklusive Feiertage", "Fotos auswählen und hochladen", "Leistungen und Beschreibung", "Antworten auf Bewertungen (ab Paket Standard)"],
         "vorteile": [
           { "t": "Mehr Anrufe", "d": "Mit vollständigem Profil finden Kunden schneller den Anruf-Button." },
           { "t": "Mehr Vertrauen", "d": "Gepflegte Fotos und Antworten wirken professionell." },
@@ -98,7 +98,7 @@
           { "t": "No photos or old ones", "d": "A profile without good images gets skipped faster." },
           { "t": "Reviews stay unanswered", "d": "Yet replies show new customers that you care about quality." }
         ],
-        "bekommen": ["Setting up or taking over your profile", "The right categories", "Opening hours including holidays", "Selecting and uploading photos", "Services and description", "Replies to reviews (from Standard package)", "4 Google posts per month (Plus package)"],
+        "bekommen": ["Setting up or taking over your profile", "The right categories", "Opening hours including holidays", "Selecting and uploading photos", "Services and description", "Replies to reviews (from Standard package)"],
         "vorteile": [
           { "t": "More calls", "d": "A complete profile helps customers find the call button faster." },
           { "t": "More trust", "d": "Fresh photos and replies look professional." },

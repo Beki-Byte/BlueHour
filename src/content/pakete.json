@@ -45,8 +45,8 @@
       "beliebt": false,
       "fuer": { "de": "Für alle, die bei Google dauerhaft präsent sein wollen.", "en": "For businesses that want to stay visible on Google." },
       "leistungen": {
-        "de": ["Alles aus Standard", "6 kleine Änderungen ODER 2 mittlere pro Monat", "4 Google-Posts pro Monat", "Monatlicher Kurzbericht zur Sichtbarkeit"],
-        "en": ["Everything in Standard", "6 small changes OR 2 medium changes per month", "4 Google posts per month", "Short monthly visibility report"]
+        "de": ["Alles aus Standard", "6 kleine Änderungen ODER 2 mittlere pro Monat", "Monatlicher Kurzbericht zur Sichtbarkeit"],
+        "en": ["Everything in Standard", "6 small changes OR 2 medium changes per month", "Short monthly visibility report"]
       }
     }
   ]
